@@ -1,17 +1,30 @@
 (() => {
-  // Mobile menu
-  const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
-  burger?.addEventListener('click', () => {
-    const open = menu.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open);
-  });
-  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
-  document.getElementById('yr').textContent = new Date().getFullYear();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const one = (s, r = document) => r.querySelector(s);
+  const all = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // Google Analytics: consent banner + event tracking
-  const banner = document.getElementById('consent');
+  /* ---------- Navigation ---------- */
+  const nav = one('.nav'), burger = one('.burger'), menu = one('#menu');
+  const setMenu = open => {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger?.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  // On mobile, the first tap on "Services" expands the list instead of navigating
+  const dd = one('.dd'), ddTop = one('.dd-top');
+  ddTop?.addEventListener('click', e => {
+    if (matchMedia('(max-width:1140px)').matches && !dd.classList.contains('open')) { e.preventDefault(); dd.classList.add('open'); }
+  });
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+  one('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- Google Analytics: consent + events ---------- */
+  const banner = one('#consent');
   if (banner && !localStorage.getItem('av-consent')) banner.hidden = false;
-  banner?.querySelectorAll('[data-consent]').forEach(b => b.addEventListener('click', () => {
+  all('[data-consent]').forEach(b => b.addEventListener('click', () => {
     const v = b.dataset.consent;
     localStorage.setItem('av-consent', v);
     window.gtag && gtag('consent', 'update', { analytics_storage: v });
@@ -22,48 +35,82 @@
     const el = e.target.closest('[data-track]');
     if (el) track(el.dataset.track, { label: el.dataset.label, link_url: el.href });
   });
-  document.getElementById('contact-form')?.addEventListener('submit', e => {
-    track('form_submit', { form: 'contact', service: e.target.service?.value });
+  one('#contact-form')?.addEventListener('submit', e =>
+    track('form_submit', { form: 'contact', service: e.target.service?.value, sector: e.target.sector?.value }));
+  // Preselect a service from ?service=
+  const pre = new URLSearchParams(location.search).get('service'), sel = one('#service');
+  if (pre && sel) [...sel.options].forEach(o => { if (o.text === pre) sel.value = o.value; });
+
+  /* ---------- Blur-fade reveal on scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+  }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  all('.reveal,[data-timeline]').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+
+  /* ---------- Spotlight cards: glow follows the pointer ---------- */
+  all('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--x', `${e.clientX - r.left}px`);
+    c.style.setProperty('--y', `${e.clientY - r.top}px`);
+  }));
+
+  if (reduce) { all('#console .ln').forEach(l => l.classList.add('on')); return; }
+
+  /* ---------- Console lines appear one by one ---------- */
+  all('#console .ln').forEach((l, i) => setTimeout(() => l.classList.add('on'), 600 + i * 320));
+
+  /* ---------- Flashing grid cells ---------- */
+  all('.grid-cells').forEach(box => {
+    for (let i = 0; i < 14; i++) {
+      const c = document.createElement('i');
+      c.style.left = `${Math.floor(Math.random() * 24) * 64 + 1}px`;
+      c.style.top = `${Math.floor(Math.random() * 10) * 64 + 1}px`;
+      c.style.animationDelay = `${(Math.random() * 6).toFixed(2)}s`;
+      c.style.animationDuration = `${(4 + Math.random() * 4).toFixed(2)}s`;
+      box.appendChild(c);
+    }
   });
-  // Preselect academic topic on the contact form
-  if (new URLSearchParams(location.search).get('topic') === 'academic') {
-    const s = document.getElementById('service'); if (s) s.value = 'Academic partnership';
-  }
 
-  // Scroll reveal
-  const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
-  if (io) document.querySelectorAll('.card,.why-item,.process li,.svc,.sector-grid li,.mv-card,.post-card,.sec-head').forEach(el => { el.classList.add('reveal'); io.observe(el); });
-
-  // Hero network animation (nodes + links + travelling packets)
-  const c = document.getElementById('net');
-  if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const ctx = c.getContext('2d'); let W, H, nodes = [], packets = [];
+  /* ---------- Hero network: nodes, links and travelling packets ---------- */
+  const cv = one('#net'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  let W, H, nodes = [], packets = [], mouse = { x: -999, y: -999 }, running = true;
   const resize = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = c.offsetWidth; H = c.offsetHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(70, Math.floor(W * H / 16000));
-    nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.6 + .8 }));
+    W = cv.offsetWidth; H = cv.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    nodes = Array.from({ length: Math.min(64, Math.floor(W * H / 17000)) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, r: Math.random() * 1.5 + .8
+    }));
   };
   resize(); addEventListener('resize', resize);
-  const D = 150;
-  (function frame() {
+  cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+  new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(frame); }).observe(cv);
+  const D = 140;
+  function frame() {
+    if (!running) return;
     ctx.clearRect(0, 0, W, H);
-    for (const p of nodes) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+    for (const p of nodes) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (md < 120 && md > 0) { p.x += (p.x - mouse.x) / md * .6; p.y += (p.y - mouse.y) / md * .6; }
+    }
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
       const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
       if (d < D) {
-        ctx.strokeStyle = `rgba(14,165,233,${(1 - d / D) * .35})`; ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(96,165,250,${(1 - d / D) * .3})`; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        if (Math.random() < .0008 && packets.length < 14) packets.push({ a, b, t: 0 });
+        if (Math.random() < .0007 && packets.length < 12) packets.push({ a, b, t: 0 });
       }
     }
-    for (const p of nodes) { ctx.fillStyle = 'rgba(147,197,253,.85)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
-    packets = packets.filter(k => (k.t += .015) < 1);
-    for (const k of packets) {
-      const x = k.a.x + (k.b.x - k.a.x) * k.t, y = k.a.y + (k.b.y - k.a.y) * k.t;
-      ctx.fillStyle = '#0EA5E9'; ctx.shadowColor = '#0EA5E9'; ctx.shadowBlur = 12;
-      ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-    }
+    ctx.fillStyle = 'rgba(165,200,255,.8)';
+    for (const p of nodes) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    packets = packets.filter(k => (k.t += .014) < 1);
+    ctx.shadowColor = '#0EA5E9'; ctx.shadowBlur = 12; ctx.fillStyle = '#38BDF8';
+    for (const k of packets) { ctx.beginPath(); ctx.arc(k.a.x + (k.b.x - k.a.x) * k.t, k.a.y + (k.b.y - k.a.y) * k.t, 2.2, 0, 7); ctx.fill(); }
+    ctx.shadowBlur = 0;
     requestAnimationFrame(frame);
-  })();
+  }
+  requestAnimationFrame(frame);
 })();

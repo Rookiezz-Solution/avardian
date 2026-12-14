@@ -1,20 +1,15 @@
 ---
 layout: base.njk
 title: Services
-bodyClass: dark
+description: Avardian's cyber security services, covering training, GRC and certification readiness, vCISO and vDPO, managed SOC, dark web monitoring, board advisory, cloud security, agentic AI automation and AI security.
 ---
-{% from "icons.njk" import icon %}
-{% set eyebrow = "Services" %}{% set heroTitle = services.title %}{% set heroText = services.intro %}
-{% include "page-hero.njk" %}
-<section class="sec">
-  <div class="wrap svc-list">
-    {% for s in services.items %}
-    <article class="svc" id="{{ s.id }}">
-      <div class="svc-head"><span class="card-ico">{{ icon(s.icon) }}</span><span class="step">SVC_0{{ loop.index }}</span>{% if s.badge %}<span class="badge">{{ s.badge }}</span>{% endif %}</div>
-      <div><h2>{{ s.title }}</h2><p>{{ s.summary }}</p>{% if s.body %}<div class="prose">{{ s.body | safe }}</div>{% endif %}</div>
-      <ul class="ticks">{% for f in s.features %}<li>{{ f }}</li>{% endfor %}</ul>
-    </article>
-    {% endfor %}
+{% set crumbs = [{label:"Services"}] %}{% set eyebrow = "What we do" %}{% set heroTitle = services.title %}{% set heroText = services.intro %}
+{% include "parts/page-hero.njk" %}
+<section class="sec"><div class="wrap"><h2 class="sr-only">All services</h2>{% set featureFirst = false %}{% include "parts/service-cards.njk" %}</div></section>
+<section class="sec sec-white">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">{{ home.process.eyebrow }}</p><h2>{{ home.process.title }}</h2><p>{{ home.process.text }}</p></header>
+    {% include "parts/timeline.njk" %}
   </div>
 </section>
-{% include "cta.njk" %}
+{% include "parts/cta.njk" %}

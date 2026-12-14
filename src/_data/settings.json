@@ -11,11 +11,10 @@
   "address": "",
   "socials": [],
   "nav": [
-    { "label": "Services", "url": "/services/" },
-    { "label": "Sectors", "url": "/#sectors" },
+    { "label": "Sectors", "url": "/sectors/" },
     { "label": "For Colleges", "url": "/colleges/" },
-    { "label": "GRC & Standards", "url": "/#grc" },
-    { "label": "How we work", "url": "/#approach" },
+    { "label": "GRC & Standards", "url": "/grc/" },
+    { "label": "How we work", "url": "/how-we-work/" },
     { "label": "Insights", "url": "/insights/" }
   ],
   "ctaLabel": "Talk to Avardian",

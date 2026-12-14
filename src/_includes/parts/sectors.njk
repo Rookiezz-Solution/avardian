@@ -1,0 +1,4 @@
+{% from "icons.njk" import icon %}
+<div class="sector-grid">
+  {% for s in home.sectors.items %}<div class="sector reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="icon-box">{{ icon(s.icon) }}</span>{{ s.name }}</div>{% endfor %}
+</div>

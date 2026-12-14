@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html>{% from "icons.njk" import icon %}
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,16 +6,18 @@
 <title>{% if title and page.url != "/" %}{{ title }} | {% endif %}{{ settings.siteName }} {{ settings.tagline }}</title>
 <meta name="description" content="{{ description or settings.metaDescription }}">
 <link rel="canonical" href="{{ settings.siteUrl }}{{ page.url }}">
-<meta property="og:title" content="{{ title or settings.siteName }}">
+<meta property="og:title" content="{{ title or settings.siteName }} | {{ settings.siteName }}">
 <meta property="og:description" content="{{ description or settings.metaDescription }}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#191970">
+<meta property="og:url" content="{{ settings.siteUrl }}{{ page.url }}">
+<meta name="theme-color" content="#0A0D2E">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"{{ settings.siteName }} {{ settings.tagline }}","url":"{{ settings.siteUrl }}","email":"{{ settings.email }}","telephone":"{{ settings.phone }}","description":"{{ settings.metaDescription }}"}</script>
 {%- if settings.ga4Id %}
-<!-- Google Analytics 4 with Consent Mode v2: analytics storage stays denied until the visitor accepts -->
+<!-- Google Analytics 4 + Consent Mode v2: no analytics cookies until the visitor accepts -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -26,17 +28,23 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.ga4Id }}"></script>
 {%- endif %}
 </head>
-<body class="{{ bodyClass }}">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a href="/" class="brand" aria-label="{{ settings.siteName }} home"><img src="/assets/img/logo.svg" alt="" width="34" height="38"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
-    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-    <nav id="menu">
+    <a href="/" class="brand" aria-label="{{ settings.siteName }} home"><img src="/assets/img/logo.svg" alt="" width="32" height="36"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu" aria-label="Main">
+      <div class="dd">
+        <a href="/services/" class="dd-top"{% if page.url.startsWith("/services/") %} aria-current="page"{% endif %}>Services {{ icon("chev") }}</a>
+        <div class="dd-panel">
+          {% for s in services.items %}<a href="/services/{{ s.id }}/"><span class="dd-ico">{{ icon(s.icon) }}</span><span><b>{{ s.title }}</b><small>{{ s.summary | truncate(62) }}</small></span></a>{% endfor %}
+        </div>
+      </div>
       {%- for item in settings.nav %}
-      <a href="{{ item.url }}"{% if page.url == item.url or (item.url != "/" and page.url.startsWith(item.url)) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      <a href="{{ item.url }}"{% if item.url != "/" and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
-      <a class="btn btn-sm" href="{{ settings.ctaUrl }}" data-track="cta_click" data-label="nav">{{ settings.ctaLabel }}</a>
+      <a class="btn btn-sm btn-primary" href="{{ settings.ctaUrl }}" data-track="cta_click" data-label="nav">{{ settings.ctaLabel }}</a>
     </nav>
   </div>
 </header>
@@ -45,18 +53,19 @@
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">
-    <div>
-      <a href="/" class="brand brand-light"><img src="/assets/img/logo.svg" alt="" width="34" height="38"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
-      <p class="muted">{{ settings.footerLine }}</p>
+    <div class="foot-brand">
+      <a href="/" class="brand"><img src="/assets/img/logo.svg" alt="" width="32" height="36"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
+      <p>{{ settings.footerLine }}</p>
+      <div class="foot-contact">
+        <a href="mailto:{{ settings.email }}" data-track="contact_click" data-label="email">{{ icon("mail") }}{{ settings.email }}</a>
+        <a href="tel:{{ settings.phone | replace(' ', '') }}" data-track="contact_click" data-label="phone">{{ icon("phone") }}{{ settings.phone }}</a>
+        {% if settings.whatsapp %}<a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp">{{ icon("chat") }}WhatsApp</a>{% endif %}
+      </div>
     </div>
-    <div><h4>Company</h4>{% for item in settings.nav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}</div>
-    <div><h4>Services</h4>{% for s in services.items %}<a href="/services/#{{ s.id }}">{{ s.title }}</a>{% endfor %}</div>
-    <div><h4>Contact</h4>
-      <a href="mailto:{{ settings.email }}" data-track="contact_click" data-label="email">{{ settings.email }}</a>
-      <a href="tel:{{ settings.phone | replace(' ', '') }}" data-track="contact_click" data-label="phone">{{ settings.phone }}</a>
-      {% if settings.whatsapp %}<a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp">WhatsApp</a>{% endif %}
-      {% if settings.address %}<p class="muted">{{ settings.address }}</p>{% endif %}
-      <p class="social">{% for s in settings.socials %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}</p>
+    <div><h2 class="foot-h">Services</h2>{% for s in services.items %}<a href="/services/{{ s.id }}/">{{ s.title }}</a>{% endfor %}</div>
+    <div><h2 class="foot-h">Company</h2>{% for item in settings.nav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}<a href="/contact/">Contact</a>
+      {% for s in settings.socials %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}
+      {% if settings.address %}<p>{{ settings.address }}</p>{% endif %}
     </div>
   </div>
   <div class="wrap foot-bar"><span>© <span id="yr">2026</span> {{ settings.siteName }}. All rights reserved.</span><a href="/privacy/">Privacy &amp; Cookies</a></div>
@@ -64,7 +73,7 @@
 {%- if settings.ga4Id %}
 <div class="consent" id="consent" hidden role="dialog" aria-label="Cookie consent">
   <p>We use analytics cookies to understand how visitors use our site. No advertising cookies. <a href="/privacy/">Learn more</a></p>
-  <div><button class="btn btn-ghost btn-sm" data-consent="denied">Decline</button><button class="btn btn-sm" data-consent="granted">Accept</button></div>
+  <div><button class="btn btn-sm btn-outline" data-consent="denied">Decline</button><button class="btn btn-sm btn-primary" data-consent="granted">Accept</button></div>
 </div>
 {%- endif %}
 <script src="/assets/js/main.js" defer></script>

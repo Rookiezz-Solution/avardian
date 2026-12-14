@@ -1,0 +1,5 @@
+{% from "icons.njk" import icon %}
+<a class="post-card reveal" href="{{ post.url }}">
+  {% if post.data.image %}<img src="{{ post.data.image }}" alt="" loading="lazy">{% else %}<div class="post-ph" aria-hidden="true">{{ icon("shield") }}</div>{% endif %}
+  <div class="body"><span class="meta">{{ post.data.category or "Insight" }} · {{ post.date | date }}</span><h3>{{ post.data.title }}</h3><p>{{ post.data.summary }}</p><span class="link-arrow">Read article {{ icon("arrow") }}</span></div>
+</a>

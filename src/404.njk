@@ -1,0 +1,8 @@
+---
+layout: base.njk
+title: Page not found
+permalink: /404.html
+---
+{% set crumbs = [{label:"404"}] %}{% set heroIcon = "lock" %}{% set eyebrow = "Error 404" %}{% set heroTitle = "This page couldn't be found." %}{% set heroText = "The link may be broken or the page may have moved." %}
+{% include "parts/page-hero.njk" %}
+<section class="sec"><div class="wrap"><a class="btn btn-primary" href="/">Go to homepage</a> <a class="btn btn-outline" href="/services/">View services</a></div></section>

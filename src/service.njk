@@ -1,0 +1,38 @@
+---
+layout: base.njk
+pagination:
+  data: services.items
+  size: 1
+  alias: svc
+permalink: "/services/{{ svc.id }}/"
+eleventyComputed:
+  title: "{{ svc.title }}"
+  description: "{{ svc.summary }}"
+---
+{% from "icons.njk" import icon %}
+{% set crumbs = [{label:"Services", url:"/services/"}, {label: svc.title}] %}{% set heroIcon = svc.icon %}{% set eyebrow = svc.badge or "Avardian service" %}{% set heroTitle = svc.title %}{% set heroText = svc.summary %}
+{% include "parts/page-hero.njk" %}
+<section class="sec">
+  <div class="wrap svc-layout">
+    <div>
+      <header class="sec-head left reveal" style="margin-bottom:2rem"><p class="eyebrow">What's included</p><h2>How Avardian can help</h2></header>
+      <ul class="feature-grid">
+        {% for f in svc.features %}<li class="reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="num">0{{ loop.index }}</span>{{ f }}</li>{% endfor %}
+      </ul>
+      {% if svc.body %}<div class="prose reveal" style="margin-top:2.5rem">{{ svc.body | safe }}</div>{% endif %}
+      {% if svc.badge %}<p class="disclaimer" style="margin:2rem 0 0">{{ icon("layers") }}This service is delivered through Avardian's {{ svc.badge | lower }}, with scope and response expectations agreed to your needs.</p>{% endif %}
+
+      <header class="sec-head left reveal" style="margin:4.5rem 0 2rem"><p class="eyebrow">{{ home.process.eyebrow }}</p><h2>{{ home.process.title }}</h2></header>
+      <ol class="steps-v" style="margin:0">
+        {% for s in home.process.steps %}<li class="reveal"><span class="step-dot">{{ icon(s.icon) }}</span><div><span class="step-tag">0{{ loop.index }} · {{ s.tag }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div></li>{% endfor %}
+      </ol>
+    </div>
+    <aside class="aside">
+      <nav aria-label="All services"><h2>All services</h2>
+        {% for s in services.items %}<a href="/services/{{ s.id }}/"{% if s.id == svc.id %} aria-current="page"{% endif %}>{{ icon(s.icon) }}{{ s.title }}</a>{% endfor %}
+      </nav>
+      <div class="mini-cta"><h3>Discuss this service</h3><p>Tell us your sector, goals and timeline, and we'll suggest a practical next step.</p><a class="btn" href="/contact/?service={{ svc.title | urlencode }}" data-track="cta_click" data-label="service_{{ svc.id }}">Talk to Avardian {{ icon("arrow") }}</a></div>
+    </aside>
+  </div>
+</section>
+{% include "parts/cta.njk" %}

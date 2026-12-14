@@ -2,8 +2,19 @@
 
 A fast static site (Eleventy) with **Decap CMS** at `/admin` and **Google Analytics 4** built in. Hosted on Netlify.
 
-## Pages
-Home · Services · For Colleges · Insights (blog) · Contact (Netlify form) · Privacy & Cookies · Thank-you
+## Pages (21)
+- Home
+- Services overview, plus **9 service detail pages** (`/services/<id>/`), generated automatically from the CMS
+- Sectors · For Colleges · GRC & Standards · How we work
+- Insights (blog) with article pages · Contact (Netlify form) · Privacy & Cookies · Thank-you · 404
+
+## Design & animation
+A light, readable content area with dark hero, call-to-action and footer sections, all in the brand palette. The animations are modelled on popular 21st.dev patterns, written in plain CSS/JS with no framework:
+a network canvas with travelling packets, flashing grid cells, spotlight beams, animated gradient text, a shimmer button,
+a console card with a rotating border beam, spotlight cards that follow the pointer, blur-fade scroll reveals,
+a frameworks marquee and an animated process timeline. All motion is switched off for visitors who set "reduce motion".
+
+Accessibility: an axe-core scan of the main pages against WCAG 2.1 AA reports no violations.
 
 ## What the CMS can edit (`/admin`)
 - **Insights (Blog)**: write, schedule and publish articles with cover images

@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: GRC & Standards
+description: GRC consultation and certification readiness for ISO/IEC 27001, 27701, 27017, 27018, ISO 22301, 45001, 14001, 9001, PCI DSS and SOC 1, 2 and 3.
+---
+{% from "icons.njk" import icon %}
+{% set grcSvc = services.items | selectattr("id", "equalto", "grc") | first %}
+{% set crumbs = [{label:"GRC & Standards"}] %}{% set heroIcon = "check" %}{% set eyebrow = home.grc.eyebrow %}{% set heroTitle = home.grc.title %}{% set heroText = home.grc.text %}
+{% include "parts/page-hero.njk" %}
+<section class="sec">
+  <div class="wrap split top">
+    <header class="sec-head left reveal"><p class="eyebrow">Certification readiness</p><h2>{{ grcSvc.title }}</h2><p>{{ grcSvc.summary }}</p><p class="note-box">{{ home.grc.text2 }}</p></header>
+    <div class="panel reveal"><span class="tag">What's included</span><h3>From gap to audit-ready</h3><ul class="checks">{% for f in grcSvc.features %}<li>{{ f }}</li>{% endfor %}</ul>
+      <p style="margin-top:1.6rem"><a class="link-arrow" href="/services/grc/">Service details {{ icon("arrow") }}</a></p></div>
+  </div>
+</section>
+<section class="sec sec-white">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">Frameworks</p><h2>{{ home.grc.frameworksTitle }}</h2></header>
+    <div class="fw-grid">{% for f in home.grc.frameworks %}<div class="fw reveal" style="--d:{{ (loop.index0 % 4) * 0.05 }}s">{{ icon("shield") }}<strong>{{ f }}</strong></div>{% endfor %}</div>
+    <p class="disclaimer">{{ icon("alert") }}{{ home.grc.disclaimer }}</p>
+  </div>
+</section>
+{% include "parts/cta.njk" %}

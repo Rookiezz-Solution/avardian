@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: Sectors
+description: Avardian supports banking, NBFC and fintech, manufacturing, logistics, healthcare and life sciences teams with security shaped around their sector.
+---
+{% from "icons.njk" import icon %}
+{% set crumbs = [{label:"Sectors"}] %}{% set eyebrow = home.sectors.eyebrow %}{% set heroTitle = home.sectors.title %}{% set heroText = home.sectors.lead + " " + home.sectors.text %}
+{% include "parts/page-hero.njk" %}
+<section class="sec">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">Regulated &amp; operationally critical</p><h2>Sectors we support</h2><p>{{ home.sectors.text2 }}</p></header>
+    {% include "parts/sectors.njk" %}
+  </div>
+</section>
+<section class="sec sec-white">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">What we bring</p><h2>{{ home.pillarsLabel }}</h2></header>
+    <div class="cards">
+      {% for s in home.pillars %}<div class="card reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="icon-box">{{ icon(s.icon) }}</span><h3>{{ s.value }}</h3><p>{{ s.label | capitalize }}</p></div>{% endfor %}
+      <a class="card card-feature reveal" href="/services/" style="grid-column:span 2"><span class="icon-box">{{ icon("layers") }}</span><h3>Tailored to your obligations, risk profile and resources</h3><p>Combine advisory, training and partner services into the right programme for your sector.</p><span class="link-arrow">Explore services {{ icon("arrow") }}</span></a>
+    </div>
+  </div>
+</section>
+{% include "parts/cta.njk" %}

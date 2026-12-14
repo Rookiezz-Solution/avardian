@@ -56,7 +56,7 @@ collections:
           - label: Pillars
             name: pillars
             widget: list
-            fields: [ { label: Bold text, name: value, widget: string }, { label: Text, name: label, widget: string } ]
+            fields: [ { label: Bold text, name: value, widget: string }, { label: Text, name: label, widget: string }, { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend] } ]
           - label: Sectors section
             name: sectors
             widget: object
@@ -66,7 +66,11 @@ collections:
               - { label: Bold lead sentence, name: lead, widget: string }
               - { label: Paragraph 1, name: text, widget: text }
               - { label: Paragraph 2, name: text2, widget: text }
-              - { label: Sectors, name: items, widget: list, field: { label: Sector, name: sector, widget: string } }
+              - label: Sectors
+                name: items
+                widget: list
+                summary: "{{fields.name}}"
+                fields: [ { label: Name, name: name, widget: string }, { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend] } ]
           - label: Services intro
             name: servicesIntro
             widget: object
@@ -92,7 +96,7 @@ collections:
               - label: Steps
                 name: steps
                 widget: list
-                fields: [ { label: Tag, name: tag, widget: string }, { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ]
+                fields: [ { label: Tag, name: tag, widget: string }, { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }, { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend] } ]
           - label: Call-to-action band (all pages)
             name: cta
             widget: object
@@ -116,7 +120,7 @@ collections:
             fields:
               - { label: Title, name: title, widget: string }
               - { label: Anchor ID (lowercase, no spaces), name: id, widget: string, pattern: ['^[a-z0-9-]+$', "Lowercase letters, numbers and dashes only"] }
-              - { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad] }
+              - { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend] }
               - { label: Badge (optional), name: badge, widget: string, required: false }
               - { label: Summary, name: summary, widget: text }
               - { label: Features, name: features, widget: list, field: { label: Feature, name: feature, widget: string } }
@@ -165,7 +169,7 @@ collections:
             widget: list
             required: false
             fields: [ { label: Name, name: name, widget: string }, { label: URL, name: url, widget: string } ]
-          - label: Navigation
+          - label: Navigation (the Services menu is added automatically)
             name: nav
             widget: list
             fields: [ { label: Label, name: label, widget: string }, { label: Link, name: url, widget: string } ]

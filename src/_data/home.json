@@ -4,16 +4,38 @@
     "title": "Stronger security.",
     "titleAccent": "Clearer decisions.",
     "subtitle": "Avardian helps organizations turn cyber security, privacy and resilience into practical business priorities, from boardroom direction to day-to-day execution.",
-    "primaryCta": { "label": "Explore our services", "url": "/services/" },
-    "secondaryCta": { "label": "Talk through a priority", "url": "/contact/" },
+    "primaryCta": {
+      "label": "Explore our services",
+      "url": "/services/"
+    },
+    "secondaryCta": {
+      "label": "Talk through a priority",
+      "url": "/contact/"
+    },
     "note": "Built for complex environments. Delivered with clarity and care."
   },
   "pillarsLabel": "Advice to action: leadership, controls and resilience",
   "pillars": [
-    { "value": "Security & privacy", "label": "governance" },
-    { "value": "Risk-led", "label": "investment decisions" },
-    { "value": "Practical", "label": "implementation support" },
-    { "value": "Capability building", "label": "through training" }
+    {
+      "value": "Security & privacy",
+      "label": "governance",
+      "icon": "shield"
+    },
+    {
+      "value": "Risk-led",
+      "label": "investment decisions",
+      "icon": "trend"
+    },
+    {
+      "value": "Practical",
+      "label": "implementation support",
+      "icon": "layers"
+    },
+    {
+      "value": "Capability building",
+      "label": "through training",
+      "icon": "users"
+    }
   ],
   "sectors": {
     "eyebrow": "Who we support",
@@ -21,7 +43,32 @@
     "lead": "One-size-fits-all security does not work.",
     "text": "Avardian brings governance, privacy, operational resilience and technical security together around the way your organization works.",
     "text2": "We support teams across regulated and operationally critical environments, tailoring priorities to your obligations, risk profile and available resources.",
-    "items": ["Banking & financial services", "NBFC & fintech", "Manufacturing", "Logistics", "Healthcare", "Life sciences"]
+    "items": [
+      {
+        "name": "Banking & financial services",
+        "icon": "bank"
+      },
+      {
+        "name": "NBFC & fintech",
+        "icon": "card"
+      },
+      {
+        "name": "Manufacturing",
+        "icon": "factory"
+      },
+      {
+        "name": "Logistics",
+        "icon": "truck"
+      },
+      {
+        "name": "Healthcare",
+        "icon": "heart"
+      },
+      {
+        "name": "Life sciences",
+        "icon": "flask"
+      }
+    ]
   },
   "servicesIntro": {
     "eyebrow": "What we do",
@@ -34,7 +81,20 @@
     "text": "Avardian helps teams interpret requirements, assess gaps, define ownership and prepare for independent assessment or certification.",
     "text2": "Scope the work to your sector, maturity and goals.",
     "frameworksTitle": "Frameworks & standards we support",
-    "frameworks": ["ISO/IEC 27001:2022", "ISO/IEC 27701:2025", "ISO/IEC 27017", "ISO/IEC 27018", "ISO 22301", "ISO 45001", "ISO 14001", "ISO 9001", "PCI DSS", "SOC 1", "SOC 2 Type I & II", "SOC 3"],
+    "frameworks": [
+      "ISO/IEC 27001:2022",
+      "ISO/IEC 27701:2025",
+      "ISO/IEC 27017",
+      "ISO/IEC 27018",
+      "ISO 22301",
+      "ISO 45001",
+      "ISO 14001",
+      "ISO 9001",
+      "PCI DSS",
+      "SOC 1",
+      "SOC 2 Type I & II",
+      "SOC 3"
+    ],
     "disclaimer": "Consulting and readiness support. Certification and attestation decisions are made by the relevant independent bodies."
   },
   "process": {
@@ -42,9 +102,24 @@
     "title": "Clear priorities, practical progress.",
     "text": "Start with the business need. Build a plan your teams can own. Track the outcomes that matter.",
     "steps": [
-      { "tag": "Listen & assess", "title": "Understand the context", "text": "Clarify business goals, obligations, risk exposure, current controls and available resources." },
-      { "tag": "Focus & design", "title": "Set a realistic direction", "text": "Agree priorities, owners, milestones and the right mix of advisory, training and partner services." },
-      { "tag": "Implement & improve", "title": "Make progress visible", "text": "Support delivery, strengthen capability and revisit the plan as risks and business needs change." }
+      {
+        "tag": "Listen & assess",
+        "title": "Understand the context",
+        "text": "Clarify business goals, obligations, risk exposure, current controls and available resources.",
+        "icon": "eye"
+      },
+      {
+        "tag": "Focus & design",
+        "title": "Set a realistic direction",
+        "text": "Agree priorities, owners, milestones and the right mix of advisory, training and partner services.",
+        "icon": "compass"
+      },
+      {
+        "tag": "Implement & improve",
+        "title": "Make progress visible",
+        "text": "Support delivery, strengthen capability and revisit the plan as risks and business needs change.",
+        "icon": "trend"
+      }
     ]
   },
   "cta": {

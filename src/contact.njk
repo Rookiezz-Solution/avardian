@@ -1,35 +1,33 @@
 ---
 layout: base.njk
 title: Contact
-bodyClass: dark
+description: Talk to Avardian about GRC, security leadership, training, managed services or infrastructure security.
 ---
-{% set eyebrow = "Contact Avardian" %}{% set heroTitle = home.cta.title %}{% set heroText = "Tell us your sector, the security outcome you need, and the timeline you are working toward. We can shape the right combination of advisory and delivery support." %}
-{% include "page-hero.njk" %}
+{% from "icons.njk" import icon %}
+{% set crumbs = [{label:"Contact"}] %}{% set eyebrow = "Contact Avardian" %}{% set heroTitle = home.cta.title %}{% set heroText = "Tell us your sector, the security outcome you need, and the timeline you are working toward. We can shape the right combination of advisory and delivery support." %}
+{% include "parts/page-hero.njk" %}
 <section class="sec">
   <div class="wrap contact">
-    <form class="form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_url" id="contact-form">
+    <form class="form reveal" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_url" id="contact-form">
+      <h2>Send us a message</h2>
       <input type="hidden" name="form-name" value="contact">
       <p hidden><label>Leave empty <input name="company_url"></label></p>
       <div class="row"><label>Full name<input name="name" required autocomplete="name"></label><label>Work email<input type="email" name="email" required autocomplete="email"></label></div>
-      <div class="row"><label>Organization<input name="company" autocomplete="organization"></label><label>Phone<input type="tel" name="phone" autocomplete="tel"></label></div>
+      <div class="row"><label>Organization<input name="company" autocomplete="organization"></label><label>Phone <small>(optional)</small><input type="tel" name="phone" autocomplete="tel"></label></div>
       <div class="row">
-        <label>Sector<select name="sector"><option value="">Select…</option>{% for s in home.sectors.items %}<option>{{ s }}</option>{% endfor %}<option>College / University</option><option>Other</option></select></label>
-        <label>Service of interest<select name="service" id="service"><option value="">Select…</option>{% for s in services.items %}<option>{{ s.title }}</option>{% endfor %}<option value="Academic partnership">Academic partnership</option><option>Not sure yet</option></select></label>
+        <label>Sector<select name="sector"><option value="">Select your sector</option>{% for s in home.sectors.items %}<option>{{ s.name }}</option>{% endfor %}<option>College / University</option><option>Other</option></select></label>
+        <label>Service of interest<select name="service" id="service"><option value="">Select a service</option>{% for s in services.items %}<option>{{ s.title }}</option>{% endfor %}<option>Academic partnership</option><option>Not sure yet</option></select></label>
       </div>
       <label>Your goals, timeline and environment<textarea name="message" rows="5" required></textarea></label>
-      <button class="btn btn-glow" type="submit">Send message →</button>
-      <p class="fine">🔒 Your details are encrypted in transit and used only to respond to your enquiry.</p>
+      <button class="btn btn-primary btn-shine" type="submit">Send message {{ icon("arrow") }}</button>
+      <p class="fine">Your details are used only to respond to your enquiry. See our <a href="/privacy/">privacy notice</a>.</p>
     </form>
-    <aside class="contact-side">
-      <div class="term small">
-        <div class="term-bar"><i></i><i></i><i></i><span>contact.info</span></div>
-        <dl>
-          <dt>email</dt><dd><a href="mailto:{{ settings.email }}" data-track="contact_click" data-label="email">{{ settings.email }}</a></dd>
-          <dt>phone</dt><dd><a href="tel:{{ settings.phone | replace(' ', '') }}" data-track="contact_click" data-label="phone">{{ settings.phone }}</a></dd>
-          {% if settings.whatsapp %}<dt>whatsapp</dt><dd><a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp">Chat on WhatsApp →</a></dd>{% endif %}
-          {% if settings.address %}<dt>address</dt><dd>{{ settings.address }}</dd>{% endif %}
-        </dl>
-      </div>
-    </aside>
+    <div class="contact-cards">
+      <a class="c-card reveal" href="mailto:{{ settings.email }}" data-track="contact_click" data-label="email"><span class="icon-box">{{ icon("mail") }}</span><div><small>Email Avardian</small><strong>{{ settings.email }}</strong></div></a>
+      <a class="c-card reveal" href="tel:{{ settings.phone | replace(' ', '') }}" data-track="contact_click" data-label="phone"><span class="icon-box">{{ icon("phone") }}</span><div><small>Call</small><strong>{{ settings.phone }}</strong></div></a>
+      {% if settings.whatsapp %}<a class="c-card reveal" href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp"><span class="icon-box">{{ icon("chat") }}</span><div><small>WhatsApp</small><strong>Chat with us</strong></div></a>{% endif %}
+      {% if settings.address %}<div class="c-card reveal"><span class="icon-box">{{ icon("compass") }}</span><div><small>Address</small><strong>{{ settings.address }}</strong></div></div>{% endif %}
+      <div class="panel panel-dark reveal"><span class="tag">For colleges</span><h3>Academic partnerships</h3><p>Choose "Academic partnership" in the form to discuss training, capstone projects or faculty development.</p></div>
+    </div>
   </div>
 </section>
