@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: For Colleges & Universities
+bodyClass: dark
+---
+{% from "icons.njk" import icon %}
+{% set eyebrow = colleges.eyebrow %}{% set heroTitle = colleges.title %}{% set heroText = colleges.lead + " " + colleges.text %}
+{% include "page-hero.njk" %}
+<section class="sec">
+  <div class="wrap mv">
+    <div class="mv-card"><span class="card-ico">{{ icon("grad") }}</span><span class="step">{{ colleges.pathways.tag | upper }}</span><h3>{{ colleges.pathways.title }}</h3><ul class="ticks">{% for i in colleges.pathways.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
+    <div class="mv-card"><span class="card-ico">{{ icon("cpu") }}</span><span class="step">{{ colleges.planned.tag | upper }}</span><h3>{{ colleges.planned.title }}</h3><ul class="ticks ticks-soft">{% for i in colleges.planned.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap cta-in">
+    <div><p class="eyebrow">// Academic partnership</p><h2>{{ colleges.closing }}</h2></div>
+    <a class="btn btn-glow" href="/contact/?topic=academic" data-track="cta_click" data-label="academic">{{ colleges.buttonLabel }} →</a>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+layout: base.njk
+title: Contact
+bodyClass: dark
+---
+{% set eyebrow = "Contact Avardian" %}{% set heroTitle = home.cta.title %}{% set heroText = "Tell us your sector, the security outcome you need, and the timeline you are working toward. We can shape the right combination of advisory and delivery support." %}
+{% include "page-hero.njk" %}
+<section class="sec">
+  <div class="wrap contact">
+    <form class="form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_url" id="contact-form">
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Leave empty <input name="company_url"></label></p>
+      <div class="row"><label>Full name<input name="name" required autocomplete="name"></label><label>Work email<input type="email" name="email" required autocomplete="email"></label></div>
+      <div class="row"><label>Organization<input name="company" autocomplete="organization"></label><label>Phone<input type="tel" name="phone" autocomplete="tel"></label></div>
+      <div class="row">
+        <label>Sector<select name="sector"><option value="">Select…</option>{% for s in home.sectors.items %}<option>{{ s }}</option>{% endfor %}<option>College / University</option><option>Other</option></select></label>
+        <label>Service of interest<select name="service" id="service"><option value="">Select…</option>{% for s in services.items %}<option>{{ s.title }}</option>{% endfor %}<option value="Academic partnership">Academic partnership</option><option>Not sure yet</option></select></label>
+      </div>
+      <label>Your goals, timeline and environment<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn-glow" type="submit">Send message →</button>
+      <p class="fine">🔒 Your details are encrypted in transit and used only to respond to your enquiry.</p>
+    </form>
+    <aside class="contact-side">
+      <div class="term small">
+        <div class="term-bar"><i></i><i></i><i></i><span>contact.info</span></div>
+        <dl>
+          <dt>email</dt><dd><a href="mailto:{{ settings.email }}" data-track="contact_click" data-label="email">{{ settings.email }}</a></dd>
+          <dt>phone</dt><dd><a href="tel:{{ settings.phone | replace(' ', '') }}" data-track="contact_click" data-label="phone">{{ settings.phone }}</a></dd>
+          {% if settings.whatsapp %}<dt>whatsapp</dt><dd><a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp">Chat on WhatsApp →</a></dd>{% endif %}
+          {% if settings.address %}<dt>address</dt><dd>{{ settings.address }}</dd>{% endif %}
+        </dl>
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+layout: base.njk
+bodyClass: dark
+---
+<article>
+  <section class="page-hero"><div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap narrow"><p class="eyebrow"><span class="dot"></span>{{ category or "Insight" }} · <time datetime="{{ page.date | isoDate }}">{{ page.date | date }}</time>{% if author %} · {{ author }}{% endif %}</p><h1>{{ title }}</h1>{% if summary %}<p class="lead">{{ summary }}</p>{% endif %}</div>
+  </section>
+  <section class="sec"><div class="wrap narrow prose">
+    {% if image %}<img src="{{ image }}" alt="" class="post-img">{% endif %}
+    {{ content | safe }}
+    <p><a href="/insights/">← All insights</a></p>
+  </div></section>
+</article>
+{% include "cta.njk" %}

@@ -1,0 +1,11 @@
+---
+layout: base.njk
+title: Insights
+bodyClass: dark
+---
+{% set eyebrow = "Insights" %}{% set heroTitle = "Threat intelligence & security insights" %}{% set heroText = "Practical guidance on security leadership, GRC, AI security and resilience from the Avardian team." %}
+{% include "page-hero.njk" %}
+<section class="sec"><div class="wrap">
+  {% if collections.posts.length %}<div class="posts">{% for post in collections.posts %}{% include "post-card.njk" %}{% endfor %}</div>
+  {% else %}<p>No articles yet. Publish one from the CMS at <code>/admin</code>.</p>{% endif %}
+</div></section>

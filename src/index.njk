@@ -1,0 +1,102 @@
+---
+layout: base.njk
+title: Home
+bodyClass: dark
+---
+{% from "icons.njk" import icon %}
+<section class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>{{ home.hero.eyebrow }}</p>
+      <h1>{{ home.hero.title }}<br><span class="grad">{{ home.hero.titleAccent }}</span></h1>
+      <p class="lead">{{ home.hero.subtitle }}</p>
+      <div class="actions">
+        <a class="btn btn-glow" href="{{ home.hero.primaryCta.url }}" data-track="cta_click" data-label="hero_primary">{{ home.hero.primaryCta.label }} <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="{{ home.hero.secondaryCta.url }}" data-track="cta_click" data-label="hero_secondary">{{ home.hero.secondaryCta.label }}</a>
+      </div>
+      <p class="hero-note">{{ home.hero.note }}</p>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i><span>avardian ~ security-posture</span><b class="live">● ACTIVE</b></div>
+      <pre class="term-body" id="term"><span class="p">$</span> avardian assess --scope organization
+<span class="c"># mapping risk, controls &amp; obligations…</span>
+<span class="ok">[✓]</span> governance     <span class="dim">……</span> <span class="ok">defined</span>
+<span class="ok">[✓]</span> risk register  <span class="dim">……</span> <span class="ok">prioritised</span>
+<span class="ok">[✓]</span> ISO/IEC 27001  <span class="dim">……</span> <span class="ok">gap-assessed</span>
+<span class="wa">[»]</span> controls       <span class="dim">……</span> <span class="wa">implementing</span>
+<span class="wa">[»]</span> team training  <span class="dim">……</span> <span class="wa">in progress</span>
+<span class="p">$</span> <span class="cursor">▋</span></pre>
+      <div class="radar"><div class="sweep"></div><span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band">
+  <div class="wrap">
+    <p class="band-label">{{ home.pillarsLabel }}</p>
+    <div class="stats">{% for s in home.pillars %}<div class="stat"><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="sec" id="sectors">
+  <div class="wrap split">
+    <header class="sec-head left"><p class="eyebrow">// {{ home.sectors.eyebrow }}</p><h2>{{ home.sectors.title }}</h2>
+      <p><b class="hl">{{ home.sectors.lead }}</b> {{ home.sectors.text }}</p><p>{{ home.sectors.text2 }}</p></header>
+    <ul class="sector-grid">{% for i in home.sectors.items %}<li><span class="step">SEC_0{{ loop.index }}</span>{{ i }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="services">
+  <div class="wrap">
+    <header class="sec-head"><p class="eyebrow">// {{ home.servicesIntro.eyebrow }}</p><h2>{{ home.servicesIntro.title }}</h2><p>{{ home.servicesIntro.text }}</p></header>
+    <div class="cards">
+      {% for s in services.items %}
+      <a class="card" href="/services/#{{ s.id }}">
+        <span class="card-ico">{{ icon(s.icon) }}</span>
+        {% if s.badge %}<span class="badge">{{ s.badge }}</span>{% endif %}
+        <h3>{{ s.title }}</h3><p>{{ s.summary }}</p><span class="more">Explore →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="colleges-teaser">
+  <div class="wrap split">
+    <header class="sec-head left"><p class="eyebrow">// {{ colleges.eyebrow }}</p><h2>{{ colleges.title }}</h2><p><b class="hl">{{ colleges.lead }}</b> {{ colleges.text }}</p>
+      <a class="btn btn-ghost" href="/colleges/">Academic partnerships →</a></header>
+    <div class="term small"><div class="term-bar"><i></i><i></i><i></i><span>{{ colleges.pathways.tag | lower | replace(" ", "_") }}</span></div>
+      <ul class="ticks">{% for i in colleges.pathways.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="grc">
+  <div class="wrap">
+    <header class="sec-head"><p class="eyebrow">// {{ home.grc.eyebrow }}</p><h2>{{ home.grc.title }}</h2><p>{{ home.grc.text }} {{ home.grc.text2 }}</p></header>
+    <h3 class="sub-center">{{ home.grc.frameworksTitle }}</h3>
+    <ul class="chips">{% for c in home.grc.frameworks %}<li>{{ icon("shield") }}{{ c }}</li>{% endfor %}</ul>
+    <p class="fine center">{{ home.grc.disclaimer }}</p>
+  </div>
+</section>
+
+<section class="sec" id="approach">
+  <div class="wrap">
+    <header class="sec-head"><p class="eyebrow">// {{ home.process.eyebrow }}</p><h2>{{ home.process.title }}</h2><p>{{ home.process.text }}</p></header>
+    <ol class="process">
+      {% for s in home.process.steps %}<li><span class="step">0{{ loop.index }} · {{ s.tag | upper }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% if collections.posts.length %}
+<section class="sec sec-alt">
+  <div class="wrap">
+    <header class="sec-head"><p class="eyebrow">// Insights</p><h2>Latest insights</h2></header>
+    <div class="posts">{% for post in collections.posts | limit(3) %}{% include "post-card.njk" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% include "cta.njk" %}

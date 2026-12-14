@@ -1,0 +1,12 @@
+---
+layout: base.njk
+title: Privacy & Cookies
+bodyClass: dark
+---
+{% set eyebrow = "Legal" %}{% set heroTitle = "Privacy & Cookies" %}
+{% include "page-hero.njk" %}
+<section class="sec"><div class="wrap narrow prose">
+<p>{{ settings.siteName }} uses Google Analytics 4 to understand how visitors use this website. Analytics cookies are only set after you click <b>Accept</b> on the cookie banner; IP addresses are anonymised and we use no advertising cookies.</p>
+<p>Information you submit through our contact form is used only to respond to your enquiry. To ask about or delete your data, email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>.</p>
+<p><button class="btn btn-ghost btn-sm" onclick="localStorage.removeItem('av-consent');location.reload()">Change cookie preferences</button></p>
+</div></section>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title and page.url != "/" %}{{ title }} | {% endif %}{{ settings.siteName }} {{ settings.tagline }}</title>
+<meta name="description" content="{{ description or settings.metaDescription }}">
+<link rel="canonical" href="{{ settings.siteUrl }}{{ page.url }}">
+<meta property="og:title" content="{{ title or settings.siteName }}">
+<meta property="og:description" content="{{ description or settings.metaDescription }}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#191970">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+{%- if settings.ga4Id %}
+<!-- Google Analytics 4 with Consent Mode v2: analytics storage stays denied until the visitor accepts -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: localStorage.getItem('av-consent') === 'granted' ? 'granted' : 'denied' });
+  gtag('js', new Date());
+  gtag('config', '{{ settings.ga4Id }}', { anonymize_ip: true });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.ga4Id }}"></script>
+{%- endif %}
+</head>
+<body class="{{ bodyClass }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a href="/" class="brand" aria-label="{{ settings.siteName }} home"><img src="/assets/img/logo.svg" alt="" width="34" height="38"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu">
+      {%- for item in settings.nav %}
+      <a href="{{ item.url }}"{% if page.url == item.url or (item.url != "/" and page.url.startsWith(item.url)) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endfor %}
+      <a class="btn btn-sm" href="{{ settings.ctaUrl }}" data-track="cta_click" data-label="nav">{{ settings.ctaLabel }}</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a href="/" class="brand brand-light"><img src="/assets/img/logo.svg" alt="" width="34" height="38"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
+      <p class="muted">{{ settings.footerLine }}</p>
+    </div>
+    <div><h4>Company</h4>{% for item in settings.nav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}</div>
+    <div><h4>Services</h4>{% for s in services.items %}<a href="/services/#{{ s.id }}">{{ s.title }}</a>{% endfor %}</div>
+    <div><h4>Contact</h4>
+      <a href="mailto:{{ settings.email }}" data-track="contact_click" data-label="email">{{ settings.email }}</a>
+      <a href="tel:{{ settings.phone | replace(' ', '') }}" data-track="contact_click" data-label="phone">{{ settings.phone }}</a>
+      {% if settings.whatsapp %}<a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp">WhatsApp</a>{% endif %}
+      {% if settings.address %}<p class="muted">{{ settings.address }}</p>{% endif %}
+      <p class="social">{% for s in settings.socials %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}</p>
+    </div>
+  </div>
+  <div class="wrap foot-bar"><span>© <span id="yr">2026</span> {{ settings.siteName }}. All rights reserved.</span><a href="/privacy/">Privacy &amp; Cookies</a></div>
+</footer>
+{%- if settings.ga4Id %}
+<div class="consent" id="consent" hidden role="dialog" aria-label="Cookie consent">
+  <p>We use analytics cookies to understand how visitors use our site. No advertising cookies. <a href="/privacy/">Learn more</a></p>
+  <div><button class="btn btn-ghost btn-sm" data-consent="denied">Decline</button><button class="btn btn-sm" data-consent="granted">Accept</button></div>
+</div>
+{%- endif %}
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+# Avardian CMS (Decap CMS). Editors log in at https://your-site/admin/
+# Every save commits to GitHub, and Netlify rebuilds the site automatically (about 1 minute).
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/avardian-website   # <-- change to your GitHub repo
+  branch: main
+  base_url: https://api.netlify.com            # Netlify provides the GitHub OAuth login
+
+local_backend: true      # allows editing locally with `npx decap-server`
+publish_mode: editorial_workflow   # Drafts -> In review -> Ready, before going live
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+site_url: https://www.avardian.com
+logo_url: /assets/img/logo.svg
+
+collections:
+  # ---------- BLOG ----------
+  - name: posts
+    label: "Insights (Blog)"
+    label_singular: "Article"
+    folder: src/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "insights/{{slug}}/"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publish date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Category, name: category, widget: select, options: [Advisory, GRC, AI Security, Training, Cloud, Leadership, News] }
+      - { label: Author, name: author, widget: string, default: Avardian }
+      - { label: Summary (shown on cards & Google), name: summary, widget: text }
+      - { label: Cover image, name: image, widget: image, required: false }
+      - { label: Hide from site (draft), name: draft, widget: boolean, default: false, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  # ---------- PAGES ----------
+  - name: pages
+    label: "Website Pages"
+    editor: { preview: false }
+    files:
+      - name: home
+        label: "Home page"
+        file: src/_data/home.json
+        fields:
+          - label: Hero
+            name: hero
+            widget: object
+            fields:
+              - { label: Small label above heading, name: eyebrow, widget: string }
+              - { label: Heading line 1, name: title, widget: string }
+              - { label: Heading line 2 (gradient), name: titleAccent, widget: string }
+              - { label: Sub-heading, name: subtitle, widget: text }
+              - { label: Primary button, name: primaryCta, widget: object, fields: [ { label: Label, name: label, widget: string }, { label: Link, name: url, widget: string } ] }
+              - { label: Secondary button, name: secondaryCta, widget: object, fields: [ { label: Label, name: label, widget: string }, { label: Link, name: url, widget: string } ] }
+              - { label: Note under buttons, name: note, widget: string }
+          - { label: Pillars band label, name: pillarsLabel, widget: string }
+          - label: Pillars
+            name: pillars
+            widget: list
+            fields: [ { label: Bold text, name: value, widget: string }, { label: Text, name: label, widget: string } ]
+          - label: Sectors section
+            name: sectors
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading, name: title, widget: string }
+              - { label: Bold lead sentence, name: lead, widget: string }
+              - { label: Paragraph 1, name: text, widget: text }
+              - { label: Paragraph 2, name: text2, widget: text }
+              - { label: Sectors, name: items, widget: list, field: { label: Sector, name: sector, widget: string } }
+          - label: Services intro
+            name: servicesIntro
+            widget: object
+            fields: [ { label: Eyebrow, name: eyebrow, widget: string }, { label: Heading, name: title, widget: string }, { label: Text, name: text, widget: text } ]
+          - label: GRC section
+            name: grc
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading, name: title, widget: string }
+              - { label: Paragraph 1, name: text, widget: text }
+              - { label: Paragraph 2, name: text2, widget: string }
+              - { label: Frameworks heading, name: frameworksTitle, widget: string }
+              - { label: Frameworks, name: frameworks, widget: list, field: { label: Framework, name: framework, widget: string } }
+              - { label: Disclaimer, name: disclaimer, widget: text }
+          - label: How we work
+            name: process
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - label: Steps
+                name: steps
+                widget: list
+                fields: [ { label: Tag, name: tag, widget: string }, { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ]
+          - label: Call-to-action band (all pages)
+            name: cta
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Button label, name: buttonLabel, widget: string }
+              - { label: Button link, name: buttonUrl, widget: string }
+
+      - name: services
+        label: "Services"
+        file: src/_data/services.json
+        fields:
+          - { label: Page heading, name: title, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - label: Services
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Anchor ID (lowercase, no spaces), name: id, widget: string, pattern: ['^[a-z0-9-]+$', "Lowercase letters, numbers and dashes only"] }
+              - { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad] }
+              - { label: Badge (optional), name: badge, widget: string, required: false }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Features, name: features, widget: list, field: { label: Feature, name: feature, widget: string } }
+              - { label: Extra detail (optional), name: body, widget: markdown, required: false }
+
+      - name: colleges
+        label: "For Colleges"
+        file: src/_data/colleges.json
+        fields:
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Heading, name: title, widget: string }
+          - { label: Lead, name: lead, widget: string }
+          - { label: Text, name: text, widget: text }
+          - label: Engagement pathways
+            name: pathways
+            widget: object
+            fields: [ { label: Tag, name: tag, widget: string }, { label: Title, name: title, widget: string }, { label: Items, name: items, widget: list, field: { label: Item, name: item, widget: string } } ]
+          - label: Planned offerings
+            name: planned
+            widget: object
+            fields: [ { label: Tag, name: tag, widget: string }, { label: Title, name: title, widget: string }, { label: Items, name: items, widget: list, field: { label: Item, name: item, widget: string } } ]
+          - { label: Closing line, name: closing, widget: string }
+          - { label: Button label, name: buttonLabel, widget: string }
+
+  # ---------- SETTINGS ----------
+  - name: settings
+    label: "Site Settings"
+    editor: { preview: false }
+    files:
+      - name: general
+        label: "General, Contact & Analytics"
+        file: src/_data/settings.json
+        fields:
+          - { label: Site name, name: siteName, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Footer line, name: footerLine, widget: string }
+          - { label: Site URL, name: siteUrl, widget: string }
+          - { label: Default SEO description, name: metaDescription, widget: text }
+          - { label: "Google Analytics 4 Measurement ID (e.g. G-XXXXXXXXXX)", name: ga4Id, widget: string, required: false, hint: "Find it in Google Analytics > Admin > Data streams. Leave empty to disable analytics.", pattern: ['^$|^G-[A-Z0-9]+$', "Must look like G-XXXXXXXXXX"] }
+          - { label: Email, name: email, widget: string }
+          - { label: Phone, name: phone, widget: string }
+          - { label: WhatsApp number (digits with country code), name: whatsapp, widget: string, required: false }
+          - { label: Address, name: address, widget: text, required: false }
+          - label: Social links
+            name: socials
+            widget: list
+            required: false
+            fields: [ { label: Name, name: name, widget: string }, { label: URL, name: url, widget: string } ]
+          - label: Navigation
+            name: nav
+            widget: list
+            fields: [ { label: Label, name: label, widget: string }, { label: Link, name: url, widget: string } ]
+          - { label: Header button label, name: ctaLabel, widget: string }
+          - { label: Header button link, name: ctaUrl, widget: string }

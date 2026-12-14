@@ -1,0 +1,23 @@
+{
+  "siteName": "Avardian",
+  "tagline": "Cyber Security Services",
+  "footerLine": "Security leadership, advisory and training.",
+  "siteUrl": "https://www.avardian.com",
+  "metaDescription": "Avardian helps organizations turn cyber security, privacy and resilience into practical business priorities, from boardroom direction to day-to-day execution.",
+  "ga4Id": "",
+  "email": "contact.avardian@gmail.com",
+  "phone": "+91 93459 74672",
+  "whatsapp": "919345974672",
+  "address": "",
+  "socials": [],
+  "nav": [
+    { "label": "Services", "url": "/services/" },
+    { "label": "Sectors", "url": "/#sectors" },
+    { "label": "For Colleges", "url": "/colleges/" },
+    { "label": "GRC & Standards", "url": "/#grc" },
+    { "label": "How we work", "url": "/#approach" },
+    { "label": "Insights", "url": "/insights/" }
+  ],
+  "ctaLabel": "Talk to Avardian",
+  "ctaUrl": "/contact/"
+}

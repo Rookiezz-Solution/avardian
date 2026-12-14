@@ -1,0 +1,18 @@
+{
+  "eyebrow": "Academic partnerships",
+  "title": "For Colleges & Universities",
+  "lead": "Bringing cybersecurity practice into the classroom.",
+  "text": "Avardian helps colleges strengthen faculty capability, give students hands-on industry experience, and connect cybersecurity education with real-world needs.",
+  "pathways": {
+    "tag": "Engagement pathways",
+    "title": "Practical academic collaboration",
+    "items": ["Cyber security training", "Professor of Practice as a service", "Capstone projects", "Faculty development programs"]
+  },
+  "planned": {
+    "tag": "Planned offerings",
+    "title": "Expanding academic services",
+    "items": ["Cybersecurity curriculum advisory", "CTF and cyber-range workshops", "Cyber lab setup", "Internships", "Academic–industry research collaboration"]
+  },
+  "closing": "Start with your institution’s learning goals, faculty needs and student experience.",
+  "buttonLabel": "Discuss an academic partnership"
+}
