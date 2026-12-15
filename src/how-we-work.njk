@@ -5,7 +5,7 @@ description: Start with the business need, build a plan your teams can own, and 
 ---
 {% from "icons.njk" import icon %}
 {% set crumbs = [{label:"How we work"}] %}{% set heroIcon = "compass" %}{% set eyebrow = home.process.eyebrow %}{% set heroTitle = home.process.title %}{% set heroText = home.process.text %}
-{% include "parts/page-hero.njk" %}
+{% set heroBg = "/assets/img/stock/bg-approach.webp" %}{% include "parts/page-hero.njk" %}
 <section class="sec">
   <div class="wrap"><header class="sec-head reveal"><p class="eyebrow">Three stages</p><h2>From context to visible progress</h2></header>{% include "parts/timeline.njk" %}</div>
 </section>

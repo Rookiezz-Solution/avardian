@@ -12,7 +12,8 @@
       "label": "Talk through a priority",
       "url": "/contact/"
     },
-    "note": "Built for complex environments. Delivered with clarity and care."
+    "note": "Built for complex environments. Delivered with clarity and care.",
+    "bgImage": "/assets/img/stock/hero-circuit.webp"
   },
   "pillarsLabel": "Advice to action: leadership, controls and resilience",
   "pillars": [
@@ -46,27 +47,33 @@
     "items": [
       {
         "name": "Banking & financial services",
-        "icon": "bank"
+        "icon": "bank",
+        "image": "/assets/img/stock/sec-banking.webp"
       },
       {
         "name": "NBFC & fintech",
-        "icon": "card"
+        "icon": "card",
+        "image": "/assets/img/stock/sec-fintech.webp"
       },
       {
         "name": "Manufacturing",
-        "icon": "factory"
+        "icon": "factory",
+        "image": "/assets/img/stock/sec-manufacturing.webp"
       },
       {
         "name": "Logistics",
-        "icon": "truck"
+        "icon": "truck",
+        "image": "/assets/img/stock/sec-logistics.webp"
       },
       {
         "name": "Healthcare",
-        "icon": "heart"
+        "icon": "heart",
+        "image": "/assets/img/stock/sec-healthcare.webp"
       },
       {
         "name": "Life sciences",
-        "icon": "flask"
+        "icon": "flask",
+        "image": "/assets/img/stock/sec-life-sciences.webp"
       }
     ]
   },
@@ -120,13 +127,16 @@
         "text": "Support delivery, strengthen capability and revisit the plan as risks and business needs change.",
         "icon": "trend"
       }
-    ]
+    ],
+    "image": "/assets/img/stock/team-work.webp",
+    "imageAlt": "Team collaborating at laptops"
   },
   "cta": {
     "eyebrow": "Start a conversation",
     "title": "What security priority are you working through?",
     "text": "Tell us about your goals, timeline and operating environment. We can help identify a practical next step across GRC, leadership, training, managed services or infrastructure security.",
     "buttonLabel": "Contact Avardian",
-    "buttonUrl": "/contact/"
+    "buttonUrl": "/contact/",
+    "bgImage": "/assets/img/stock/bg-earth.webp"
   }
 }

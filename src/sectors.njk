@@ -5,7 +5,7 @@ description: Avardian supports banking, NBFC and fintech, manufacturing, logisti
 ---
 {% from "icons.njk" import icon %}
 {% set crumbs = [{label:"Sectors"}] %}{% set eyebrow = home.sectors.eyebrow %}{% set heroTitle = home.sectors.title %}{% set heroText = home.sectors.lead + " " + home.sectors.text %}
-{% include "parts/page-hero.njk" %}
+{% set heroBg = "/assets/img/stock/bg-sectors.webp" %}{% include "parts/page-hero.njk" %}
 <section class="sec">
   <div class="wrap">
     <header class="sec-head reveal"><p class="eyebrow">Regulated &amp; operationally critical</p><h2>Sectors we support</h2><p>{{ home.sectors.text2 }}</p></header>

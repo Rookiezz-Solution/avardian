@@ -6,7 +6,7 @@ description: GRC consultation and certification readiness for ISO/IEC 27001, 277
 {% from "icons.njk" import icon %}
 {% set grcSvc = services.items | selectattr("id", "equalto", "grc") | first %}
 {% set crumbs = [{label:"GRC & Standards"}] %}{% set heroIcon = "check" %}{% set eyebrow = home.grc.eyebrow %}{% set heroTitle = home.grc.title %}{% set heroText = home.grc.text %}
-{% include "parts/page-hero.njk" %}
+{% set heroBg = "/assets/img/stock/bg-grc.webp" %}{% include "parts/page-hero.njk" %}
 <section class="sec">
   <div class="wrap split top">
     <header class="sec-head left reveal"><p class="eyebrow">Certification readiness</p><h2>{{ grcSvc.title }}</h2><p>{{ grcSvc.summary }}</p><p class="note-box">{{ home.grc.text2 }}</p></header>

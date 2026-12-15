@@ -56,6 +56,42 @@
 
   if (reduce) { all('#console .ln').forEach(l => l.classList.add('on')); return; }
 
+  /* ---------- Word-by-word heading reveal ---------- */
+  all('.split-words').forEach(h => {
+    const words = h.textContent.trim().split(/\s+/);
+    h.setAttribute('aria-label', h.textContent.trim());
+    h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
+  });
+
+  /* ---------- Scroll progress bar + parallax banner photos ---------- */
+  const bar = document.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+  const plx = all('[data-parallax]');
+  let ticking = false;
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    plx.forEach(img => { if (scrollY < innerHeight * 1.5) img.style.transform = `translate3d(0, ${scrollY * 0.25}px, 0)`; });
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* ---------- 3D tilt on framed images ---------- */
+  if (matchMedia('(hover:hover)').matches) {
+    all('.tilt').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+    /* glow that follows the pointer on primary buttons */
+    all('.btn-primary').forEach(b => b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', `${e.clientX - r.left}px`); b.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }));
+  }
+
   /* ---------- Console lines appear one by one ---------- */
   all('#console .ln').forEach((l, i) => setTimeout(() => l.classList.add('on'), 600 + i * 320));
 

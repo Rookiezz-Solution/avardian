@@ -10,7 +10,7 @@ eleventyComputed:
   description: "{{ svc.summary }}"
 ---
 {% from "icons.njk" import icon %}
-{% set crumbs = [{label:"Services", url:"/services/"}, {label: svc.title}] %}{% set heroIcon = svc.icon %}{% set eyebrow = svc.badge or "Avardian service" %}{% set heroTitle = svc.title %}{% set heroText = svc.summary %}
+{% set crumbs = [{label:"Services", url:"/services/"}, {label: svc.title}] %}{% set heroIcon = svc.icon %}{% set eyebrow = svc.badge or "Avardian service" %}{% set heroTitle = svc.title %}{% set heroText = svc.summary %}{% set heroImage = svc.image %}{% set heroImageAlt = svc.imageAlt %}{% set heroBg = "/assets/img/stock/hero-circuit.webp" %}
 {% include "parts/page-hero.njk" %}
 <section class="sec">
   <div class="wrap svc-layout">
@@ -20,7 +20,7 @@ eleventyComputed:
         {% for f in svc.features %}<li class="reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="num">0{{ loop.index }}</span>{{ f }}</li>{% endfor %}
       </ul>
       {% if svc.body %}<div class="prose reveal" style="margin-top:2.5rem">{{ svc.body | safe }}</div>{% endif %}
-      {% if svc.badge %}<p class="disclaimer" style="margin:2rem 0 0">{{ icon("layers") }}This service is delivered through Avardian's {{ svc.badge | lower }}, with scope and response expectations agreed to your needs.</p>{% endif %}
+      {% if svc.badge %}<p class="disclaimer" style="margin:2rem 0 0">{{ icon("layers") }}This service is delivered through Avardian's {{ svc.badge | replace('partnerships','partners') }}, with scope and response expectations agreed to your needs.</p>{% endif %}
 
       <header class="sec-head left reveal" style="margin:4.5rem 0 2rem"><p class="eyebrow">{{ home.process.eyebrow }}</p><h2>{{ home.process.title }}</h2></header>
       <ol class="steps-v" style="margin:0">

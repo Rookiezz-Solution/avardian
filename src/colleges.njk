@@ -5,7 +5,7 @@ description: Avardian helps colleges strengthen faculty capability, give student
 ---
 {% from "icons.njk" import icon %}
 {% set crumbs = [{label:"For Colleges"}] %}{% set heroIcon = "grad" %}{% set eyebrow = colleges.eyebrow %}{% set heroTitle = colleges.title %}{% set heroText = colleges.lead + " " + colleges.text %}
-{% include "parts/page-hero.njk" %}
+{% set heroBg = colleges.heroImage %}{% set heroImage = colleges.image %}{% set heroImageAlt = colleges.imageAlt %}{% include "parts/page-hero.njk" %}
 <section class="sec">
   <div class="wrap"><header class="sec-head reveal"><p class="eyebrow">How we collaborate</p><h2>Academic services</h2></header></div>
   <div class="wrap duo">

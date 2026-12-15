@@ -3,6 +3,7 @@ title: "Ransomware readiness: a 10-point checklist for 2027"
 date: 2026-12-01
 category: Advisory
 author: Avardian
+image: /assets/img/stock/post-ransomware.webp
 summary: The controls that most often decide whether a ransomware attack becomes an incident or a headline.
 ---
 Ransomware remains the most disruptive threat facing mid-sized organisations. These ten controls make the biggest difference:

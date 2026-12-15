@@ -1,9 +1,9 @@
 {% from "icons.njk" import icon %}
 <div class="cards">
   {% for s in services.items %}
-  <a class="card reveal{% if loop.first and featureFirst %} card-feature{% endif %}" href="/services/{{ s.id }}/" style="--d:{{ (loop.index0 % 3) * 0.08 }}s">
+  <a class="card card-media reveal" href="/services/{{ s.id }}/" style="--d:{{ (loop.index0 % 3) * 0.08 }}s">
+    <span class="card-img">{% if s.image %}<img src="{{ s.image }}" alt="" loading="lazy" width="900" height="600">{% endif %}{% if s.badge %}<span class="badge badge-img">{{ s.badge }}</span>{% endif %}</span>
     <span class="icon-box">{{ icon(s.icon) }}</span>
-    {% if s.badge %}<span class="badge">{{ s.badge }}</span>{% endif %}
     <h3>{{ s.title }}</h3><p>{{ s.summary }}</p>
     <span class="link-arrow">Explore service {{ icon("arrow") }}</span>
   </a>

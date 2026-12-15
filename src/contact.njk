@@ -5,7 +5,7 @@ description: Talk to Avardian about GRC, security leadership, training, managed 
 ---
 {% from "icons.njk" import icon %}
 {% set crumbs = [{label:"Contact"}] %}{% set eyebrow = "Contact Avardian" %}{% set heroTitle = home.cta.title %}{% set heroText = "Tell us your sector, the security outcome you need, and the timeline you are working toward. We can shape the right combination of advisory and delivery support." %}
-{% include "parts/page-hero.njk" %}
+{% set heroBg = "/assets/img/stock/bg-contact.webp" %}{% include "parts/page-hero.njk" %}
 <section class="sec">
   <div class="wrap contact">
     <form class="form reveal" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_url" id="contact-form">

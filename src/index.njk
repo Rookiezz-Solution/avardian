@@ -4,13 +4,14 @@ title: Home
 ---
 {% from "icons.njk" import icon %}
 <section class="dark hero">
+  {% if home.hero.bgImage %}<img class="hero-photo" src="{{ home.hero.bgImage }}" alt="" aria-hidden="true" data-parallax>{% endif %}
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="grid-bg" aria-hidden="true"></div><div class="grid-cells" aria-hidden="true"></div>
   <div class="glow glow-a" aria-hidden="true"></div><div class="glow glow-b" aria-hidden="true"></div><div class="beam" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="stagger">
       <p class="pill"><span class="dot"></span>{{ home.hero.eyebrow }}</p>
-      <h1>{{ home.hero.title }} <span class="text-grad">{{ home.hero.titleAccent }}</span></h1>
+      <h1><span class="split-words">{{ home.hero.title }}</span> <span class="text-grad">{{ home.hero.titleAccent }}</span></h1>
       <p class="lead">{{ home.hero.subtitle }}</p>
       <div class="actions">
         <a class="btn btn-primary btn-shine" href="{{ home.hero.primaryCta.url }}" data-track="cta_click" data-label="hero_primary">{{ home.hero.primaryCta.label }} {{ icon("arrow") }}</a>
@@ -70,9 +71,20 @@ title: Home
 </section>
 
 <section class="sec sec-white" id="approach">
-  <div class="wrap">
-    <header class="sec-head reveal"><p class="eyebrow">{{ home.process.eyebrow }}</p><h2>{{ home.process.title }}</h2><p>{{ home.process.text }}</p></header>
-    {% include "parts/timeline.njk" %}
+  <div class="wrap split">
+    <div class="collage reveal">
+      <figure class="media-frame tilt"><img src="{{ home.process.image }}" alt="{{ home.process.imageAlt }}" loading="lazy" width="1000" height="667"></figure>
+      <figure class="media-frame collage-sm"><img src="/assets/img/stock/svc-soc.webp" alt="" loading="lazy" width="900" height="600"></figure>
+      <span class="float-badge fb-1">{{ icon("shield") }}Security &amp; privacy governance</span>
+      <span class="float-badge fb-2">{{ icon("users") }}Capability building</span>
+    </div>
+    <div>
+      <header class="sec-head left reveal" style="margin-bottom:2rem"><p class="eyebrow">{{ home.process.eyebrow }}</p><h2>{{ home.process.title }}</h2><p>{{ home.process.text }}</p></header>
+      <ol class="steps-v compact">
+        {% for s in home.process.steps %}<li class="reveal" style="--d:{{ loop.index0 * 0.1 }}s"><span class="step-dot">{{ icon(s.icon) }}</span><div><span class="step-tag">0{{ loop.index }} · {{ s.tag }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div></li>{% endfor %}
+      </ol>
+      <p style="margin-top:1.8rem"><a class="link-arrow" href="/how-we-work/">More on how we work {{ icon("arrow") }}</a></p>
+    </div>
   </div>
 </section>
 
@@ -83,7 +95,10 @@ title: Home
       <p><strong style="color:var(--text)">{{ colleges.lead }}</strong> {{ colleges.text }}</p>
       <p style="margin-top:2rem"><a class="btn btn-primary" href="/colleges/">Academic partnerships {{ icon("arrow") }}</a></p>
     </header>
-    <div class="panel panel-dark reveal"><span class="tag">{{ colleges.pathways.tag }}</span><h3>{{ colleges.pathways.title }}</h3><ul class="checks on-dark">{% for i in colleges.pathways.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
+    <div class="collage reveal">
+      <figure class="media-frame tilt"><img src="{{ colleges.image }}" alt="{{ colleges.imageAlt }}" loading="lazy" width="1000" height="667"></figure>
+      <div class="panel panel-dark collage-panel"><span class="tag">{{ colleges.pathways.tag }}</span><ul class="checks on-dark">{% for i in colleges.pathways.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
+    </div>
   </div>
 </section>
 

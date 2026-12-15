@@ -2,6 +2,7 @@
 <section class="cta">
   <div class="wrap">
     <div class="cta-box reveal">
+      {% if home.cta.bgImage %}<img class="cta-photo" src="{{ home.cta.bgImage }}" alt="" aria-hidden="true" loading="lazy">{% endif %}
       <div class="grid-bg" aria-hidden="true"></div><div class="glow glow-a" aria-hidden="true"></div>
       <div>
         <p class="eyebrow">{{ ctaEyebrow or home.cta.eyebrow }}</p>

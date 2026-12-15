@@ -52,6 +52,7 @@ collections:
               - { label: Primary button, name: primaryCta, widget: object, fields: [ { label: Label, name: label, widget: string }, { label: Link, name: url, widget: string } ] }
               - { label: Secondary button, name: secondaryCta, widget: object, fields: [ { label: Label, name: label, widget: string }, { label: Link, name: url, widget: string } ] }
               - { label: Note under buttons, name: note, widget: string }
+              - { label: Background photo, name: bgImage, widget: image, required: false }
           - { label: Pillars band label, name: pillarsLabel, widget: string }
           - label: Pillars
             name: pillars
@@ -70,7 +71,7 @@ collections:
                 name: items
                 widget: list
                 summary: "{{fields.name}}"
-                fields: [ { label: Name, name: name, widget: string }, { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend] } ]
+                fields: [ { label: Name, name: name, widget: string }, { label: Photo, name: image, widget: image, required: false }, { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend] } ]
           - label: Services intro
             name: servicesIntro
             widget: object
@@ -93,6 +94,8 @@ collections:
               - { label: Eyebrow, name: eyebrow, widget: string }
               - { label: Heading, name: title, widget: string }
               - { label: Text, name: text, widget: text }
+              - { label: Photo, name: image, widget: image, required: false }
+              - { label: Photo description, name: imageAlt, widget: string, required: false }
               - label: Steps
                 name: steps
                 widget: list
@@ -106,6 +109,7 @@ collections:
               - { label: Text, name: text, widget: text }
               - { label: Button label, name: buttonLabel, widget: string }
               - { label: Button link, name: buttonUrl, widget: string }
+              - { label: Background photo, name: bgImage, widget: image, required: false }
 
       - name: services
         label: "Services"
@@ -122,6 +126,8 @@ collections:
               - { label: Anchor ID (lowercase, no spaces), name: id, widget: string, pattern: ['^[a-z0-9-]+$', "Lowercase letters, numbers and dashes only"] }
               - { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend] }
               - { label: Badge (optional), name: badge, widget: string, required: false }
+              - { label: Photo, name: image, widget: image, required: false }
+              - { label: Photo description (for screen readers), name: imageAlt, widget: string, required: false }
               - { label: Summary, name: summary, widget: text }
               - { label: Features, name: features, widget: list, field: { label: Feature, name: feature, widget: string } }
               - { label: Extra detail (optional), name: body, widget: markdown, required: false }
@@ -134,6 +140,9 @@ collections:
           - { label: Heading, name: title, widget: string }
           - { label: Lead, name: lead, widget: string }
           - { label: Text, name: text, widget: text }
+          - { label: Photo, name: image, widget: image, required: false }
+          - { label: Photo description, name: imageAlt, widget: string, required: false }
+          - { label: Banner background photo, name: heroImage, widget: image, required: false }
           - label: Engagement pathways
             name: pathways
             widget: object

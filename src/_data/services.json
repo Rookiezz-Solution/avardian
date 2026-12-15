@@ -2,14 +2,127 @@
   "title": "Avardian services",
   "intro": "From board-level direction to hands-on capability building, select a service to explore how we can support your organization.",
   "items": [
-    { "id": "training", "icon": "users", "title": "Cyber security training", "summary": "Build practical security awareness and technical capability for leaders, employees and specialist teams.", "features": ["Blue Teaming training", "Red Teaming training", "ISO internal auditor training for ISO/IEC 27001:2022, ISO/IEC 27701, ISO/IEC 27017, ISO/IEC 27018 and ISO 9001", "Cloud Security training", "Executive awareness and role-based security learning"] },
-    { "id": "grc", "icon": "check", "title": "GRC consultation and certification readiness", "summary": "Translate standards and regulatory expectations into practical governance, risk treatment and control improvement plans.", "features": ["Gap assessments, risk registers and remediation roadmaps", "Policies, control design, ownership and evidence support", "Readiness for independent audits and certification"] },
-    { "id": "leadership", "icon": "crown", "title": "vCISO, vDPO and fractional security leadership", "summary": "Get experienced security and privacy leadership at a level and cadence suited to your organization.", "features": ["Virtual or fractional CISO (vCISO) services", "Virtual or fractional DPO (vDPO) services", "Security roadmaps, governance and executive reporting"] },
-    { "id": "soc", "icon": "shield", "title": "Managed SOC services", "badge": "MSSP partnerships", "summary": "Partner-delivered security monitoring and response support aligned to your environment and operating model.", "features": ["Security operations and alert monitoring", "Incident escalation and coordination", "Service scope and response expectations agreed to your needs"] },
-    { "id": "dark-web", "icon": "eye", "title": "Dark web monitoring", "badge": "MSSP partnerships", "summary": "Partner-enabled monitoring to help identify exposed organizational credentials and relevant threat signals.", "features": ["Exposure intelligence and notifications", "Escalation and response guidance", "Remediation recommendations"] },
-    { "id": "board", "icon": "target", "title": "Board and enterprise cyber security advisory", "summary": "Help boards and executive teams understand cyber risk and guide enterprise-wide security priorities.", "features": ["Enterprise cyber security direction and governance", "Cyber security investment prioritization", "Cyber insurance readiness advisory"] },
-    { "id": "cloud", "icon": "cloud", "title": "Cloud and on-prem security advisory and cost optimization", "summary": "Improve architecture, control coverage and cost efficiency across cloud and on-premises environments.", "features": ["Cloud and infrastructure security reviews", "On-premises security architecture and control guidance", "Security tooling rationalization and cost optimization"] },
-    { "id": "agentic-ai", "icon": "cpu", "title": "Agentic AI cyber security automation", "summary": "Design AI-enabled workflows that help security teams reduce repetitive work while retaining appropriate human review and control.", "features": ["VAPT: finding triage, prioritization and remediation tracking", "GRC: evidence workflows, control mapping and compliance task automation", "SOC: alert enrichment, investigation support and response orchestration", "Cloud security: posture analysis, risk prioritization and remediation workflows"] },
-    { "id": "ai-advisory", "icon": "lock", "title": "AI security advisory", "summary": "Assess and strengthen the security, privacy and governance of AI systems across their lifecycle.", "features": ["AI security risk assessments and control roadmaps", "Secure AI architecture, data protection and access governance", "AI threat modeling, guardrails and responsible deployment advice"] }
+    {
+      "id": "training",
+      "icon": "users",
+      "title": "Cyber security training",
+      "summary": "Build practical security awareness and technical capability for leaders, employees and specialist teams.",
+      "features": [
+        "Blue Teaming training",
+        "Red Teaming training",
+        "ISO internal auditor training for ISO/IEC 27001:2022, ISO/IEC 27701, ISO/IEC 27017, ISO/IEC 27018 and ISO 9001",
+        "Cloud Security training",
+        "Executive awareness and role-based security learning"
+      ],
+      "image": "/assets/img/stock/svc-training.webp",
+      "imageAlt": "Presenter leading a workshop for a team"
+    },
+    {
+      "id": "grc",
+      "icon": "check",
+      "title": "GRC consultation and certification readiness",
+      "summary": "Translate standards and regulatory expectations into practical governance, risk treatment and control improvement plans.",
+      "features": [
+        "Gap assessments, risk registers and remediation roadmaps",
+        "Policies, control design, ownership and evidence support",
+        "Readiness for independent audits and certification"
+      ],
+      "image": "/assets/img/stock/svc-grc.webp",
+      "imageAlt": "Consultants reviewing documents and plans"
+    },
+    {
+      "id": "leadership",
+      "icon": "crown",
+      "title": "vCISO, vDPO and fractional security leadership",
+      "summary": "Get experienced security and privacy leadership at a level and cadence suited to your organization.",
+      "features": [
+        "Virtual or fractional CISO (vCISO) services",
+        "Virtual or fractional DPO (vDPO) services",
+        "Security roadmaps, governance and executive reporting"
+      ],
+      "image": "/assets/img/stock/svc-leadership.webp",
+      "imageAlt": "Leadership team discussing a roadmap at a laptop"
+    },
+    {
+      "id": "soc",
+      "icon": "shield",
+      "title": "Managed SOC services",
+      "badge": "MSSP partnerships",
+      "summary": "Partner-delivered security monitoring and response support aligned to your environment and operating model.",
+      "features": [
+        "Security operations and alert monitoring",
+        "Incident escalation and coordination",
+        "Service scope and response expectations agreed to your needs"
+      ],
+      "image": "/assets/img/stock/svc-soc.webp",
+      "imageAlt": "Analysts with laptops in a data-centre corridor"
+    },
+    {
+      "id": "dark-web",
+      "icon": "eye",
+      "title": "Dark web monitoring",
+      "badge": "MSSP partnerships",
+      "summary": "Partner-enabled monitoring to help identify exposed organizational credentials and relevant threat signals.",
+      "features": [
+        "Exposure intelligence and notifications",
+        "Escalation and response guidance",
+        "Remediation recommendations"
+      ],
+      "image": "/assets/img/stock/svc-dark-web.webp",
+      "imageAlt": "Red padlock glowing on a keyboard"
+    },
+    {
+      "id": "board",
+      "icon": "target",
+      "title": "Board and enterprise cyber security advisory",
+      "summary": "Help boards and executive teams understand cyber risk and guide enterprise-wide security priorities.",
+      "features": [
+        "Enterprise cyber security direction and governance",
+        "Cyber security investment prioritization",
+        "Cyber insurance readiness advisory"
+      ],
+      "image": "/assets/img/stock/svc-board.webp",
+      "imageAlt": "Corporate office towers from below"
+    },
+    {
+      "id": "cloud",
+      "icon": "cloud",
+      "title": "Cloud and on-prem security advisory and cost optimization",
+      "summary": "Improve architecture, control coverage and cost efficiency across cloud and on-premises environments.",
+      "features": [
+        "Cloud and infrastructure security reviews",
+        "On-premises security architecture and control guidance",
+        "Security tooling rationalization and cost optimization"
+      ],
+      "image": "/assets/img/stock/svc-cloud.webp",
+      "imageAlt": "Server racks with network cabling"
+    },
+    {
+      "id": "agentic-ai",
+      "icon": "cpu",
+      "title": "Agentic AI cyber security automation",
+      "summary": "Design AI-enabled workflows that help security teams reduce repetitive work while retaining appropriate human review and control.",
+      "features": [
+        "VAPT: finding triage, prioritization and remediation tracking",
+        "GRC: evidence workflows, control mapping and compliance task automation",
+        "SOC: alert enrichment, investigation support and response orchestration",
+        "Cloud security: posture analysis, risk prioritization and remediation workflows"
+      ],
+      "image": "/assets/img/stock/svc-agentic-ai.webp",
+      "imageAlt": "Humanoid robot"
+    },
+    {
+      "id": "ai-advisory",
+      "icon": "lock",
+      "title": "AI security advisory",
+      "summary": "Assess and strengthen the security, privacy and governance of AI systems across their lifecycle.",
+      "features": [
+        "AI security risk assessments and control roadmaps",
+        "Secure AI architecture, data protection and access governance",
+        "AI threat modeling, guardrails and responsible deployment advice"
+      ],
+      "image": "/assets/img/stock/svc-ai-advisory.webp",
+      "imageAlt": "3D letters spelling AI"
+    }
   ]
 }
