@@ -24,12 +24,12 @@ Accessibility: an axe-core scan of the main pages against WCAG 2.1 AA reports no
 Each save commits to GitHub and Netlify republishes the site in about a minute.
 
 ## Go-live (one-time setup, about 15 minutes)
-1. **Push to GitHub.** Create a repo (e.g. `avardian-website`) and push this folder.
+1. **Push to GitHub.** The repo is `Rookiezz-Solution/avardian`.
 2. **Netlify.** Choose *Add new site → Import from Git*, pick the repo. The build settings are already in `netlify.toml`.
 3. **CMS login.**
    - In GitHub: *Settings → Developer settings → OAuth Apps → New*. Set the callback URL to `https://api.netlify.com/auth/done`.
    - In Netlify: *Site configuration → Access & security → OAuth → Install provider → GitHub*, then paste the Client ID and Secret.
-   - Edit `src/admin/config.yml` and set `repo: YOUR-GITHUB-USERNAME/avardian-website`.
+   - Edit `src/admin/config.yml` and check `repo: Rookiezz-Solution/avardian`.
    - Anyone with write access to the repo can now log in at `https://yoursite/admin/`.
 4. **Google Analytics.**
    - In analytics.google.com: create a GA4 property and a Web data stream, then copy the Measurement ID (`G-XXXXXXXXXX`).
@@ -51,10 +51,10 @@ npx decap-server         # in a 2nd terminal, then open http://localhost:8080/ad
 
 ## Hosting on GitHub Pages
 
-1. Create an empty repository `Rookiezz-Solution/avardian-website` on GitHub and push this project to its `main` branch.
+1. Create an empty repository `Rookiezz-Solution/avardian` on GitHub and push this project to its `main` branch.
 2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 3. Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes it to
-   `https://rookiezz-solution.github.io/avardian-website/`.
+   `https://rookiezz-solution.github.io/avardian/`.
 
 ## Hosting on Vercel
 

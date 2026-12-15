@@ -3,3 +3,5 @@ _site
 .netlify
 offline
 _pages
+*.zip
+preview-*.png
