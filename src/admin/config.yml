@@ -2,7 +2,7 @@
 # Every save commits to GitHub, and Netlify rebuilds the site automatically (about 1 minute).
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/avardian-website   # <-- change to your GitHub repo
+  repo: Rookiezz-Solution/avardian-website   # <-- change to your GitHub repo
   branch: main
   base_url: https://api.netlify.com            # Netlify provides the GitHub OAuth login
 

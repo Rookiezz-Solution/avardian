@@ -8,7 +8,7 @@ description: Talk to Avardian about GRC, security leadership, training, managed 
 {% set heroBg = "/assets/img/stock/bg-contact.webp" %}{% include "parts/page-hero.njk" %}
 <section class="sec">
   <div class="wrap contact">
-    <form class="form reveal" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_url" id="contact-form">
+    <form class="form reveal" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_url" id="contact-form" data-email="{{ settings.email }}" data-forms="{{ settings.formHost }}">
       <h2>Send us a message</h2>
       <input type="hidden" name="form-name" value="contact">
       <p hidden><label>Leave empty <input name="company_url"></label></p>

@@ -48,3 +48,25 @@ npm install
 npm start                # site at http://localhost:8080
 npx decap-server         # in a 2nd terminal, then open http://localhost:8080/admin/ to edit locally
 ```
+
+## Hosting on GitHub Pages
+
+1. Create an empty repository `Rookiezz-Solution/avardian-website` on GitHub and push this project to its `main` branch.
+2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes it to
+   `https://rookiezz-solution.github.io/avardian-website/`.
+
+## Hosting on Vercel
+
+1. In Vercel choose **Add New → Project**, import the GitHub repository, and keep the settings from `vercel.json`
+   (build `npm run build`, output `_site`).
+2. Every push to `main` redeploys; pull requests get preview URLs.
+
+## Contact form on GitHub Pages / Vercel
+
+Netlify Forms only work when the site is hosted on Netlify. On any other host the contact form opens the
+visitor's email app with the message filled in, addressed to the email in `src/_data/settings.json`.
+If the site later moves to Netlify on a custom domain, set `"formHost": "netlify"` in `settings.json`.
+
+The `/admin` CMS logs in through Netlify's GitHub OAuth, so it needs a Netlify site (free) for login even
+when the public site is hosted on GitHub Pages or Vercel.

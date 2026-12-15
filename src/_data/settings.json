@@ -11,12 +11,28 @@
   "address": "",
   "socials": [],
   "nav": [
-    { "label": "Sectors", "url": "/sectors/" },
-    { "label": "For Colleges", "url": "/colleges/" },
-    { "label": "GRC & Standards", "url": "/grc/" },
-    { "label": "How we work", "url": "/how-we-work/" },
-    { "label": "Insights", "url": "/insights/" }
+    {
+      "label": "Sectors",
+      "url": "/sectors/"
+    },
+    {
+      "label": "For Colleges",
+      "url": "/colleges/"
+    },
+    {
+      "label": "GRC & Standards",
+      "url": "/grc/"
+    },
+    {
+      "label": "How we work",
+      "url": "/how-we-work/"
+    },
+    {
+      "label": "Insights",
+      "url": "/insights/"
+    }
   ],
   "ctaLabel": "Talk to Avardian",
-  "ctaUrl": "/contact/"
+  "ctaUrl": "/contact/",
+  "formHost": ""
 }

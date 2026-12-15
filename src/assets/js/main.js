@@ -35,8 +35,18 @@
     const el = e.target.closest('[data-track]');
     if (el) track(el.dataset.track, { label: el.dataset.label, link_url: el.href });
   });
-  one('#contact-form')?.addEventListener('submit', e =>
-    track('form_submit', { form: 'contact', service: e.target.service?.value, sector: e.target.sector?.value }));
+  one('#contact-form')?.addEventListener('submit', e => {
+    const f = e.target;
+    track('form_submit', { form: 'contact', service: f.service?.value, sector: f.sector?.value });
+    // Netlify Forms only work on Netlify. Elsewhere (GitHub Pages, Vercel, offline)
+    // hand the message to the visitor's email app instead.
+    if (/netlify\.app$/.test(location.hostname) || f.dataset.forms === 'netlify') return;
+    e.preventDefault();
+    const v = n => (f[n]?.value || '').trim();
+    const body = [['Name', v('name')], ['Email', v('email')], ['Organization', v('company')], ['Phone', v('phone')],
+      ['Sector', v('sector')], ['Service', v('service')]].filter(r => r[1]).map(r => r.join(': ')).join('\n') + '\n\n' + v('message');
+    location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Website enquiry from ' + v('name'))}&body=${encodeURIComponent(body)}`;
+  });
   // Preselect a service from ?service=
   const pre = new URLSearchParams(location.search).get('service'), sel = one('#service');
   if (pre && sel) [...sel.options].forEach(o => { if (o.text === pre) sel.value = o.value; });

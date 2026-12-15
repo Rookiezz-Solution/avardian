@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const src = path.resolve("_site");
-const out = path.resolve("offline");
+const out = path.resolve(process.argv[2] || "offline");
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(src, out, { recursive: true });
 fs.rmSync(path.join(out, "admin"), { recursive: true, force: true }); // CMS needs a server
@@ -25,4 +25,5 @@ for (const file of walk(out).filter((f) => f.endsWith(".html"))) {
   });
   fs.writeFileSync(file, html);
 }
-console.log("Offline site written to", out);
+fs.writeFileSync(path.join(out, ".nojekyll"), "");
+console.log("Static site with relative links written to", out);
