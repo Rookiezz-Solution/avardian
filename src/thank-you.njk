@@ -2,7 +2,7 @@
 layout: base.njk
 title: Thank you
 ---
-{% set crumbs = [{label:"Thank you"}] %}{% set eyebrow = "Message received" %}{% set heroTitle = "Thank you. We'll be in touch shortly." %}{% set heroText = "A member of the Avardian team will respond to your enquiry soon." %}
+{% set crumbs = [{label:"Thank you"}] %}{% set heroIcon = "check" %}{% set eyebrow = "Message received" %}{% set heroTitle = "Thank you. We'll be in touch shortly." %}{% set heroText = "A member of the Avardian team will respond to your enquiry soon." %}
 {% include "parts/page-hero.njk" %}
-<section class="band"><div class="wrap" style="display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn btn-line" href="/">Back to home</a><a class="btn btn-solid" href="/services/">Explore services</a></div></section>
+<section class="sec"><div class="wrap"><a class="btn btn-outline" href="/">← Back to home</a> <a class="btn btn-primary" href="/services/">Explore services</a></div></section>
 <script>window.addEventListener('load',()=>window.gtag&&gtag('event','generate_lead',{form:'contact'}));</script>

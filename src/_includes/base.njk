@@ -10,10 +10,10 @@
 <meta property="og:description" content="{{ description or settings.metaDescription }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ settings.siteUrl }}{{ page.url }}">
-<meta name="theme-color" content="#191970">
+<meta name="theme-color" content="#0A0D2E">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"{{ settings.siteName }} {{ settings.tagline }}","url":"{{ settings.siteUrl }}","email":"{{ settings.email }}","telephone":"{{ settings.phone }}","description":"{{ settings.metaDescription }}"}</script>
 {%- if settings.ga4Id %}
@@ -28,24 +28,23 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.ga4Id }}"></script>
 {%- endif %}
 </head>
-<body class="{{ bodyClass or 'top-dark' }}">
-<div class="curtain" aria-hidden="true"><span>{{ settings.siteName }}</span></div>
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a href="/" class="brand" aria-label="{{ settings.siteName }} home"><img src="/assets/img/logo.svg" alt="" width="30" height="34"><span><b>{{ settings.siteName }}</b><small>{{ settings.tagline }}</small></span></a>
+    <a href="/" class="brand" aria-label="{{ settings.siteName }} home"><img src="/assets/img/logo.svg" alt="" width="32" height="36"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav id="menu" aria-label="Main">
       <div class="dd">
         <a href="/services/" class="dd-top"{% if page.url.startsWith("/services/") %} aria-current="page"{% endif %}>Services {{ icon("chev") }}</a>
         <div class="dd-panel">
-          {% for s in services.items %}<a href="/services/{{ s.id }}/">{% if s.image %}<img src="{{ s.image }}" alt="" loading="lazy" width="48" height="48">{% endif %}<span>{{ s.title }}</span></a>{% endfor %}
+          {% for s in services.items %}<a href="/services/{{ s.id }}/"><span class="dd-ico">{{ icon(s.icon) }}</span><span><b>{{ s.title }}</b><small>{{ s.summary | truncate(62) }}</small></span></a>{% endfor %}
         </div>
       </div>
       {%- for item in settings.nav %}
       <a href="{{ item.url }}"{% if item.url != "/" and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
-      <a class="btn btn-sm btn-solid" href="{{ settings.ctaUrl }}" data-track="cta_click" data-label="nav">{{ settings.ctaLabel }}</a>
+      <a class="btn btn-sm btn-primary" href="{{ settings.ctaUrl }}" data-track="cta_click" data-label="nav">{{ settings.ctaLabel }}</a>
     </nav>
   </div>
 </header>
@@ -54,29 +53,29 @@
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">
-    <div>
-      <p class="foot-lead">{{ settings.footerLine }}</p>
+    <div class="foot-brand">
+      <a href="/" class="brand"><img src="/assets/img/logo.svg" alt="" width="32" height="36"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
+      <p>{{ settings.footerLine }}</p>
       <div class="foot-contact">
         <a href="mailto:{{ settings.email }}" data-track="contact_click" data-label="email">{{ icon("mail") }}{{ settings.email }}</a>
         <a href="tel:{{ settings.phone | replace(' ', '') }}" data-track="contact_click" data-label="phone">{{ icon("phone") }}{{ settings.phone }}</a>
         {% if settings.whatsapp %}<a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp">{{ icon("chat") }}WhatsApp</a>{% endif %}
-        {% if settings.address %}<p>{{ settings.address }}</p>{% endif %}
       </div>
     </div>
-    <div><h2>Services</h2>{% for s in services.items %}<a href="/services/{{ s.id }}/">{{ s.title }}</a>{% endfor %}</div>
-    <div><h2>Company</h2>{% for item in settings.nav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}<a href="/contact/">Contact</a>
-      {% for s in settings.socials %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}</div>
+    <div><h2 class="foot-h">Services</h2>{% for s in services.items %}<a href="/services/{{ s.id }}/">{{ s.title }}</a>{% endfor %}</div>
+    <div><h2 class="foot-h">Company</h2>{% for item in settings.nav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}<a href="/contact/">Contact</a>
+      {% for s in settings.socials %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}
+      {% if settings.address %}<p>{{ settings.address }}</p>{% endif %}
+    </div>
   </div>
-  <div class="wordmark" aria-hidden="true">{{ settings.siteName }}</div>
-  <div class="wrap foot-bar"><span>© <span id="yr">2026</span> {{ settings.siteName }}. All rights reserved.</span><a href="/privacy/">Privacy &amp; cookies</a></div>
+  <div class="wrap foot-bar"><span>© <span id="yr">2026</span> {{ settings.siteName }}. All rights reserved.</span><a href="/privacy/">Privacy &amp; Cookies</a></div>
 </footer>
 {%- if settings.ga4Id %}
 <div class="consent" id="consent" hidden role="dialog" aria-label="Cookie consent">
   <p>We use analytics cookies to understand how visitors use our site. No advertising cookies. <a href="/privacy/">Learn more</a></p>
-  <div><button class="btn btn-sm btn-line" data-consent="denied">Decline</button><button class="btn btn-sm btn-solid" data-consent="granted">Accept</button></div>
+  <div><button class="btn btn-sm btn-outline" data-consent="denied">Decline</button><button class="btn btn-sm btn-primary" data-consent="granted">Accept</button></div>
 </div>
 {%- endif %}
-<div class="cursor" aria-hidden="true"><b>View</b></div>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

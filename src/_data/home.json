@@ -13,9 +13,7 @@
       "url": "/contact/"
     },
     "note": "Built for complex environments. Delivered with clarity and care.",
-    "bgImage": "/assets/img/stock/hero-circuit.webp",
-    "image": "/assets/img/stock/team-work.webp",
-    "imageAlt": "Indian business team in a meeting while a colleague presents"
+    "bgImage": "/assets/img/stock/hero-circuit.webp"
   },
   "pillarsLabel": "Advice to action: leadership, controls and resilience",
   "pillars": [
@@ -115,26 +113,23 @@
         "tag": "Listen & assess",
         "title": "Understand the context",
         "text": "Clarify business goals, obligations, risk exposure, current controls and available resources.",
-        "icon": "eye",
-        "image": "/assets/img/stock/bg-approach.webp"
+        "icon": "eye"
       },
       {
         "tag": "Focus & design",
         "title": "Set a realistic direction",
         "text": "Agree priorities, owners, milestones and the right mix of advisory, training and partner services.",
-        "icon": "compass",
-        "image": "/assets/img/stock/svc-leadership.webp"
+        "icon": "compass"
       },
       {
         "tag": "Implement & improve",
         "title": "Make progress visible",
         "text": "Support delivery, strengthen capability and revisit the plan as risks and business needs change.",
-        "icon": "trend",
-        "image": "/assets/img/stock/svc-soc.webp"
+        "icon": "trend"
       }
     ],
     "image": "/assets/img/stock/team-work.webp",
-    "imageAlt": "Indian colleagues in a working session"
+    "imageAlt": "Code on a monitor seen through glasses"
   },
   "cta": {
     "eyebrow": "Start a conversation",

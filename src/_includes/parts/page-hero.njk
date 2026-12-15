@@ -1,9 +1,22 @@
-<section class="on-dark page-hero">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{% for c in crumbs %}<span aria-hidden="true">/</span>{% if c.url %}<a href="{{ c.url }}">{{ c.label }}</a>{% else %}<span aria-current="page">{{ c.label }}</span>{% endif %}{% endfor %}</nav>
-    {% if eyebrow %}<p class="label">{{ eyebrow }}</p>{% endif %}
-    <h1 class="lines" data-lines>{{ heroTitle }}</h1>
-    {% if heroText %}<p class="lead">{{ heroText }}</p>{% endif %}
+{% from "icons.njk" import icon %}
+<section class="dark page-hero{% if heroImage %} has-media{% endif %}">
+  {% if heroBg %}<img class="hero-photo" src="{{ heroBg }}" alt="" aria-hidden="true" data-parallax>{% endif %}
+  <div class="grid-bg" aria-hidden="true"></div><div class="grid-cells" aria-hidden="true"></div>
+  <div class="glow glow-a" aria-hidden="true"></div><div class="beam" aria-hidden="true"></div>
+  <div class="wrap{% if heroImage %} page-hero-split{% endif %}">
+    <div class="stagger">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{% for c in crumbs %}<span aria-hidden="true">/</span>{% if c.url %}<a href="{{ c.url }}">{{ c.label }}</a>{% else %}<span aria-current="page">{{ c.label }}</span>{% endif %}{% endfor %}</nav>
+      {% if heroIcon %}<div class="hero-icon">{{ icon(heroIcon) }}</div>{% endif %}
+      {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+      <h1 class="split-words">{{ heroTitle }}</h1>
+      {% if heroText %}<p class="lead">{{ heroText }}</p>{% endif %}
+    </div>
+    {% if heroImage %}
+    <figure class="media-frame tilt stagger">
+      <span class="beam-border"></span>
+      <img src="{{ heroImage }}" alt="{{ heroImageAlt }}" width="900" height="600">
+      {% if heroIcon %}<span class="float-badge fb-1">{{ icon(heroIcon) }}{{ eyebrow }}</span>{% endif %}
+    </figure>
+    {% endif %}
   </div>
 </section>
-{% if heroBg %}<div class="hero-band on-dark"><img src="{{ heroBg }}" alt="{{ heroBgAlt }}" data-parallax width="1920" height="1080"><span class="reveal-cover" aria-hidden="true"></span></div>{% endif %}
