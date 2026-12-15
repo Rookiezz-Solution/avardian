@@ -13,6 +13,8 @@
   };
   burger?.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  // Close the mobile menu when a link jumps to a section on the same page
+  menu?.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) setMenu(false); });
   // On mobile, the first tap on "Services" expands the list instead of navigating
   const dd = one('.dd'), ddTop = one('.dd-top');
   ddTop?.addEventListener('click', e => {

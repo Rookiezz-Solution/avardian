@@ -35,14 +35,18 @@
     <a href="/" class="brand" aria-label="{{ settings.siteName }} home"><img src="/assets/img/logo.svg" alt="" width="32" height="36"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav id="menu" aria-label="Main">
+      {%- if site.onePage %}
+      <a href="/services/">Services</a>
+      {%- else %}
       <div class="dd">
         <a href="/services/" class="dd-top"{% if page.url.startsWith("/services/") %} aria-current="page"{% endif %}>Services {{ icon("chev") }}</a>
         <div class="dd-panel">
           {% for s in services.items %}<a href="/services/{{ s.id }}/"><span class="dd-ico">{{ icon(s.icon) }}</span><span><b>{{ s.title }}</b><small>{{ s.summary | truncate(62) }}</small></span></a>{% endfor %}
         </div>
       </div>
-      {%- for item in settings.nav %}
-      <a href="{{ item.url }}"{% if item.url != "/" and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endif %}
+      {%- for item in settings.nav %}{% if not (site.onePage and item.url == "/insights/") %}
+      <a href="{{ item.url }}"{% if item.url != "/" and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endif %}
       {%- endfor %}
       <a class="btn btn-sm btn-primary" href="{{ settings.ctaUrl }}" data-track="cta_click" data-label="nav">{{ settings.ctaLabel }}</a>
     </nav>
@@ -63,12 +67,12 @@
       </div>
     </div>
     <div><h2 class="foot-h">Services</h2>{% for s in services.items %}<a href="/services/{{ s.id }}/">{{ s.title }}</a>{% endfor %}</div>
-    <div><h2 class="foot-h">Company</h2>{% for item in settings.nav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}<a href="/contact/">Contact</a>
+    <div><h2 class="foot-h">Company</h2>{% for item in settings.nav %}{% if not (site.onePage and item.url == "/insights/") %}<a href="{{ item.url }}">{{ item.label }}</a>{% endif %}{% endfor %}<a href="/contact/">Contact</a>
       {% for s in settings.socials %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}
       {% if settings.address %}<p>{{ settings.address }}</p>{% endif %}
     </div>
   </div>
-  <div class="wrap foot-bar"><span>© <span id="yr">2026</span> {{ settings.siteName }}. All rights reserved.</span><a href="/privacy/">Privacy &amp; Cookies</a></div>
+  <div class="wrap foot-bar"><span>© <span id="yr">2026</span> {{ settings.siteName }}. All rights reserved.</span>{% if not site.onePage %}<a href="/privacy/">Privacy &amp; Cookies</a>{% endif %}</div>
 </footer>
 {%- if settings.ga4Id %}
 <div class="consent" id="consent" hidden role="dialog" aria-label="Cookie consent">

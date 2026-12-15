@@ -56,6 +56,10 @@ npx decap-server         # in a 2nd terminal, then open http://localhost:8080/ad
 3. Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes it to
    `https://rookiezz-solution.github.io/avardian/`.
 
+The GitHub Pages deploy currently publishes **only the home page** (`ONE_PAGE=1`): the menu jumps to
+sections of the home page, service cards open an email, and old page URLs redirect home. All other pages
+stay in `src/` and build normally; to publish them again, follow the comment in `pages.yml`.
+
 ## Hosting on Vercel
 
 1. In Vercel choose **Add New → Project**, import the GitHub repository, and keep the settings from `vercel.json`
