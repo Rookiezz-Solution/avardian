@@ -1,9 +1,8 @@
 {% from "icons.njk" import icon %}
-<div class="sector-grid">
-  {% for s in home.sectors.items %}
-  <div class="sector reveal" style="--d:{{ loop.index0 * 0.06 }}s">
-    {% if s.image %}<img src="{{ s.image }}" alt="" loading="lazy" width="700" height="500">{% endif %}
-    <span class="sector-label"><span class="icon-box">{{ icon(s.icon) }}</span>{{ s.name }}</span>
-  </div>
-  {% endfor %}
+<div class="scroller-head">
+  <div><p class="label">{{ home.sectors.eyebrow }}</p><h2 class="lines" data-lines>{{ home.sectors.title }}</h2></div>
+  <div class="scroller-btns"><button class="circle-btn" data-scroll="-1" aria-label="Previous sectors"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="transform:scaleX(-1)"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button class="circle-btn" data-scroll="1" aria-label="Next sectors">{{ icon("arrow") }}</button></div>
+</div>
+<div class="scroller" data-drag tabindex="0" aria-label="Sectors we support">
+  {% for s in home.sectors.items %}<article class="tile">{% if s.image %}<img src="{{ s.image }}" alt="" loading="lazy" width="700" height="933" draggable="false">{% endif %}<h3>{{ s.name }}</h3></article>{% endfor %}
 </div>

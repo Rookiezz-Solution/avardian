@@ -1,0 +1,11 @@
+<ol class="stack" data-stack>
+  {% for s in home.process.steps %}
+  <li>
+    <div class="copy">
+      <div><span class="step">Step {{ loop.index }} of {{ loop.length }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div>
+      <p class="kicker">{{ s.tag }}</p>
+    </div>
+    <figure>{% if s.image %}<img src="{{ s.image }}" alt="" loading="lazy" width="900" height="600">{% endif %}</figure>
+  </li>
+  {% endfor %}
+</ol>

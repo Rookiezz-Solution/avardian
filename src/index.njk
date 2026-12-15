@@ -3,110 +3,100 @@ layout: base.njk
 title: Home
 ---
 {% from "icons.njk" import icon %}
-<section class="dark hero">
-  {% if home.hero.bgImage %}<img class="hero-photo" src="{{ home.hero.bgImage }}" alt="" aria-hidden="true" data-parallax>{% endif %}
-  <canvas id="net" aria-hidden="true"></canvas>
-  <div class="grid-bg" aria-hidden="true"></div><div class="grid-cells" aria-hidden="true"></div>
-  <div class="glow glow-a" aria-hidden="true"></div><div class="glow glow-b" aria-hidden="true"></div><div class="beam" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <div class="stagger">
-      <p class="pill"><span class="dot"></span>{{ home.hero.eyebrow }}</p>
-      <h1><span class="split-words">{{ home.hero.title }}</span> <span class="text-grad">{{ home.hero.titleAccent }}</span></h1>
+<section class="hero on-dark">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="label">{{ home.hero.eyebrow }}</p>
+      <h1 class="lines" data-lines>{{ home.hero.title }} <span class="scribble">{{ home.hero.titleAccent }}{% include "parts/scribble.njk" %}</span></h1>
       <p class="lead">{{ home.hero.subtitle }}</p>
       <div class="actions">
-        <a class="btn btn-primary btn-shine" href="{{ home.hero.primaryCta.url }}" data-track="cta_click" data-label="hero_primary">{{ home.hero.primaryCta.label }} {{ icon("arrow") }}</a>
-        <a class="btn btn-glass" href="{{ home.hero.secondaryCta.url }}" data-track="cta_click" data-label="hero_secondary">{{ home.hero.secondaryCta.label }}</a>
+        <a class="btn btn-light" href="{{ home.hero.primaryCta.url }}" data-track="cta_click" data-label="hero_primary" data-magnet>{{ home.hero.primaryCta.label }} {{ icon("arrow") }}</a>
+        <a class="btn btn-line" href="{{ home.hero.secondaryCta.url }}" data-track="cta_click" data-label="hero_secondary">{{ home.hero.secondaryCta.label }}</a>
       </div>
-      <p class="hero-note">{{ icon("shield") }}{{ home.hero.note }}</p>
     </div>
-    <div class="console stagger" aria-hidden="true">
-      <span class="beam-border"></span>
-      <div class="console-bar"><i></i><i></i><i></i><span>avardian ~ security-programme</span><b>active</b></div>
-      <div class="console-body" id="console">
-        <div class="ln"><span class="p">$</span> avardian assess --organization</div>
-        <div class="ln c"># mapping goals, obligations &amp; risk…</div>
-        <div class="ln"><span class="ok">✓</span> governance<span class="fill"></span><span class="ok">defined</span></div>
-        <div class="ln"><span class="ok">✓</span> risk register<span class="fill"></span><span class="ok">prioritised</span></div>
-        <div class="ln"><span class="ok">✓</span> ISO/IEC 27001 gaps<span class="fill"></span><span class="ok">mapped</span></div>
-        <div class="ln"><span class="wa">»</span> controls<span class="fill"></span><span class="wa">implementing</span></div>
-        <div class="ln"><span class="wa">»</span> team training<span class="fill"></span><span class="wa">in progress</span></div>
-        <div class="ln"><span class="p">$</span> <span class="caret"></span></div>
-      </div>
-      <div class="console-foot"><div><strong>Advise</strong>leadership</div><div><strong>Implement</strong>controls</div><div><strong>Train</strong>teams</div></div>
+    <div class="hero-photo">
+      <p class="hero-note"><span class="hand">{{ home.hero.note.split(".")[0] | lower }}</span><svg viewBox="0 0 70 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6c22 2 46 14 52 42"/><path d="m46 40 10 9 6-13"/></svg></p>
+      <div class="frame"><img src="{{ home.hero.image }}" alt="{{ home.hero.imageAlt }}" data-parallax="0.12" width="1000" height="667"></div>
+      <a class="seal" href="/contact/" aria-label="Talk to Avardian" data-magnet>
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="h-ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#h-ring">Advisory · Training · Leadership · </textPath></text></svg>
+        {{ icon("shield") }}
+      </a>
     </div>
   </div>
-</section>
-
-<section class="pillars" aria-label="{{ home.pillarsLabel }}">
-  <div class="wrap"><div class="pillars-in reveal">
-    {% for s in home.pillars %}<div class="pillar">{{ icon(s.icon) }}<div><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div></div>{% endfor %}
-  </div></div>
-</section>
-
-<section class="sec" id="services">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="eyebrow">{{ home.servicesIntro.eyebrow }}</p><h2>{{ home.servicesIntro.title }}</h2><p>{{ home.servicesIntro.text }}</p></header>
-    {% set featureFirst = true %}{% include "parts/service-cards.njk" %}
-  </div>
-</section>
-
-<section class="sec sec-white" id="sectors">
-  <div class="wrap split">
-    <header class="sec-head left reveal">
-      <p class="eyebrow">{{ home.sectors.eyebrow }}</p><h2>{{ home.sectors.title }}</h2>
-      <p class="note-box">{{ home.sectors.lead }}</p>
-      <p>{{ home.sectors.text }}</p>
-      <p style="margin-top:2rem"><a class="link-arrow" href="/sectors/">See how we support your sector {{ icon("arrow") }}</a></p>
-    </header>
-    {% include "parts/sectors.njk" %}
-  </div>
-</section>
-
-<section class="sec" id="grc">
-  <div class="wrap">
-    <header class="sec-head reveal"><p class="eyebrow">{{ home.grc.eyebrow }}</p><h2>{{ home.grc.title }}</h2><p>{{ home.grc.text }}</p></header>
-  </div>
-  {% include "parts/frameworks-marquee.njk" %}
-  <div class="wrap" style="text-align:center;margin-top:2.6rem"><a class="btn btn-outline" href="/grc/">Explore GRC &amp; standards {{ icon("arrow") }}</a></div>
-</section>
-
-<section class="sec sec-white" id="approach">
-  <div class="wrap split">
-    <div class="collage reveal">
-      <figure class="media-frame tilt"><img src="{{ home.process.image }}" alt="{{ home.process.imageAlt }}" loading="lazy" width="1000" height="667"></figure>
-      <figure class="media-frame collage-sm"><img src="/assets/img/stock/svc-soc.webp" alt="" loading="lazy" width="900" height="600"></figure>
-      <span class="float-badge fb-1">{{ icon("shield") }}Security &amp; privacy governance</span>
-      <span class="float-badge fb-2">{{ icon("users") }}Capability building</span>
+    <div class="pillars" aria-label="{{ home.pillarsLabel }}">
+      {% for s in home.pillars %}<div class="reveal" style="--d:{{ loop.index0 * 0.08 }}s"><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div>{% endfor %}
     </div>
+  </div>
+</section>
+
+<section class="band" id="sector-statement">
+  <div class="wrap">
+    <p class="label">{{ home.sectors.eyebrow }}</p>
+    <p class="statement fill-words" data-fill>{{ home.sectors.lead }} {{ home.sectors.text }}</p>
+    <div class="statement-meta">
+      <span class="hand reveal">Shaped around<br>your sector</span>
+      <div class="reveal"><p>{{ home.sectors.text2 }}</p><p style="margin-top:1.4rem"><a class="text-link" href="/sectors/">Sectors we support {{ icon("arrow") }}</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band on-mist" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">{{ home.servicesIntro.eyebrow }}</p><h2 class="lines" data-lines>{{ home.servicesIntro.title }}</h2></div>
+      <p class="reveal">{{ home.servicesIntro.text }}</p>
+    </div>
+    {% include "parts/services-list.njk" %}
+  </div>
+</section>
+
+<section class="band on-dark" id="sectors">
+  <div class="wrap">{% include "parts/sectors.njk" %}</div>
+</section>
+
+<section class="band" id="approach">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">{{ home.process.eyebrow }}</p><h2 class="lines" data-lines>{{ home.process.title }}</h2></div>
+      <p class="reveal">{{ home.process.text }}</p>
+    </div>
+    {% include "parts/steps.njk" %}
+  </div>
+</section>
+
+<section class="band on-mist" id="grc">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">{{ home.grc.eyebrow }}</p><h2 class="lines" data-lines>{{ home.grc.title }}</h2></div>
+      <div class="reveal"><p>{{ home.grc.text }}</p><p style="margin-top:1.4rem"><a class="text-link" href="/grc/">{{ home.grc.frameworksTitle }} {{ icon("arrow") }}</a></p></div>
+    </div>
+  </div>
+  {% include "parts/frameworks.njk" %}
+  <div class="wrap"><p class="fine" style="margin-top:2rem">{{ home.grc.disclaimer }}</p></div>
+</section>
+
+<section class="band" id="colleges">
+  <div class="wrap split">
+    <figure class="photo" data-photo>
+      <div class="mask"><img src="{{ colleges.image }}" alt="{{ colleges.imageAlt }}" style="object-position:50% 85%" loading="lazy" width="1000" height="1250"></div>
+      <span class="note note-tr hand">real-world practice<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M60 4C40 6 18 18 10 40"/><path d="m4 30 6 11 11-6"/></svg></span>
+    </figure>
     <div>
-      <header class="sec-head left reveal" style="margin-bottom:2rem"><p class="eyebrow">{{ home.process.eyebrow }}</p><h2>{{ home.process.title }}</h2><p>{{ home.process.text }}</p></header>
-      <ol class="steps-v compact">
-        {% for s in home.process.steps %}<li class="reveal" style="--d:{{ loop.index0 * 0.1 }}s"><span class="step-dot">{{ icon(s.icon) }}</span><div><span class="step-tag">0{{ loop.index }} · {{ s.tag }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div></li>{% endfor %}
-      </ol>
-      <p style="margin-top:1.8rem"><a class="link-arrow" href="/how-we-work/">More on how we work {{ icon("arrow") }}</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="colleges">
-  <div class="wrap split">
-    <header class="sec-head left reveal">
-      <p class="eyebrow">{{ colleges.eyebrow }}</p><h2>{{ colleges.title }}</h2>
-      <p><strong style="color:var(--text)">{{ colleges.lead }}</strong> {{ colleges.text }}</p>
-      <p style="margin-top:2rem"><a class="btn btn-primary" href="/colleges/">Academic partnerships {{ icon("arrow") }}</a></p>
-    </header>
-    <div class="collage reveal">
-      <figure class="media-frame tilt"><img src="{{ colleges.image }}" alt="{{ colleges.imageAlt }}" loading="lazy" width="1000" height="667"></figure>
-      <div class="panel panel-dark collage-panel"><span class="tag">{{ colleges.pathways.tag }}</span><ul class="checks on-dark">{% for i in colleges.pathways.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
+      <p class="label">{{ colleges.eyebrow }}</p>
+      <h2 class="lines" data-lines>{{ colleges.title }}</h2>
+      <p class="lead reveal"><strong style="color:var(--ink)">{{ colleges.lead }}</strong> {{ colleges.text }}</p>
+      <ul class="ticks reveal">{% for i in colleges.pathways.items %}<li>{{ i }}</li>{% endfor %}</ul>
+      <p style="margin-top:2.2rem" class="reveal"><a class="btn btn-solid" href="/colleges/" data-magnet>Academic partnerships {{ icon("arrow") }}</a></p>
     </div>
   </div>
 </section>
 
 {% if collections.posts.length %}
-<section class="sec sec-white">
+<section class="band on-mist">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="eyebrow">Insights</p><h2>Latest from Avardian</h2></header>
-    <div class="posts">{% for post in collections.posts | limit(3) %}{% include "parts/post-card.njk" %}{% endfor %}</div>
+    <div class="head-single"><p class="label">Insights</p><h2 class="lines" data-lines>Notes from the Avardian team</h2></div>
+    {% for post in collections.posts | limit(1) %}{% include "parts/post-feature.njk" %}{% endfor %}
   </div>
 </section>
 {% endif %}

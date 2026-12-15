@@ -3,13 +3,13 @@ layout: base.njk
 title: Services
 description: Avardian's cyber security services, covering training, GRC and certification readiness, vCISO and vDPO, managed SOC, dark web monitoring, board advisory, cloud security, agentic AI automation and AI security.
 ---
-{% set crumbs = [{label:"Services"}] %}{% set eyebrow = "What we do" %}{% set heroTitle = services.title %}{% set heroText = services.intro %}
-{% set heroBg = "/assets/img/stock/bg-services.webp" %}{% include "parts/page-hero.njk" %}
-<section class="sec"><div class="wrap"><h2 class="sr-only">All services</h2>{% set featureFirst = false %}{% include "parts/service-cards.njk" %}</div></section>
-<section class="sec sec-white">
+{% set crumbs = [{label:"Services"}] %}{% set eyebrow = "What we do" %}{% set heroTitle = services.title %}{% set heroText = services.intro %}{% set heroBg = "/assets/img/stock/svc-training.webp" %}{% set heroBgAlt = "Presenter leading a security workshop" %}
+{% include "parts/page-hero.njk" %}
+<section class="band"><div class="wrap"><h2 class="sr-only">All services</h2>{% include "parts/services-list.njk" %}</div></section>
+<section class="band on-mist">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="eyebrow">{{ home.process.eyebrow }}</p><h2>{{ home.process.title }}</h2><p>{{ home.process.text }}</p></header>
-    {% include "parts/timeline.njk" %}
+    <div class="head"><div><p class="label">{{ home.process.eyebrow }}</p><h2 class="lines" data-lines>{{ home.process.title }}</h2></div><p class="reveal">{{ home.process.text }}</p></div>
+    {% include "parts/steps.njk" %}
   </div>
 </section>
 {% include "parts/cta.njk" %}

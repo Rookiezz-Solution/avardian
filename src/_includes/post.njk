@@ -1,9 +1,9 @@
 ---
 layout: base.njk
 ---
-{% set crumbs = [{label:"Insights", url:"/insights/"}, {label: title}] %}{% set eyebrow = (category or "Insight") + " · " + (page.date | date) %}{% set heroTitle = title %}{% set heroText = summary %}{% set heroBg = image %}
+{% set crumbs = [{label:"Insights", url:"/insights/"}, {label: title}] %}{% set eyebrow = (category or "Insight") + " · " + (page.date | date) %}{% set heroTitle = title %}{% set heroText = summary %}{% set heroBg = image %}{% set heroBgAlt = "" %}
 {% include "parts/page-hero.njk" %}
-<article class="sec"><div class="narrow prose">
+<article class="band"><div class="narrow prose">
   {{ content | safe }}
   <p style="margin-top:3rem"><a href="/insights/">← All insights</a></p>
 </div></article>

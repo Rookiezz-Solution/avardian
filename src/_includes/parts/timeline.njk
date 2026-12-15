@@ -1,7 +1,0 @@
-{% from "icons.njk" import icon %}
-<ol class="timeline" data-timeline>
-  <span class="bar" aria-hidden="true"></span>
-  {% for s in home.process.steps %}
-  <li class="reveal" style="--d:{{ loop.index0 * 0.15 }}s"><span class="step-dot">{{ icon(s.icon) }}</span><span class="step-tag">0{{ loop.index }} · {{ s.tag }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
-  {% endfor %}
-</ol>

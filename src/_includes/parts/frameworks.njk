@@ -1,0 +1,7 @@
+{% set half = (home.grc.frameworks.length / 2) | round(0, "ceil") %}
+{% for row in [home.grc.frameworks.slice(0, half), home.grc.frameworks.slice(half)] %}
+<div class="marquee{% if loop.index == 2 %} rev{% endif %}">
+  <ul class="marquee-track">{% for f in row %}<li>{{ f }}</li>{% endfor %}</ul>
+  <ul class="marquee-track" aria-hidden="true">{% for f in row %}<li>{{ f }}</li>{% endfor %}</ul>
+</div>
+{% endfor %}

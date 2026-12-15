@@ -1,18 +1,18 @@
 {% from "icons.njk" import icon %}
-<section class="cta">
-  <div class="wrap">
-    <div class="cta-box reveal">
-      {% if home.cta.bgImage %}<img class="cta-photo" src="{{ home.cta.bgImage }}" alt="" aria-hidden="true" loading="lazy">{% endif %}
-      <div class="grid-bg" aria-hidden="true"></div><div class="glow glow-a" aria-hidden="true"></div>
-      <div>
-        <p class="eyebrow">{{ ctaEyebrow or home.cta.eyebrow }}</p>
-        <h2>{{ ctaTitle or home.cta.title }}</h2>
-        <p>{{ ctaText or home.cta.text }}</p>
-      </div>
+<section class="cta on-cobalt band">
+  <div class="wrap cta-in">
+    <div class="reveal">
+      <p class="label" style="color:#fff">{{ ctaEyebrow or home.cta.eyebrow }}</p>
+      <h2>{{ ctaTitle or home.cta.title }}</h2>
+      <p>{{ ctaText or home.cta.text }}</p>
       <div class="actions">
-        <a class="btn btn-primary btn-shine" href="{{ ctaUrl or home.cta.buttonUrl }}" data-track="cta_click" data-label="cta_band">{{ ctaLabel or home.cta.buttonLabel }} {{ icon("arrow") }}</a>
-        {% if settings.whatsapp %}<a class="btn btn-glass" href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp_cta">{{ icon("chat") }} WhatsApp us</a>{% endif %}
+        <a class="btn btn-light" href="{{ ctaUrl or home.cta.buttonUrl }}" data-track="cta_click" data-label="cta_band" data-magnet>{{ ctaLabel or home.cta.buttonLabel }} {{ icon("arrow") }}</a>
+        {% if settings.whatsapp %}<a class="btn btn-line on-dark-line" style="color:#fff" href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp_cta">{{ icon("chat") }} WhatsApp us</a>{% endif %}
       </div>
     </div>
+    <a class="seal" href="{{ ctaUrl or home.cta.buttonUrl }}" aria-label="{{ ctaLabel or home.cta.buttonLabel }}" data-magnet>
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c-ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#c-ring">Talk to Avardian · Start a conversation · </textPath></text></svg>
+      {{ icon("arrow") }}
+    </a>
   </div>
 </section>

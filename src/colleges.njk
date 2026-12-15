@@ -4,13 +4,25 @@ title: For Colleges & Universities
 description: Avardian helps colleges strengthen faculty capability, give students hands-on industry experience and connect cybersecurity education with real-world needs.
 ---
 {% from "icons.njk" import icon %}
-{% set crumbs = [{label:"For Colleges"}] %}{% set heroIcon = "grad" %}{% set eyebrow = colleges.eyebrow %}{% set heroTitle = colleges.title %}{% set heroText = colleges.lead + " " + colleges.text %}
-{% set heroBg = colleges.heroImage %}{% set heroImage = colleges.image %}{% set heroImageAlt = colleges.imageAlt %}{% include "parts/page-hero.njk" %}
-<section class="sec">
-  <div class="wrap"><header class="sec-head reveal"><p class="eyebrow">How we collaborate</p><h2>Academic services</h2></header></div>
-  <div class="wrap duo">
-    <div class="panel reveal"><span class="tag">{{ colleges.pathways.tag }}</span><h3>{{ colleges.pathways.title }}</h3><ul class="checks">{% for i in colleges.pathways.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
-    <div class="panel panel-dark reveal" style="--d:.1s"><span class="tag">{{ colleges.planned.tag }}</span><h3>{{ colleges.planned.title }}</h3><ul class="checks soon on-dark">{% for i in colleges.planned.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
+{% set crumbs = [{label:"For Colleges"}] %}{% set eyebrow = colleges.eyebrow %}{% set heroTitle = colleges.title %}{% set heroText = colleges.lead + " " + colleges.text %}{% set heroBg = colleges.heroImage %}{% set heroBgAlt = "Lecture hall with students" %}
+{% include "parts/page-hero.njk" %}
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <p class="label">{{ colleges.pathways.tag }}</p>
+      <h2 class="lines" data-lines>{{ colleges.pathways.title }}</h2>
+      <ul class="ticks reveal">{% for i in colleges.pathways.items %}<li>{{ i }}</li>{% endfor %}</ul>
+    </div>
+    <figure class="photo" data-photo>
+      <div class="mask"><img src="{{ colleges.image }}" alt="{{ colleges.imageAlt }}" style="object-position:50% 85%" loading="lazy" width="1000" height="1250"></div>
+      <span class="note note-bl hand">hands-on, from day one</span>
+    </figure>
+  </div>
+</section>
+<section class="band on-dark">
+  <div class="wrap split">
+    <div><p class="label">{{ colleges.planned.tag }}</p><h2 class="lines" data-lines>{{ colleges.planned.title }}</h2><p class="lead reveal">{{ colleges.closing }}</p></div>
+    <ul class="ticks soon reveal">{% for i in colleges.planned.items %}<li>{{ i }}</li>{% endfor %}</ul>
   </div>
 </section>
 {% set ctaEyebrow = "Academic partnership" %}{% set ctaTitle = colleges.closing %}{% set ctaText = "Share your institution's goals and we'll shape a collaboration around your faculty and students." %}{% set ctaLabel = colleges.buttonLabel %}{% set ctaUrl = "/contact/?service=Academic%20partnership" %}

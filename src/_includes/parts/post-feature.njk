@@ -1,0 +1,5 @@
+{% from "icons.njk" import icon %}
+<a class="post-feature reveal" href="{{ post.url }}">
+  <figure>{% if post.data.image %}<img src="{{ post.data.image }}" alt="" loading="lazy" width="1200" height="800">{% endif %}</figure>
+  <div><span class="meta">{{ post.data.category or "Insight" }} · {{ post.date | date }}</span><h3>{{ post.data.title }}</h3><p>{{ post.data.summary }}</p><p style="margin-top:1.4rem"><span class="text-link">Read the article {{ icon("arrow") }}</span></p></div>
+</a>
