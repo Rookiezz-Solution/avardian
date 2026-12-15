@@ -70,9 +70,11 @@
 
   /* ---------- Word-by-word heading reveal ---------- */
   all('.split-words').forEach(h => {
-    const words = h.textContent.trim().split(/\s+/);
-    h.setAttribute('aria-label', h.textContent.trim());
-    h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
+    const text = h.textContent.trim(), words = text.split(/\s+/);
+    const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    // Screen readers get the whole phrase once; the animated words are hidden from them.
+    h.innerHTML = `<span class="sr-only">${esc(text)}</span>` +
+      words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');
   });
 
   /* ---------- Scroll progress bar + parallax banner photos ---------- */
