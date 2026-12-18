@@ -4,7 +4,7 @@
   const all = (s, r = document) => [...r.querySelectorAll(s)];
 
   /* ---------- Navigation ---------- */
-  const nav = one('.nav'), burger = one('.burger'), menu = one('#menu');
+  const burger = one('.burger'), menu = one('#menu');
   const setMenu = open => {
     menu.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', open);
@@ -20,8 +20,7 @@
   ddTop?.addEventListener('click', e => {
     if (matchMedia('(max-width:1140px)').matches && !dd.classList.contains('open')) { e.preventDefault(); dd.classList.add('open'); }
   });
-  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
-  one('#yr').textContent = new Date().getFullYear();
+    one('#yr').textContent = new Date().getFullYear();
 
   /* ---------- Google Analytics: consent + events ---------- */
   const banner = one('#consent');
@@ -37,22 +36,6 @@
     const el = e.target.closest('[data-track]');
     if (el) track(el.dataset.track, { label: el.dataset.label, link_url: el.href });
   });
-  one('#contact-form')?.addEventListener('submit', e => {
-    const f = e.target;
-    track('form_submit', { form: 'contact', service: f.service?.value, sector: f.sector?.value });
-    // Netlify Forms only work on Netlify. Elsewhere (GitHub Pages, Vercel, offline)
-    // hand the message to the visitor's email app instead.
-    if (/netlify\.app$/.test(location.hostname) || f.dataset.forms === 'netlify') return;
-    e.preventDefault();
-    const v = n => (f[n]?.value || '').trim();
-    const body = [['Name', v('name')], ['Email', v('email')], ['Organization', v('company')], ['Phone', v('phone')],
-      ['Sector', v('sector')], ['Service', v('service')]].filter(r => r[1]).map(r => r.join(': ')).join('\n') + '\n\n' + v('message');
-    location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Website enquiry from ' + v('name'))}&body=${encodeURIComponent(body)}`;
-  });
-  // Preselect a service from ?service=
-  const pre = new URLSearchParams(location.search).get('service'), sel = one('#service');
-  if (pre && sel) [...sel.options].forEach(o => { if (o.text === pre) sel.value = o.value; });
-
   /* ---------- Blur-fade reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(x => {
     if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }

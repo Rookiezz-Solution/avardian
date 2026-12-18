@@ -5,7 +5,20 @@ description: Avardian's cyber security services, covering training, GRC and cert
 ---
 {% set crumbs = [{label:"Services"}] %}{% set eyebrow = "What we do" %}{% set heroTitle = services.title %}{% set heroText = services.intro %}
 {% set heroBg = "/assets/img/stock/bg-services.webp" %}{% include "parts/page-hero.njk" %}
-<section class="sec"><div class="wrap"><h2 class="sr-only">All services</h2>{% set featureFirst = false %}{% include "parts/service-cards.njk" %}</div></section>
+{% from "icons.njk" import icon %}
+<section class="sec"><div class="wrap"><h2 class="sr-only">All services</h2>
+  <div class="news-tools">
+    <div class="filters" data-filters="#service-grid" role="group" aria-label="Filter services">
+      <button type="button" data-filter="all" aria-pressed="true">All services</button>
+      {%- for t in services.items | serviceTags %}<button type="button" data-filter="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
+    </div>
+    <label class="news-search">{{ icon("search") }}<span class="sr-only">Search services</span><input type="search" placeholder="Search, e.g. ISO 27001" data-search-for="#service-grid"></label>
+  </div>
+  <p class="filter-count" aria-live="polite"></p>
+  {% set featureFirst = false %}{% include "parts/service-cards.njk" %}
+  <p class="no-results" hidden>No services match that search. <button type="button" class="link-arrow" style="background:none;border:0;font:inherit;cursor:pointer" data-open-chat>Ask our assistant {{ icon("arrow") }}</button></p>
+  <p class="filter-help">Not sure where to start? <button type="button" class="link-arrow" data-open-chat>Ask our assistant {{ icon("arrow") }}</button> or <a href="/dpdp-assessment/">take the DPDP self-assessment</a>.</p>
+</div></section>
 <section class="sec sec-white">
   <div class="wrap">
     <header class="sec-head reveal"><p class="eyebrow">{{ home.process.eyebrow }}</p><h2>{{ home.process.title }}</h2><p>{{ home.process.text }}</p></header>

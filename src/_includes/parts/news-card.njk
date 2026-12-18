@@ -1,0 +1,10 @@
+{%- from "icons.njk" import icon -%}
+{%- set cat = post.data.category or "News" -%}
+<a class="post-card reveal" href="{{ post.url }}" data-tags="{{ cat }}">
+  {% if post.data.image %}<img src="{{ post.data.image }}" alt="" loading="lazy">{% else %}<div class="post-ph" aria-hidden="true">{{ icon("shield") }}</div>{% endif %}
+  <div class="body">
+    <span class="meta">{{ cat }} · <time datetime="{{ post.date | isoDate }}">{{ post.date | date }}</time>{% if post.data.attachments and post.data.attachments.length %} · {{ post.data.attachments.length }} download{% if post.data.attachments.length > 1 %}s{% endif %}{% endif %}</span>
+    <h3>{{ post.data.title }}</h3><p>{{ post.data.summary }}</p>
+    <span class="link-arrow">Read more {{ icon("arrow") }}</span>
+  </div>
+</a>

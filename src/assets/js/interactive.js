@@ -1,0 +1,335 @@
+/* Avardian: fixed header, Talk to Avardian form + dialog, floating button,
+   chat assistant, filters, counters and tabs. No dependencies. */
+(() => {
+  const one = (s, r = document) => r.querySelector(s);
+  const all = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const track = (name, params) => window.gtag && gtag('event', name, params);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  // Site paths ("/services/") become working links wherever the site is hosted:
+  // the root, a sub-folder such as GitHub Pages, or opened from disk.
+  const home = one('link[rel=home]')?.href || location.origin + '/';
+  const siteUrl = p => {
+    if (/^(https?:|mailto:|tel:|#)/.test(p)) return p;
+    const [path, hash] = p.split('#');
+    let u = new URL(path.replace(/^\//, ''), home).href;
+    if (location.protocol === 'file:' && u.endsWith('/')) u += 'index.html';
+    return hash ? `${u}#${hash}` : u;
+  };
+  window.avSiteUrl = siteUrl;
+
+  /* ---------- Fixed header: compact once scrolled ---------- */
+  const head = one('.site-head');
+  const syncHead = () => {
+    head.classList.toggle('compact', scrollY > 40);
+    // the mobile menu opens directly under the visible part of the header
+    document.documentElement.style.setProperty('--nav-bottom', `${Math.round(one('.nav', head).getBoundingClientRect().bottom)}px`);
+  };
+  addEventListener('scroll', syncHead, { passive: true });
+  addEventListener('resize', syncHead);
+  head.addEventListener('transitionend', syncHead);
+  syncHead();
+
+  /* ---------- Talk to Avardian: multi-step enquiry form ---------- */
+  const LABELS = { services: 'Interested in', timeline: 'Timeline', organisation: 'Organisation', role: 'Role', sector: 'Sector', size: 'Size',
+    name: 'Name', email: 'Email', phone: 'Phone', preferred_contact: 'Preferred contact', message: 'Message', assessment: 'DPDP self-assessment' };
+  const collect = f => {
+    const fd = new FormData(f), data = {};
+    for (const [k, v] of fd) {
+      if (k === '_honey' || !String(v).trim()) continue;
+      data[k] = data[k] ? `${data[k]}, ${v}` : String(v).trim();
+    }
+    return data;
+  };
+  const summaryText = data => Object.keys(LABELS).filter(k => data[k]).map(k => `${LABELS[k]}: ${data[k]}`).join('\n');
+
+  function initEnquiry(f) {
+    f.classList.add('js');
+    const steps = all('.enq-step', f), dots = all('.enq-progress li', f), status = one('.enq-status', f);
+    const back = one('.enq-back', f), next = one('.enq-next', f), submit = one('.enq-submit', f);
+    let cur = 0;
+    const show = (i, focus) => {
+      cur = i;
+      steps.forEach((s, n) => s.classList.toggle('on', n === i));
+      dots.forEach((d, n) => { d.classList.toggle('on', n === i); d.classList.toggle('done', n < i); });
+      back.hidden = i === 0; next.hidden = i === steps.length - 1; submit.hidden = i !== steps.length - 1;
+      status.textContent = `Step ${i + 1} of ${steps.length}: ${one('legend', steps[i]).firstChild.textContent.trim()}`;
+      if (focus) one('input:not([type=hidden]),select,textarea', steps[i])?.focus({ preventScroll: true });
+    };
+    const err = (name, bad) => {
+      const p = one(`[data-error-for="${name}"]`, f); if (p) p.hidden = !bad;
+      all(`[name="${name}"]`, f).forEach(i => bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'));
+      return bad;
+    };
+    const valid = (i, focus = true) => {
+      const s = steps[i]; let ok = true;
+      if (one('[name=services]', s)) ok = !err('services', !all('[name=services]:checked', f).length) && ok;
+      if (one('[name=name]', s)) {
+        ok = !err('name', !f.name.value.trim()) && ok;
+        ok = !err('email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) && ok;
+        ok = !err('consent', !f.consent.checked) && ok;
+      }
+      if (!ok && focus) one('[aria-invalid=true]', s)?.focus();
+      return ok;
+    };
+    f.addEventListener('change', e => { if (e.target.name && e.target.getAttribute('aria-invalid')) valid(cur, false); });
+    next.addEventListener('click', () => { if (valid(cur)) { show(cur + 1, true); track('form_step', { form: f.dataset.source, step: cur + 1 }); } });
+    back.addEventListener('click', () => show(cur - 1, true));
+    // Enter in a text field moves forward instead of submitting early
+    f.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && cur < steps.length - 1) { e.preventDefault(); next.click(); }
+    });
+    show(0);
+    f.avReset = () => { f.reset(); f.classList.remove('sent'); one('.enq-done', f).hidden = true; one('.enq-fail', f).hidden = true; all('[aria-invalid]', f).forEach(i => i.removeAttribute('aria-invalid')); all('.field-error', f).forEach(p => p.hidden = true); show(0); };
+
+    const fallbacks = data => {
+      const body = summaryText(data);
+      one('[data-fallback=email]', f).href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Website enquiry from ' + (data.name || 'a visitor'))}&body=${encodeURIComponent(body)}`;
+      one('[data-fallback=whatsapp]', f).href = `https://wa.me/${f.dataset.whatsapp}?text=${encodeURIComponent('Hello Avardian,\n' + body)}`;
+    };
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      for (let i = 0; i < steps.length; i++) if (!valid(i)) { show(i); valid(i); return; }
+      const data = collect(f);
+      one('.enq-fail', f).hidden = true;
+      if (f._honey?.value) return; // bots fill the hidden field
+      data._subject = `Website enquiry: ${data.name}${data.organisation ? ' (' + data.organisation + ')' : ''}`;
+      data.page = location.href;
+      const endpoint = f.dataset.endpoint;
+      fallbacks(data);
+      if (!endpoint) { location.href = one('[data-fallback=email]', f).href; return; }
+      submit.disabled = true; const label = submit.innerHTML; submit.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || String(out.success) === 'false') throw new Error(out.message || res.status);
+        one('.enq-summary', f).innerHTML = Object.keys(LABELS).filter(k => data[k] && k !== 'assessment').map(k => `<dt>${LABELS[k]}</dt><dd>${esc(data[k])}</dd>`).join('');
+        f.classList.add('sent'); one('.enq-done', f).hidden = false;
+        one('.enq-done', f).focus();
+        track('generate_lead', { form: f.dataset.source, services: data.services, sector: data.sector });
+      } catch (x) {
+        one('.enq-fail', f).hidden = false; one('.enq-fail', f).focus();
+        track('form_error', { form: f.dataset.source });
+      } finally { submit.disabled = false; submit.innerHTML = label; }
+    });
+  }
+  all('form.enquiry').forEach(initEnquiry);
+
+  // Prefill: pick services and attach a note (used by service pages, the chat and the DPDP check)
+  const prefill = (f, { service, assessment, message } = {}) => {
+    if (!f) return;
+    if (service) all('[name=services]', f).forEach(c => { if (c.value.toLowerCase() === String(service).toLowerCase()) c.checked = true; });
+    if (assessment) f.assessment.value = assessment;
+    if (message && !f.message.value) f.message.value = message;
+  };
+  const q = new URLSearchParams(location.search);
+  if (q.get('service')) all('form.enquiry').forEach(f => prefill(f, { service: q.get('service') }));
+  window.avPrefillEnquiry = prefill;
+
+  /* ---------- Dialog: every [data-open-enquiry] link opens the form in place ---------- */
+  const dlg = one('#enquiry-dialog');
+  const openEnquiry = (opts = {}) => {
+    if (!dlg?.showModal) { location.href = siteUrl('/contact/'); return; }
+    const f = one('form', dlg);
+    if (f.classList.contains('sent')) f.avReset(); // fresh form for a second enquiry
+    prefill(f, opts);
+    dlg.showModal();
+    track('enquiry_open', { label: opts.from || 'link' });
+  };
+  window.avOpenEnquiry = openEnquiry;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-open-enquiry]');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    const inline = one('main form.enquiry');
+    if (!dlg && inline) { // the contact page has the form already: go to it
+      e.preventDefault();
+      prefill(inline, { service: a.dataset.service });
+      inline.closest('.form-card')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      one('input:not([type=hidden]):not([name=_honey])', inline)?.focus({ preventScroll: true });
+      return;
+    }
+    if (!dlg) return;
+    e.preventDefault();
+    openEnquiry({ service: a.dataset.service, from: a.dataset.label });
+  });
+  if (dlg) {
+    one('[data-close-dialog]', dlg).addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // backdrop
+  }
+
+  /* ---------- Floating button: steps aside when a form is already on screen ---------- */
+  const floatBox = one('.float-actions');
+  const inlineForms = all('main form.enquiry, .foot, [data-hide-float]');
+  if (floatBox && inlineForms.length) {
+    const seen = new Set();
+    const io2 = new IntersectionObserver(es => {
+      es.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target));
+      floatBox.classList.toggle('is-hidden', seen.size > 0);
+    }, { threshold: .05 });
+    inlineForms.forEach(el => io2.observe(el));
+  }
+
+  /* ---------- Chat assistant ---------- */
+  const chat = one('#chat'), launch = one('.chat-launch'), dataEl = one('#chat-data');
+  if (chat && launch && dataEl) {
+    const D = JSON.parse(dataEl.textContent), bot = D.bot, topics = bot.topics;
+    const byId = Object.fromEntries(topics.map(t => [t.id, t]));
+    const log = one('.chat-log', chat), quick = one('.chat-quick', chat), input = one('#chat-text', chat);
+    let started = false;
+    const ICON_ARROW = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const scroll = () => { log.scrollTop = log.scrollHeight; };
+    const add = (html, who = 'bot') => { const m = document.createElement('div'); m.className = `msg msg-${who}`; m.innerHTML = html; log.appendChild(m); scroll(); return m; };
+    const setQuick = ids => {
+      quick.innerHTML = '';
+      (ids || bot.quickReplies).filter(id => byId[id]).forEach(id => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = byId[id].label;
+        b.addEventListener('click', () => ask(byId[id].label, byId[id])); quick.appendChild(b);
+      });
+    };
+    const answer = t => {
+      let text = t.answer || '', links = [...(t.links || [])];
+      if (t.service && D.services[t.service]) {
+        const s = D.services[t.service];
+        text = text || `${s.title}: ${s.summary}`;
+        links.unshift({ label: `About ${s.title}`, url: s.url });
+      }
+      let html = `<p>${esc(text)}</p>`;
+      const btns = links.map(l => `<a href="${esc(siteUrl(l.url))}" data-track="chat_link" data-label="${esc(t.id)}">${esc(l.label)} ${ICON_ARROW}</a>`);
+      if (t.action === 'enquiry') btns.push(`<button type="button" data-chat-enquiry="${esc(t.id)}">Send an enquiry ${ICON_ARROW}</button>`);
+      if (t.whatsapp && D.whatsapp) btns.push(`<a href="https://wa.me/${esc(D.whatsapp)}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp_chat">Chat on WhatsApp ${ICON_ARROW}</a>`);
+      if (btns.length) html += `<div class="msg-links">${btns.join('')}</div>`;
+      return html;
+    };
+    const reply = (html, nextIds) => {
+      const typing = add('<span class="typing" aria-label="Assistant is typing"><i></i><i></i><i></i></span>');
+      typing.classList.add('is-typing');
+      setTimeout(() => { typing.innerHTML = html; typing.classList.remove('is-typing'); scroll(); setQuick(nextIds); }, reduce ? 0 : 550);
+    };
+    const norm = s => s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+    const match = text => {
+      const t = ` ${norm(text)} `; let best = null, score = 0;
+      for (const tp of topics) {
+        let s = 0;
+        for (const k of tp.keywords || []) { const nk = norm(k); if (nk && t.includes(` ${nk} `)) s += nk.split(' ').length + 1; else if (nk.length > 4 && t.includes(nk)) s += 1; }
+        if (s > score) { score = s; best = tp; }
+      }
+      return best;
+    };
+    function ask(text, topic) {
+      add(`<p>${esc(text)}</p>`, 'user');
+      const t = topic || match(text);
+      track('chat_question', { topic: t ? t.id : 'fallback' });
+      if (t) reply(answer(t), t.next);
+      else reply(answer({ id: 'fallback', answer: bot.fallback, action: 'enquiry' }), bot.quickReplies);
+    }
+    const open = state => {
+      chat.hidden = !state; launch.setAttribute('aria-expanded', state); launch.setAttribute('aria-label', state ? 'Close chat assistant' : 'Open chat assistant');
+      launch.classList.add('seen');
+      if (state) {
+        if (!started) { started = true; add(`<p>${esc(bot.greeting)}</p>`); setQuick(); }
+        input.focus();
+        track('chat_open');
+      } else launch.focus();
+    };
+    launch.addEventListener('click', () => open(chat.hidden));
+    one('.chat-close', chat).addEventListener('click', () => open(false));
+    chat.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+    one('.chat-input', chat).addEventListener('submit', e => {
+      e.preventDefault(); const v = input.value.trim(); if (!v) return; input.value = ''; ask(v);
+    });
+    log.addEventListener('click', e => {
+      const b = e.target.closest('[data-chat-enquiry]'); if (!b) return;
+      open(false); openEnquiry({ from: 'chat' });
+    });
+    // Any link with data-open-chat opens the assistant
+    document.addEventListener('click', e => { if (e.target.closest('[data-open-chat]')) { e.preventDefault(); open(true); } });
+  }
+
+  /* ---------- Filters: [data-filters] buttons show/hide [data-tags] items ---------- */
+  all('[data-filters]').forEach(bar => {
+    const scope = one(bar.dataset.filters), items = all('[data-tags]', scope), count = one('.filter-count', scope.parentElement);
+    const search = one(`[data-search-for="${bar.dataset.filters}"]`);
+    let tag = 'all';
+    const apply = () => {
+      const term = (search?.value || '').trim().toLowerCase(); let n = 0;
+      items.forEach(it => {
+        const show = (tag === 'all' || it.dataset.tags.split('|').includes(tag)) && (!term || term.split(/\s+/).every(w => (it.dataset.search || it.textContent).toLowerCase().includes(w)));
+        it.classList.toggle('is-filtered-out', !show); if (show) n++;
+      });
+      if (count) count.textContent = `Showing ${n} of ${items.length}`;
+      const empty = one('.no-results', scope.parentElement); if (empty) empty.hidden = n > 0;
+    };
+    all('button', bar).forEach(b => b.addEventListener('click', () => {
+      tag = b.dataset.filter; all('button', bar).forEach(x => x.setAttribute('aria-pressed', x === b)); apply();
+      track('filter', { value: tag });
+    }));
+    search?.addEventListener('input', apply);
+    apply();
+  });
+
+  /* ---------- Three-question DPDP teaser ---------- */
+  all('[data-quiz]').forEach(box => {
+    const qs = all('.quiz-q', box), res = one('.quiz-result', box), dots = all('.quiz-dots i', box);
+    let yes = 0;
+    const go = i => {
+      qs.forEach((q, n) => { q.hidden = n !== i; });
+      res.hidden = i < qs.length;
+      dots.forEach((d, n) => d.classList.toggle('on', n <= i));
+    };
+    qs.forEach((q, i) => all('[data-a]', q).forEach(b => b.addEventListener('click', () => {
+      yes += +b.dataset.a;
+      if (i < qs.length - 1) { go(i + 1); one('[data-a]', qs[i + 1]).focus(); return; }
+      one('[data-result]', res).textContent = yes === qs.length
+        ? 'A good start. The full assessment asks 31 questions across nine areas of the Act, including rights, children\'s data and processors.'
+        : yes > 0 ? `You answered yes to ${yes} of ${qs.length}. There are likely gaps worth closing before May 2027.`
+          : 'These are core DPDP obligations, so now is a good time to start. The full assessment gives you a prioritised plan.';
+      go(qs.length); res.focus();
+      track('dpdp_teaser_complete', { yes });
+    })));
+    one('[data-quiz-restart]', box).addEventListener('click', () => { yes = 0; go(0); one('[data-a]', qs[0]).focus(); });
+    go(0);
+  });
+
+  /* ---------- Count-up numbers ---------- */
+  const counters = all('[data-count]');
+  if (counters.length) {
+    const run = el => {
+      const end = parseFloat(el.dataset.count), suffix = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+      if (reduce) { el.textContent = end + suffix; return; }
+      const step = t => { const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = v + suffix; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { run(x.target); io.unobserve(x.target); } }), { threshold: .5 });
+    counters.forEach(c => io.observe(c));
+  }
+
+  /* ---------- Tabs ---------- */
+  all('.tabs').forEach(box => {
+    const tabs = all('[role=tab]', box);
+    const select = t => tabs.forEach(x => {
+      const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      one('#' + x.getAttribute('aria-controls')).hidden = !on;
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
+      });
+    });
+  });
+
+  /* ---------- Cookie settings: show the consent banner again ---------- */
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-cookie-settings]')) return;
+    try { localStorage.removeItem('av-consent'); } catch { /* ignore */ }
+    const b = one('#consent'); if (b) { b.hidden = false; one('button', b)?.focus(); }
+  });
+
+  /* ---------- Copy link buttons ---------- */
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy-link]'); if (!b) return;
+    try { await navigator.clipboard.writeText(location.href); b.lastChild.textContent = ' Link copied'; } catch { /* clipboard blocked */ }
+  });
+})();

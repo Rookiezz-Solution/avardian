@@ -1,0 +1,26 @@
+{#- "Talk to Avardian": enquiry form beside reasons to get in touch. Set formId first. -#}
+{%- from "icons.njk" import icon -%}
+<section class="dark talk" id="talk" aria-labelledby="talk-h">
+  <div class="grid-bg" aria-hidden="true"></div><div class="glow glow-a" aria-hidden="true"></div>
+  <div class="wrap talk-in">
+    <div class="reveal">
+      <p class="eyebrow">{{ home.cta.eyebrow or "Talk to Avardian" }}</p>
+      <h2 id="talk-h">{{ home.cta.title }}</h2>
+      <p class="lead">{{ home.cta.text }}</p>
+      <ul class="talk-points">
+        <li>{{ icon("clock") }}<span><b>A reply within one working day</b>From a consultant, not an automated sequence.</span></li>
+        <li>{{ icon("target") }}<span><b>Scoped to what you need</b>Tell us your sector and timeline; we suggest the right mix of advisory and delivery.</span></li>
+        <li>{{ icon("lock") }}<span><b>Your details stay private</b>Used only to answer you. See the <a href="/privacy-policy/">Privacy Policy</a>.</span></li>
+      </ul>
+      <div class="talk-alt">
+        <a class="btn btn-glass btn-sm" href="mailto:{{ settings.email }}" data-track="contact_click" data-label="email_talk">{{ icon("mail") }} {{ settings.email }}</a>
+        {% if settings.whatsapp %}<a class="btn btn-glass btn-sm" href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp_talk">{{ icon("chat") }} WhatsApp</a>{% endif %}
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <h2>Tell us what you're working on</h2>
+      <p>Three short steps. Only your name, email and consent are required.</p>
+      {% include "parts/enquiry-form.njk" %}
+    </div>
+  </div>
+</section>

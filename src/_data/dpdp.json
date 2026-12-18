@@ -1,0 +1,111 @@
+{
+  "title": "DPDP readiness self-assessment",
+  "intro": "Answer short yes-or-no style questions across nine areas of India's Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025. You get a readiness score, a view of each area and a prioritised list of next steps. It takes about five minutes and nothing is sent anywhere unless you choose to share your results.",
+  "disclaimer": "This self-assessment is a general guide to help you prioritise. It is not legal advice and does not certify compliance. Obligations depend on your organisation and on how the law and rules are applied; confirm your position with qualified advisers.",
+  "facts": [
+    "The DPDP Act, 2023 applies to the processing of digital personal data within India, and to processing outside India connected with offering goods or services to people in India.",
+    "The DPDP Rules, 2025 were notified on 14 November 2025. Provisions on consent managers apply from November 2026 and most remaining obligations from May 2027.",
+    "Penalties under the Act's Schedule reach up to ₹250 crore for failing to take reasonable security safeguards, and up to ₹200 crore for failing to notify a breach or to meet obligations for children's data."
+  ],
+  "bands": [
+    { "min": 80, "id": "adv", "label": "Advanced", "text": "Strong foundations. Focus on evidence, testing and keeping controls current as the remaining provisions take effect." },
+    { "min": 50, "id": "dev", "label": "Developing", "text": "Good progress in places, with clear gaps. Close the high-priority items below and document what you already do." },
+    { "min": 0, "id": "early", "label": "Early stage", "text": "Most DPDP obligations still need work. Start with your data inventory, notices and consent, and security safeguards, and set a plan against the 2027 deadline." }
+  ],
+  "areas": [
+    {
+      "id": "inventory",
+      "title": "Data inventory and purpose",
+      "intro": "You can only protect, explain and delete data you know you hold.",
+      "questions": [
+        { "q": "Do you keep an up-to-date record of the digital personal data you collect, where it is stored and who can access it?", "ref": "Foundation for s.8", "rec": "Build a data map: categories of personal data, where each comes from, the systems that hold it, owners and who has access." },
+        { "q": "Is each processing activity tied to a specific, documented purpose and a lawful basis (consent or a legitimate use)?", "ref": "s.4", "rec": "Record the purpose of every processing activity and whether it relies on consent or a legitimate use under Section 7." },
+        { "q": "Do you collect only the personal data needed for each purpose?", "ref": "s.6(1)", "rec": "Review forms, apps and systems and remove fields that are not needed for the stated purpose." }
+      ]
+    },
+    {
+      "id": "notice",
+      "title": "Notice and consent",
+      "intro": "Consent must be informed, specific and as easy to withdraw as it was to give.",
+      "questions": [
+        { "q": "When you ask for consent, do you give a clear notice of the personal data, the purpose, how to exercise rights and how to complain to the Data Protection Board?", "ref": "s.5", "rec": "Rewrite your notices so each states the data, purpose, how to withdraw consent and exercise rights, and how to complain to the Board." },
+        { "q": "Is consent given by a clear affirmative action, with no pre-ticked boxes or consent bundled into unrelated terms?", "ref": "s.6(1)", "rec": "Replace pre-ticked or bundled consent with separate, unticked choices for each purpose." },
+        { "q": "Can people withdraw consent as easily as they gave it, and does processing stop when they do?", "ref": "s.6(4)–(6)", "rec": "Add a simple withdrawal route (same channel as consent) and make sure systems and processors stop processing after withdrawal." },
+        { "q": "Can people read your notice in English or in a language listed in the Eighth Schedule of the Constitution?", "ref": "s.5(3)", "rec": "Offer notices in the languages your customers and staff use, including languages listed in the Eighth Schedule." },
+        { "q": "Can you prove when, how and for what each consent was given?", "ref": "s.6(10)", "rec": "Keep consent records (who, when, which notice version, which purposes) so you can show valid consent if challenged." }
+      ]
+    },
+    {
+      "id": "legit",
+      "title": "Processing without consent",
+      "intro": "Some processing does not need consent, but only for the legitimate uses the Act lists.",
+      "questions": [
+        { "q": "Where you process personal data without consent, have you confirmed that each case fits a legitimate use in Section 7 (such as employment purposes or a legal obligation)?", "ref": "s.7", "rec": "List every activity that runs without consent and map it to a specific legitimate use in Section 7; seek consent for anything that does not fit." },
+        { "q": "Do you check that data shared voluntarily for one purpose is not reused for unrelated purposes?", "ref": "s.7(a)", "rec": "Add a purpose check before data is reused, for example in analytics, marketing or new product work." }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Rights and grievances",
+      "intro": "People can ask what you hold, correct it, erase it and complain.",
+      "questions": [
+        { "q": "Can individuals request a summary of the personal data you hold about them and how it is processed?", "ref": "s.11", "rec": "Create a request process and a standard response that summarises the data held, processing activities and who it was shared with." },
+        { "q": "Can individuals ask you to correct, complete, update or erase their data, and do you act on it?", "ref": "s.12", "rec": "Set up a tracked workflow for correction and erasure requests, including instructions to processors." },
+        { "q": "Do you have a grievance redressal mechanism with a published contact and a defined response time?", "ref": "s.8(10), s.13", "rec": "Publish a grievance contact and set a response time, and record every grievance and outcome." },
+        { "q": "Can individuals nominate another person to exercise their rights in case of death or incapacity?", "ref": "s.14", "rec": "Add a way for people to nominate someone, and a check for handling nominee requests." }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security safeguards and breaches",
+      "intro": "This area carries the Act's highest penalty.",
+      "questions": [
+        { "q": "Do you protect personal data with reasonable security safeguards such as encryption, access control, backups and secure configuration?", "ref": "s.8(5)", "rec": "Assess safeguards against a recognised standard such as ISO/IEC 27001 and close gaps in encryption, access control and backups first." },
+        { "q": "Do you keep logs that let you detect and investigate unauthorised access to personal data?", "ref": "s.8(5), Rules", "rec": "Enable and retain access logs for systems holding personal data, and review alerts routinely." },
+        { "q": "Do you have a documented plan to notify the Data Protection Board and each affected person if a personal data breach happens?", "ref": "s.8(6)", "rec": "Write a breach response plan with roles, decision points, notice templates for the Board and affected people, and contact lists." },
+        { "q": "Have you tested your incident response (for example with a tabletop exercise) in the last 12 months?", "ref": "Good practice", "rec": "Run a tabletop exercise on a personal data breach scenario with leadership, IT, legal and communications." }
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "Retention and erasure",
+      "intro": "Personal data should not outlive its purpose.",
+      "questions": [
+        { "q": "Have you set retention periods for each category of personal data?", "ref": "s.8(7)", "rec": "Define a retention schedule for each data category, linked to purpose and any legal requirement to keep it." },
+        { "q": "Do you erase personal data when the purpose is served or consent is withdrawn, unless the law requires you to keep it?", "ref": "s.8(7)(a)", "rec": "Automate deletion where possible and run periodic clean-ups of old records, backups and exports." },
+        { "q": "Do you make sure your processors erase the data too?", "ref": "s.8(7)(b)", "rec": "Add erasure obligations to processor contracts and ask for confirmation when data is deleted." }
+      ]
+    },
+    {
+      "id": "processors",
+      "title": "Processors and transfers",
+      "intro": "You stay responsible for data your vendors handle.",
+      "questions": [
+        { "q": "Do you have a valid contract with every Data Processor that handles personal data on your behalf?", "ref": "s.8(2)", "rec": "Inventory vendors that touch personal data and put contracts in place that cover purpose, security, breach notice and erasure." },
+        { "q": "Do you check the security of processors before and during the engagement?", "ref": "s.8(1), s.8(5)", "rec": "Introduce vendor security reviews (questionnaire, evidence, periodic reassessment) proportionate to the data involved." },
+        { "q": "Do you know which personal data is transferred outside India, and would you be able to stop transfers to a country the government restricts?", "ref": "s.16", "rec": "Map cross-border transfers and the vendors involved, so you can respond quickly if transfers to a country are restricted." }
+      ]
+    },
+    {
+      "id": "children",
+      "title": "Children's data",
+      "intro": "Under the Act, a child is anyone under 18.",
+      "questions": [
+        { "q": "Do you know whether you process personal data of children (under 18)?", "ref": "s.2(f)", "rec": "Identify products, services and records that may include people under 18, including students and customers' dependants." },
+        { "q": "Do you obtain verifiable consent from a parent or lawful guardian before processing a child's data?", "ref": "s.9(1)", "rec": "Add age assurance and a verifiable parental consent step wherever children's data is collected.", "na": true },
+        { "q": "Do you avoid tracking, behavioural monitoring and targeted advertising directed at children?", "ref": "s.9(3)", "rec": "Switch off tracking and targeted advertising for users who may be children, and review analytics tags.", "na": true }
+      ]
+    },
+    {
+      "id": "governance",
+      "title": "Governance and accountability",
+      "intro": "Someone needs to own this, with leadership oversight.",
+      "questions": [
+        { "q": "Is a named person accountable for DPDP compliance, with regular reporting to leadership or the board?", "ref": "s.8(1), s.8(9)", "rec": "Appoint an accountable owner (an internal lead or a virtual DPO) and add DPDP status to leadership reporting." },
+        { "q": "Have staff who handle personal data been trained on DPDP obligations in the last 12 months?", "ref": "Good practice", "rec": "Run role-based DPDP awareness training for teams that collect or handle personal data." },
+        { "q": "Have you assessed whether you could be notified as a Significant Data Fiduciary, with extra duties such as a Data Protection Officer, audits and impact assessments?", "ref": "s.10", "rec": "Assess your data volume and sensitivity against Section 10 and prepare for DPO, audit and impact assessment duties if they may apply." },
+        { "q": "Do you have a dated plan to meet the obligations that take effect in 2026 and 2027?", "ref": "Rules timeline", "rec": "Turn the gaps from this assessment into a dated plan with owners, aligned to the November 2026 and May 2027 milestones." }
+      ]
+    }
+  ]
+}

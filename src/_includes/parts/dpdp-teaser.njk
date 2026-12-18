@@ -1,0 +1,38 @@
+{%- from "icons.njk" import icon -%}
+{%- set quiz = [
+  "Do you know where all the personal data your organisation holds is stored?",
+  "Can people withdraw consent as easily as they gave it?",
+  "Do you have a tested plan to notify the Data Protection Board and affected people of a breach?"
+] -%}
+<section class="dark teaser" aria-labelledby="teaser-h">
+  <div class="grid-bg" aria-hidden="true"></div><div class="glow glow-a" aria-hidden="true"></div>
+  <div class="wrap teaser-in">
+    <div class="reveal">
+      <p class="eyebrow">DPDP Act, 2023</p>
+      <h2 id="teaser-h">Is your organisation ready for India's data protection law?</h2>
+      <p class="lead">Most obligations under the DPDP Rules, 2025 apply from May 2027, with penalties of up to ₹250 crore. Answer three quick questions to see where you stand.</p>
+    </div>
+    <div class="quiz reveal" data-quiz>
+      {%- for q in quiz %}
+      <div class="quiz-q" data-q="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+        <p class="quiz-step">Question {{ loop.index }} of {{ quiz.length }}</p>
+        <p class="quiz-text" id="quiz-{{ loop.index0 }}">{{ q }}</p>
+        <div class="quiz-a" role="group" aria-labelledby="quiz-{{ loop.index0 }}">
+          <button type="button" class="btn btn-glass" data-a="1">Yes</button>
+          <button type="button" class="btn btn-glass" data-a="0">Not yet</button>
+          <button type="button" class="btn btn-glass" data-a="0">Not sure</button>
+        </div>
+      </div>
+      {%- endfor %}
+      <div class="quiz-result" hidden tabindex="-1">
+        <p class="quiz-step">Your quick check</p>
+        <p class="quiz-text" data-result></p>
+        <div class="quiz-a">
+          <a class="btn btn-primary btn-shine" href="/dpdp-assessment/" data-track="cta_click" data-label="dpdp_teaser">Take the full 5-minute assessment {{ icon("arrow") }}</a>
+          <button type="button" class="btn btn-glass" data-quiz-restart>{{ icon("refresh") }} Start over</button>
+        </div>
+      </div>
+      <div class="quiz-dots" aria-hidden="true">{% for q in quiz %}<i></i>{% endfor %}</div>
+    </div>
+  </div>
+</section>

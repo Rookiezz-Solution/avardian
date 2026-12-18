@@ -1,0 +1,93 @@
+---
+layout: legal.njk
+title: Privacy Policy
+permalink: /privacy-policy/
+updated: 18 December 2026
+description: How Avardian collects, uses and protects personal data on this website, and your rights under India's Digital Personal Data Protection Act, 2023.
+summary: What we collect through this website, why, who we share it with, and how to exercise your rights under India's Digital Personal Data Protection Act, 2023.
+toc:
+  - { id: who, label: "Who we are" }
+  - { id: collect, label: "What we collect" }
+  - { id: use, label: "How we use it" }
+  - { id: share, label: "Who we share it with" }
+  - { id: cookies, label: "Cookies and analytics" }
+  - { id: retention, label: "How long we keep it" }
+  - { id: security, label: "Security" }
+  - { id: rights, label: "Your rights" }
+  - { id: children, label: "Children" }
+  - { id: changes, label: "Changes" }
+  - { id: contact, label: "Contact and grievances" }
+---
+{% set org = settings.legalName or (settings.siteName ~ " " ~ settings.tagline) %}
+<h2 id="who">Who we are</h2>
+<p>This website is operated by {{ org }} ("Avardian", "we", "us"). For the personal data described here, we are the Data Fiduciary under India's Digital Personal Data Protection Act, 2023 (the "DPDP Act"): we decide why and how it is processed.</p>
+<p>This policy covers personal data collected through this website. It does not cover data we process for clients under a contract; that is governed by the contract.</p>
+
+<h2 id="collect">What we collect</h2>
+<table>
+  <thead><tr><th>Where</th><th>What</th></tr></thead>
+  <tbody>
+    <tr><td>Talk to Avardian enquiry form</td><td>Your name, work email and the consent you give. Optionally: phone number, organisation, role, sector, organisation size, the services and timeline you select, your preferred way to be contacted and your message.</td></tr>
+    <tr><td>DPDP self-assessment</td><td>Your answers are stored only in your own browser so you can resume later. They are not sent to us unless you choose "Discuss my results", in which case a summary of your score is added to your enquiry.</td></tr>
+    <tr><td>Chat assistant</td><td>The assistant runs in your browser and answers from a fixed set of responses. What you type is not sent to us or stored.</td></tr>
+    <tr><td>Email, phone and WhatsApp</td><td>Whatever you choose to share when you contact us directly.</td></tr>
+    <tr><td>Analytics (only if you accept)</td><td>Pages visited, approximate location, device and browser type, and how you arrived at the site. See <a href="#cookies">Cookies and analytics</a>.</td></tr>
+    <tr><td>Hosting</td><td>Our hosting provider receives standard technical data, such as your IP address and browser, to deliver pages and protect the service.</td></tr>
+  </tbody>
+</table>
+<p>Please do not send us sensitive information, such as passwords, financial account details or health information, through the website.</p>
+
+<h2 id="use">How we use it</h2>
+<ul>
+  <li><strong>To respond to your enquiry</strong> and discuss our services, based on the consent you give when you submit the form.</li>
+  <li><strong>To understand how the website is used</strong> and improve it, only if you accept analytics cookies.</li>
+  <li><strong>To keep the website secure</strong> and to meet legal obligations, where the DPDP Act allows this without consent.</li>
+</ul>
+<p>We do not sell personal data, and we do not use enquiry details for unrelated marketing without asking you first.</p>
+
+<h2 id="share">Who we share it with</h2>
+<p>We use a small number of service providers (Data Processors) that process data on our behalf:</p>
+<ul>
+  <li><strong>FormSubmit</strong>, which delivers enquiry form submissions to our email inbox.</li>
+  <li><strong>Our email provider</strong>, where enquiries are received and answered.</li>
+  <li><strong>GitHub Pages</strong>, which hosts this website.</li>
+  <li><strong>Google Fonts</strong>, which serves the typefaces used on this site (your browser requests them from Google).</li>
+  {% if settings.ga4Id %}<li><strong>Google Analytics</strong>, only if you accept analytics cookies.</li>{% endif %}
+  <li><strong>WhatsApp (Meta)</strong>, if you choose to contact us on WhatsApp.</li>
+</ul>
+<p>Some of these providers may store or process data outside India. We will not transfer personal data to any country the Government of India restricts under Section 16 of the DPDP Act. We may also disclose personal data where the law requires it.</p>
+
+<h2 id="cookies">Cookies and analytics</h2>
+{% if settings.ga4Id %}
+<p>We use Google Analytics 4 to understand how visitors use the website. Analytics cookies are set only after you click <strong>Accept</strong> on the cookie banner. We do not use advertising cookies. You can change your choice at any time:</p>
+<p><button type="button" class="btn btn-outline btn-sm" data-cookie-settings>Change cookie settings</button></p>
+{% else %}
+<p>This website does not currently set analytics or advertising cookies. If we add analytics in future, we will ask for your permission first with a cookie banner, and you will be able to change your choice here.</p>
+{% endif %}
+<p>We store a few small values in your browser's local storage to make the site work: your cookie choice, and your DPDP self-assessment answers if you start it. You can clear them in your browser settings at any time.</p>
+
+<h2 id="retention">How long we keep it</h2>
+<p>We keep enquiry details for as long as we need them to respond and follow up, and for up to 24 months after our last contact with you, unless you become a client (in which case the contract applies) or the law requires us to keep them longer. When the purpose has been served, or you withdraw consent, we delete the data and ask our processors to do the same.</p>
+
+<h2 id="security">Security</h2>
+<p>We take reasonable security safeguards to protect personal data, including encrypted connections (HTTPS), access controls on our inbox and systems, and limiting access to people who need it. If a personal data breach occurs, we will notify the Data Protection Board of India and affected people as the DPDP Act and Rules require.</p>
+
+<h2 id="rights">Your rights</h2>
+<p>Under the DPDP Act you can:</p>
+<ul>
+  <li>Ask for a summary of the personal data we hold about you and how we process it.</li>
+  <li>Ask us to correct, complete, update or erase your personal data.</li>
+  <li>Withdraw your consent at any time. This does not affect processing already carried out.</li>
+  <li>Nominate another person to exercise your rights in the event of your death or incapacity.</li>
+  <li>Raise a grievance with us, and if you are not satisfied with our response, complain to the Data Protection Board of India.</li>
+</ul>
+<p>To use any of these rights, email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a> with the subject "Data request". We may need to confirm your identity before acting on a request.</p>
+
+<h2 id="children">Children</h2>
+<p>This website is intended for organisations and professionals and is not directed at children (people under 18). We do not knowingly collect children's personal data through it. If you believe a child has sent us personal data, contact us and we will delete it.</p>
+
+<h2 id="changes">Changes to this policy</h2>
+<p>We may update this policy, for example when the DPDP Rules take further effect. The date at the top shows when it last changed. Significant changes will be highlighted on this page.</p>
+
+<h2 id="contact">Contact and grievances</h2>
+<p>For questions, requests or grievances about personal data, contact us at <a href="mailto:{{ settings.email }}">{{ settings.email }}</a> or {{ settings.phone }}. We aim to acknowledge requests within five working days.{% if settings.address %} Postal address: {{ settings.address }}.{% endif %}</p>

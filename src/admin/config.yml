@@ -1,36 +1,62 @@
-# Avardian CMS (Decap CMS). Editors log in at https://your-site/admin/
-# Every save commits to GitHub, and Netlify rebuilds the site automatically (about 1 minute).
+# Avardian CMS (Sveltia CMS, a modern drop-in for Decap/Netlify CMS).
+# Editors open https://rookiezz-solution.github.io/avardian/admin/ and choose
+# "Sign In Using Access Token" with a GitHub fine-grained token that has
+# Contents: read & write on this repository. Every save is a commit to main,
+# and GitHub Actions republishes the site in about a minute.
 backend:
   name: github
-  repo: Rookiezz-Solution/avardian   # <-- change to your GitHub repo
+  repo: Rookiezz-Solution/avardian
   branch: main
-  base_url: https://api.netlify.com            # Netlify provides the GitHub OAuth login
 
-local_backend: true      # allows editing locally with `npx decap-server`
-publish_mode: editorial_workflow   # Drafts -> In review -> Ready, before going live
 media_folder: src/assets/uploads
 public_folder: /assets/uploads
-site_url: https://www.avardian.com
-logo_url: /assets/img/logo.svg
+site_url: https://rookiezz-solution.github.io/avardian/
+display_url: https://rookiezz-solution.github.io/avardian/
+logo_url: https://rookiezz-solution.github.io/avardian/assets/img/logo.svg
 
 collections:
-  # ---------- BLOG ----------
-  - name: posts
-    label: "Insights (Blog)"
-    label_singular: "Article"
-    folder: src/posts
+  # ---------- NEWS & UPDATES ----------
+  - name: news
+    label: "News & Updates"
+    label_singular: "Update"
+    description: "Announcements, articles, events and downloadable resources. Newest first on /news/."
+    folder: src/news
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    preview_path: "insights/{{slug}}/"
+    preview_path: "news/{{slug}}/"
+    sortable_fields: [date, title, category]
+    summary: "{{date | date('YYYY-MM-DD')}} · {{title}}"
     fields:
       - { label: Title, name: title, widget: string }
       - { label: Publish date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
-      - { label: Category, name: category, widget: select, options: [Advisory, GRC, AI Security, Training, Cloud, Leadership, News] }
+      - { label: Category, name: category, widget: select, options: [Announcement, News, Article, Advisory, Event, Resource, Press, Case study], default: News }
       - { label: Author, name: author, widget: string, default: Avardian }
-      - { label: Summary (shown on cards & Google), name: summary, widget: text }
+      - { label: Feature at the top of the News page, name: featured, widget: boolean, default: false, required: false }
+      - { label: Summary (shown on cards and in Google), name: summary, widget: text }
       - { label: Cover image, name: image, widget: image, required: false }
+      - { label: Cover image description (for screen readers), name: imageAlt, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown, hint: "Add images, headings, lists, links, quotes and tables with the toolbar." }
+      - label: Attachments (PDF, Word, Excel, PowerPoint, ZIP, images, video)
+        name: attachments
+        widget: list
+        required: false
+        summary: "{{fields.label}}"
+        fields:
+          - { label: Link text, name: label, widget: string }
+          - { label: File, name: file, widget: file, hint: "Upload a file, or paste a link to a file hosted elsewhere." }
+          - { label: Short description, name: description, widget: string, required: false }
+      - label: Related links
+        name: links
+        widget: list
+        required: false
+        summary: "{{fields.label}}"
+        fields:
+          - { label: Link text, name: label, widget: string }
+          - { label: URL (a page on this site such as /services/ or a full https:// link), name: url, widget: string }
+          - { label: Short description, name: description, widget: string, required: false }
+      - { label: External link button (optional), name: externalUrl, widget: string, required: false, hint: "For example a news article, event registration or video." }
+      - { label: External button text, name: externalLabel, widget: string, required: false }
       - { label: Hide from site (draft), name: draft, widget: boolean, default: false, required: false }
-      - { label: Body, name: body, widget: markdown }
 
   # ---------- PAGES ----------
   - name: pages
@@ -126,6 +152,7 @@ collections:
               - { label: Anchor ID (lowercase, no spaces), name: id, widget: string, pattern: ['^[a-z0-9-]+$', "Lowercase letters, numbers and dashes only"] }
               - { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend] }
               - { label: Badge (optional), name: badge, widget: string, required: false }
+              - { label: Filter tags (Services page), name: tags, widget: list, required: false, field: { label: Tag, name: tag, widget: string } }
               - { label: Photo, name: image, widget: image, required: false }
               - { label: Photo description (for screen readers), name: imageAlt, widget: string, required: false }
               - { label: Summary, name: summary, widget: text }
@@ -154,17 +181,90 @@ collections:
           - { label: Closing line, name: closing, widget: string }
           - { label: Button label, name: buttonLabel, widget: string }
 
+      - name: dpdp
+        label: "DPDP self-assessment"
+        file: src/_data/dpdp.json
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Disclaimer, name: disclaimer, widget: text }
+          - { label: Key facts, name: facts, widget: list, field: { label: Fact, name: fact, widget: text } }
+          - label: Score bands
+            name: bands
+            widget: list
+            summary: "{{fields.label}} (from {{fields.min}})"
+            fields: [ { label: Minimum score, name: min, widget: number, value_type: int }, { label: Style, name: id, widget: select, options: [adv, dev, early] }, { label: Label, name: label, widget: string }, { label: Text, name: text, widget: text } ]
+          - label: Areas
+            name: areas
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: ID (lowercase, no spaces; changing it resets saved answers), name: id, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: string }
+              - label: Questions
+                name: questions
+                widget: list
+                summary: "{{fields.q}}"
+                fields:
+                  - { label: Question, name: q, widget: text }
+                  - { label: DPDP reference, name: ref, widget: string }
+                  - { label: Recommendation if not in place, name: rec, widget: text }
+                  - { label: Allow "Not applicable", name: na, widget: boolean, default: false, required: false }
+
+      - name: chatbot
+        label: "Chat assistant"
+        file: src/_data/chatbot.json
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Status line, name: status, widget: string }
+          - { label: Greeting, name: greeting, widget: text }
+          - { label: Reply when no topic matches, name: fallback, widget: text }
+          - { label: Starting suggestions (topic IDs), name: quickReplies, widget: list, field: { label: Topic ID, name: id, widget: string } }
+          - label: Topics
+            name: topics
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: ID, name: id, widget: string }
+              - { label: Button label, name: label, widget: string }
+              - { label: Keywords that trigger this answer, name: keywords, widget: list, field: { label: Keyword, name: keyword, widget: string } }
+              - { label: Answer (leave empty to use the linked service's summary), name: answer, widget: text, required: false }
+              - { label: Service ID to describe (optional), name: service, widget: string, required: false }
+              - { label: Links, name: links, widget: list, required: false, fields: [ { label: Label, name: label, widget: string }, { label: URL, name: url, widget: string } ] }
+              - { label: Show "Send an enquiry" button, name: action, widget: select, options: [enquiry], required: false }
+              - { label: Show WhatsApp button, name: whatsapp, widget: boolean, required: false }
+              - { label: Follow-up suggestions (topic IDs), name: next, widget: list, required: false, field: { label: Topic ID, name: id, widget: string } }
+
+      - name: clients
+        label: "Partnerships & Clients (footer)"
+        file: src/_data/clients.json
+        fields:
+          - { label: Heading, name: title, widget: string }
+          - { label: Intro, name: intro, widget: string, required: false }
+          - label: Clients and partners (the section is hidden while this list is empty)
+            name: items
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Logo (SVG or PNG, transparent background works best), name: logo, widget: image, required: false }
+              - { label: Type, name: type, widget: select, options: [Client, Partner, Technology partner, Academic partner, MSSP partner], required: false }
+              - { label: Website, name: url, widget: string, required: false }
+
   # ---------- SETTINGS ----------
   - name: settings
     label: "Site Settings"
     editor: { preview: false }
     files:
       - name: general
-        label: "General, Contact & Analytics"
+        label: "General, Contact, Social & Analytics"
         file: src/_data/settings.json
         fields:
           - { label: Site name, name: siteName, widget: string }
           - { label: Tagline, name: tagline, widget: string }
+          - { label: Legal entity name (used in the footer and legal pages), name: legalName, widget: string, required: false }
           - { label: Footer line, name: footerLine, widget: string }
           - { label: Site URL, name: siteUrl, widget: string }
           - { label: Default SEO description, name: metaDescription, widget: text }
@@ -173,14 +273,24 @@ collections:
           - { label: Phone, name: phone, widget: string }
           - { label: WhatsApp number (digits with country code), name: whatsapp, widget: string, required: false }
           - { label: Address, name: address, widget: text, required: false }
-          - label: Social links
+          - { label: "Form endpoint (where Talk to Avardian enquiries are sent)", name: formEndpoint, widget: string, required: false, hint: "Default: https://formsubmit.co/ajax/<your inbox>. Leave empty to open the visitor's email app instead." }
+          - label: Social media (icons show in the footer once a URL is added)
             name: socials
             widget: list
             required: false
-            fields: [ { label: Name, name: name, widget: string }, { label: URL, name: url, widget: string } ]
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Platform, name: platform, widget: select, options: [linkedin, instagram, facebook, whatsapp, x, youtube] }
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: url, widget: string, required: false }
+          - label: Promo bar above the header
+            name: topbar
+            widget: object
+            required: false
+            fields: [ { label: Text (leave empty to hide the bar), name: text, widget: string, required: false }, { label: Link text, name: linkLabel, widget: string, required: false }, { label: Link, name: url, widget: string, required: false } ]
           - label: Navigation (the Services menu is added automatically)
             name: nav
             widget: list
-            fields: [ { label: Label, name: label, widget: string }, { label: Link, name: url, widget: string } ]
+            fields: [ { label: Label, name: label, widget: string }, { label: Link, name: url, widget: string }, { label: Badge (e.g. New), name: badge, widget: string, required: false } ]
           - { label: Header button label, name: ctaLabel, widget: string }
           - { label: Header button link, name: ctaUrl, widget: string }

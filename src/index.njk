@@ -56,7 +56,7 @@ title: Home
       <p class="eyebrow">{{ home.sectors.eyebrow }}</p><h2>{{ home.sectors.title }}</h2>
       <p class="note-box">{{ home.sectors.lead }}</p>
       <p>{{ home.sectors.text }}</p>
-      {% if not site.onePage %}<p style="margin-top:2rem"><a class="link-arrow" href="/sectors/">See how we support your sector {{ icon("arrow") }}</a></p>{% endif %}
+      <p style="margin-top:2rem"><a class="link-arrow" href="/sectors/">See how we support your sector {{ icon("arrow") }}</a></p>
     </header>
     {% include "parts/sectors.njk" %}
   </div>
@@ -67,8 +67,10 @@ title: Home
     <header class="sec-head reveal"><p class="eyebrow">{{ home.grc.eyebrow }}</p><h2>{{ home.grc.title }}</h2><p>{{ home.grc.text }}</p></header>
   </div>
   {% include "parts/frameworks-marquee.njk" %}
-  {% if not site.onePage %}<div class="wrap" style="text-align:center;margin-top:2.6rem"><a class="btn btn-outline" href="/grc/">Explore GRC &amp; standards {{ icon("arrow") }}</a></div>{% endif %}
+  <div class="wrap" style="text-align:center;margin-top:2.6rem"><a class="btn btn-outline" href="/grc/">Explore GRC &amp; standards {{ icon("arrow") }}</a></div>
 </section>
+
+{% include "parts/dpdp-teaser.njk" %}
 
 <section class="sec sec-white" id="approach">
   <div class="wrap split">
@@ -83,7 +85,7 @@ title: Home
       <ol class="steps-v compact">
         {% for s in home.process.steps %}<li class="reveal" style="--d:{{ loop.index0 * 0.1 }}s"><span class="step-dot">{{ icon(s.icon) }}</span><div><span class="step-tag">0{{ loop.index }} · {{ s.tag }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div></li>{% endfor %}
       </ol>
-      {% if not site.onePage %}<p style="margin-top:1.8rem"><a class="link-arrow" href="/how-we-work/">More on how we work {{ icon("arrow") }}</a></p>{% endif %}
+      <p style="margin-top:1.8rem"><a class="link-arrow" href="/how-we-work/">More on how we work {{ icon("arrow") }}</a></p>
     </div>
   </div>
 </section>
@@ -93,7 +95,7 @@ title: Home
     <header class="sec-head left reveal">
       <p class="eyebrow">{{ colleges.eyebrow }}</p><h2>{{ colleges.title }}</h2>
       <p><strong style="color:var(--text)">{{ colleges.lead }}</strong> {{ colleges.text }}</p>
-      <p style="margin-top:2rem"><a class="btn btn-primary" href="{% if site.onePage %}mailto:{{ settings.email }}?subject={{ 'Academic partnership' | urlencode }}{% else %}/colleges/{% endif %}">Academic partnerships {{ icon("arrow") }}</a></p>
+      <p style="margin-top:2rem"><a class="btn btn-primary" href="/colleges/">Academic partnerships {{ icon("arrow") }}</a></p>
     </header>
     <div class="collage reveal">
       <figure class="media-frame tilt"><img src="{{ colleges.image }}" alt="{{ colleges.imageAlt }}" loading="lazy" width="1000" height="667"></figure>
@@ -102,13 +104,14 @@ title: Home
   </div>
 </section>
 
-{% if collections.posts.length and not site.onePage %}
-<section class="sec sec-white" id="insights">
+{% if collections.news.length %}
+<section class="sec sec-white">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="eyebrow">Insights</p><h2>Latest from Avardian</h2></header>
-    <div class="posts">{% for post in collections.posts | limit(3) %}{% include "parts/post-card.njk" %}{% endfor %}</div>
+    <header class="sec-head reveal"><p class="eyebrow">News & Updates</p><h2>Latest from Avardian</h2></header>
+    <div class="posts">{% for post in collections.news | limit(3) %}{% include "parts/news-card.njk" %}{% endfor %}</div>
+    <p style="text-align:center;margin-top:2.5rem"><a class="btn btn-outline" href="/news/">All news and updates {{ icon("arrow") }}</a></p>
   </div>
 </section>
 {% endif %}
 
-{% include "parts/cta.njk" %}
+{% set formId = "home" %}{% include "parts/talk.njk" %}

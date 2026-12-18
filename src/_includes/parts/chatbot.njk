@@ -1,0 +1,17 @@
+{%- from "icons.njk" import icon -%}
+<section class="chat" id="chat" hidden aria-labelledby="chat-title">
+  <header class="chat-head">
+    <span class="chat-avatar"><img src="/assets/img/logo.svg" alt="" width="20" height="22"></span>
+    <div><h2 id="chat-title">{{ chatbot.name }}</h2><p>{{ chatbot.status }}</p></div>
+    <button class="chat-close" type="button" aria-label="Close chat">{{ icon("x") }}</button>
+  </header>
+  <div class="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="chat-quick" aria-label="Suggested questions"></div>
+  <form class="chat-input" autocomplete="off">
+    <label class="sr-only" for="chat-text">Type your question</label>
+    <input id="chat-text" type="text" placeholder="Ask about services, DPDP, ISO 27001…" maxlength="200">
+    <button type="submit" aria-label="Send">{{ icon("send") }}</button>
+  </form>
+</section>
+{#- Answers and links for the assistant. Links are site paths; the script turns them into full links. -#}
+<script type="application/json" id="chat-data">{{ { bot: chatbot, services: services.items | serviceMap, whatsapp: settings.whatsapp } | jsonScript | safe }}</script>

@@ -1,0 +1,43 @@
+---
+layout: base.njk
+title: News & Updates
+permalink: /news/
+description: Announcements, articles, events and resources from Avardian on cyber security, GRC, DPDP and AI security.
+---
+{% from "icons.njk" import icon %}
+{% set crumbs = [{label:"News & Updates"}] %}{% set eyebrow = "News & Updates" %}{% set heroTitle = "News, insights and resources" %}{% set heroText = "Announcements, practical guidance, events and downloadable resources from the Avardian team." %}
+{% set heroBg = "/assets/img/stock/bg-insights.webp" %}{% include "parts/page-hero.njk" %}
+{% set all = collections.news %}
+{% set featured = (all | selectattr("data.featured") | first) or all[0] %}
+<section class="sec">
+  <div class="wrap">
+    {% if all.length %}
+    {%- set cat = featured.data.category or "News" %}
+    <a class="news-feature reveal" href="{{ featured.url }}">
+      <div class="nf-img">{% if featured.data.image %}<img src="{{ featured.data.image }}" alt="" loading="lazy">{% endif %}</div>
+      <div class="nf-body">
+        <p><span class="cat">{{ cat }}</span> <span class="badge">Latest</span></p>
+        <h2>{{ featured.data.title }}</h2>
+        <p>{{ featured.data.summary }}</p>
+        <p class="news-meta"><span>{{ icon("calendar") }}<time datetime="{{ featured.date | isoDate }}">{{ featured.date | date }}</time></span><span>{{ icon("clock") }}{{ featured.content | readingTime }} min read</span></p>
+        <span class="link-arrow">Read the full story {{ icon("arrow") }}</span>
+      </div>
+    </a>
+
+    <h2 class="sr-only">All news and updates</h2>
+    <div class="news-tools">
+      <div class="filters" data-filters="#news-grid" role="group" aria-label="Filter by category">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {%- for c in all | newsCategories %}<button type="button" data-filter="{{ c }}" aria-pressed="false">{{ c }}</button>{% endfor %}
+      </div>
+      <label class="news-search">{{ icon("search") }}<span class="sr-only">Search news</span><input type="search" placeholder="Search news" data-search-for="#news-grid"></label>
+    </div>
+    <p class="filter-count" aria-live="polite"></p>
+    <div class="posts" id="news-grid">{% for post in all %}{% include "parts/news-card.njk" %}{% endfor %}</div>
+    <p class="no-results" hidden>No updates match that search. Try another word or category.</p>
+    {% else %}
+    <p class="no-results">No updates yet. Check back soon.</p>
+    {% endif %}
+  </div>
+</section>
+{% include "parts/cta.njk" %}

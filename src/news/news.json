@@ -1,0 +1,1 @@
+{ "layout": "news-post.njk", "permalink": "/news/{{ page.fileSlug }}/", "tags": [] }

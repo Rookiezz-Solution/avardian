@@ -1,4 +1,4 @@
-<!DOCTYPE html>{% from "icons.njk" import icon %}
+<!DOCTYPE html>{% from "icons.njk" import icon %}{% from "social-icons.njk" import social %}
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,6 +6,7 @@
 <title>{% if title and page.url != "/" %}{{ title }} | {% endif %}{{ settings.siteName }} {{ settings.tagline }}</title>
 <meta name="description" content="{{ description or settings.metaDescription }}">
 <link rel="canonical" href="{{ settings.siteUrl }}{{ page.url }}">
+<link rel="home" href="/">
 <meta property="og:title" content="{{ title or settings.siteName }} | {{ settings.siteName }}">
 <meta property="og:description" content="{{ description or settings.metaDescription }}">
 <meta property="og:type" content="website">
@@ -15,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"{{ settings.siteName }} {{ settings.tagline }}","url":"{{ settings.siteUrl }}","email":"{{ settings.email }}","telephone":"{{ settings.phone }}","description":"{{ settings.metaDescription }}"}</script>
+<link rel="stylesheet" href="/assets/css/extras.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"{{ settings.siteName }} {{ settings.tagline }}","url":"{{ settings.siteUrl }}","email":"{{ settings.email }}","telephone":"{{ settings.phone }}","description":"{{ settings.metaDescription }}"{% set sameAs = settings.socials | profileUrls %}{% if sameAs.length %},"sameAs":{{ sameAs | jsonScript | safe }}{% endif %}}</script>
 {%- if settings.ga4Id %}
 <!-- Google Analytics 4 + Consent Mode v2: no analytics cookies until the visitor accepts -->
 <script>
@@ -30,32 +32,54 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="top">
-  <div class="wrap nav-in">
-    <a href="/" class="brand" aria-label="{{ settings.siteName }} home"><img src="/assets/img/logo.svg" alt="" width="32" height="36"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
-    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-    <nav id="menu" aria-label="Main">
-      {%- if site.onePage %}
-      <a href="/services/">Services</a>
-      {%- else %}
-      <div class="dd">
-        <a href="/services/" class="dd-top"{% if page.url.startsWith("/services/") %} aria-current="page"{% endif %}>Services {{ icon("chev") }}</a>
-        <div class="dd-panel">
-          {% for s in services.items %}<a href="/services/{{ s.id }}/"><span class="dd-ico">{{ icon(s.icon) }}</span><span><b>{{ s.title }}</b><small>{{ s.summary | truncate(62) }}</small></span></a>{% endfor %}
-        </div>
+<header class="site-head" id="top">
+  {%- if settings.topbar and settings.topbar.text %}
+  <div class="topbar">
+    <div class="wrap topbar-in">
+      <a class="topbar-promo" href="{{ settings.topbar.url }}" data-track="cta_click" data-label="topbar"><span class="topbar-dot" aria-hidden="true"></span><span>{{ settings.topbar.text }}</span> <b>{{ settings.topbar.linkLabel }} {{ icon("arrow") }}</b></a>
+      <div class="topbar-contact">
+        <a href="mailto:{{ settings.email }}" data-track="contact_click" data-label="email_topbar">{{ icon("mail") }}<span>{{ settings.email }}</span></a>
+        <a href="tel:{{ settings.phone | replace(' ', '') }}" data-track="contact_click" data-label="phone_topbar">{{ icon("phone") }}<span>{{ settings.phone }}</span></a>
       </div>
-      {%- endif %}
-      {%- for item in settings.nav %}{% if not (site.onePage and item.url == "/insights/") %}
-      <a href="{{ item.url }}"{% if item.url != "/" and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endif %}
-      {%- endfor %}
-      <a class="btn btn-sm btn-primary" href="{{ settings.ctaUrl }}" data-track="cta_click" data-label="nav">{{ settings.ctaLabel }}</a>
-    </nav>
+    </div>
+  </div>
+  {%- endif %}
+  <div class="nav">
+    <div class="wrap nav-in">
+      <a href="/" class="brand" aria-label="{{ settings.siteName }} home"><img src="/assets/img/logo.svg" alt="" width="32" height="36"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      <nav id="menu" aria-label="Main">
+        <div class="dd">
+          <a href="/services/" class="dd-top"{% if page.url.startsWith("/services/") %} aria-current="page"{% endif %}>Services {{ icon("chev") }}</a>
+          <div class="dd-panel">
+            {% for s in services.items %}<a href="/services/{{ s.id }}/"><span class="dd-ico">{{ icon(s.icon) }}</span><span><b>{{ s.title }}</b><small>{{ s.summary | truncate(62) }}</small></span></a>{% endfor %}
+            <a class="dd-all" href="/services/">View all services {{ icon("arrow") }}</a>
+          </div>
+        </div>
+        {%- for item in settings.nav %}
+        <a href="{{ item.url }}"{% if item.url != "/" and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}{% if item.badge %}<span class="nav-badge">{{ item.badge }}</span>{% endif %}</a>
+        {%- endfor %}
+        <a class="btn btn-sm btn-primary nav-cta" href="{{ settings.ctaUrl }}" data-open-enquiry data-track="cta_click" data-label="nav">{{ settings.ctaLabel }} {{ icon("arrow") }}</a>
+      </nav>
+    </div>
   </div>
 </header>
 <main id="main">
 {{ content | safe }}
 </main>
 <footer class="foot">
+  {%- if clients.items and clients.items.length %}
+  <section class="foot-clients" aria-labelledby="clients-h">
+    <div class="wrap">
+      <div class="foot-clients-head"><h2 id="clients-h" class="foot-h">{{ clients.title }}</h2>{% if clients.intro %}<p>{{ clients.intro }}</p>{% endif %}</div>
+      <ul class="client-strip">
+        {%- for c in clients.items %}
+        <li class="client">{% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener">{% endif %}{% if c.logo %}<img src="{{ c.logo }}" alt="{{ c.name }}" loading="lazy">{% else %}<span class="client-name">{{ c.name }}</span>{% endif %}{% if c.type %}<span class="client-type">{{ c.type }}</span>{% endif %}{% if c.url %}</a>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+  {%- endif %}
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a href="/" class="brand"><img src="/assets/img/logo.svg" alt="" width="32" height="36"><span><b>{{ settings.siteName | upper }}</b><small>{{ settings.tagline }}</small></span></a>
@@ -63,23 +87,59 @@
       <div class="foot-contact">
         <a href="mailto:{{ settings.email }}" data-track="contact_click" data-label="email">{{ icon("mail") }}{{ settings.email }}</a>
         <a href="tel:{{ settings.phone | replace(' ', '') }}" data-track="contact_click" data-label="phone">{{ icon("phone") }}{{ settings.phone }}</a>
-        {% if settings.whatsapp %}<a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp">{{ icon("chat") }}WhatsApp</a>{% endif %}
+        {% if settings.address %}<p class="foot-address">{{ icon("compass") }}{{ settings.address }}</p>{% endif %}
       </div>
     </div>
     <div><h2 class="foot-h">Services</h2>{% for s in services.items %}<a href="/services/{{ s.id }}/">{{ s.title }}</a>{% endfor %}</div>
-    <div><h2 class="foot-h">Company</h2>{% for item in settings.nav %}{% if not (site.onePage and item.url == "/insights/") %}<a href="{{ item.url }}">{{ item.label }}</a>{% endif %}{% endfor %}<a href="/contact/">Contact</a>
-      {% for s in settings.socials %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}
-      {% if settings.address %}<p>{{ settings.address }}</p>{% endif %}
+    <div><h2 class="foot-h">Company</h2>
+      <a href="/how-we-work/">How we work</a>
+      {% for item in settings.nav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}
+      <a href="/contact/">Contact</a>
+    </div>
+    <div><h2 class="foot-h">Legal</h2>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+      {% if settings.ga4Id %}<button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>{% endif %}
     </div>
   </div>
-  <div class="wrap foot-bar"><span>© <span id="yr">2026</span> {{ settings.siteName }}. All rights reserved.</span>{% if not site.onePage %}<a href="/privacy/">Privacy &amp; Cookies</a>{% endif %}</div>
+  <div class="wrap foot-bar">
+    <span>© <span id="yr">2026</span> {{ settings.legalName or settings.siteName }}. All rights reserved.</span>
+    <nav class="foot-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav>
+    <ul class="socials" aria-label="{{ settings.siteName }} on social media">
+      {%- for s in settings.socials %}{% if s.url %}
+      <li><a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" title="{{ s.label }}" data-track="contact_click" data-label="social_{{ s.platform }}">{{ social(s.platform) }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
 </footer>
+
+{#- Floating actions: Talk to Avardian + chat assistant #}
+<aside class="float-actions" aria-label="Quick contact">
+  <a class="float-cta" href="{{ settings.ctaUrl }}" data-open-enquiry data-track="cta_click" data-label="floating">{{ icon("chat") }}<span>{{ settings.ctaLabel }}</span></a>
+  <button class="chat-launch" type="button" aria-label="Open chat assistant" aria-expanded="false" aria-controls="chat">{{ icon("message") }}<span class="chat-ping" aria-hidden="true"></span></button>
+</aside>
+{% include "parts/chatbot.njk" %}
+
+{#- Enquiry form in a dialog, opened by any [data-open-enquiry] link (the link still works without JavaScript) #}
+{%- if page.url != "/contact/" %}
+<dialog class="enquiry-dialog" id="enquiry-dialog" aria-labelledby="enquiry-dialog-title">
+  <div class="enquiry-dialog-in">
+    <button class="dialog-close" type="button" aria-label="Close" data-close-dialog>{{ icon("x") }}</button>
+    <p class="eyebrow">Talk to Avardian</p>
+    <h2 id="enquiry-dialog-title">Tell us what you're working on</h2>
+    {% set formId = "dialog" %}{% include "parts/enquiry-form.njk" %}
+  </div>
+</dialog>
+{%- endif %}
+
 {%- if settings.ga4Id %}
 <div class="consent" id="consent" hidden role="dialog" aria-label="Cookie consent">
-  <p>We use analytics cookies to understand how visitors use our site. No advertising cookies. <a href="/privacy/">Learn more</a></p>
+  <p>We use analytics cookies to understand how visitors use our site. No advertising cookies. <a href="/privacy-policy/#cookies">Learn more</a></p>
   <div><button class="btn btn-sm btn-outline" data-consent="denied">Decline</button><button class="btn btn-sm btn-primary" data-consent="granted">Accept</button></div>
 </div>
 {%- endif %}
 <script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/interactive.js" defer></script>
+{%- for s in pageScripts %}<script src="{{ s }}" defer></script>{% endfor %}
 </body>
 </html>

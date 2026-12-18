@@ -9,30 +9,68 @@
   "phone": "+91 93459 74672",
   "whatsapp": "919345974672",
   "address": "",
-  "socials": [],
+  "socials": [
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "url": ""
+    },
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "url": ""
+    },
+    {
+      "platform": "facebook",
+      "label": "Facebook",
+      "url": ""
+    },
+    {
+      "platform": "whatsapp",
+      "label": "WhatsApp",
+      "url": "https://wa.me/919345974672"
+    },
+    {
+      "platform": "x",
+      "label": "X (Twitter)",
+      "url": ""
+    },
+    {
+      "platform": "youtube",
+      "label": "YouTube",
+      "url": ""
+    }
+  ],
   "nav": [
     {
       "label": "Sectors",
       "url": "/sectors/"
     },
     {
-      "label": "For Colleges",
-      "url": "/colleges/"
-    },
-    {
       "label": "GRC & Standards",
       "url": "/grc/"
     },
     {
-      "label": "How we work",
-      "url": "/how-we-work/"
+      "label": "DPDP Check",
+      "url": "/dpdp-assessment/",
+      "badge": "New"
     },
     {
-      "label": "Insights",
-      "url": "/insights/"
+      "label": "For Colleges",
+      "url": "/colleges/"
+    },
+    {
+      "label": "News",
+      "url": "/news/"
     }
   ],
   "ctaLabel": "Talk to Avardian",
   "ctaUrl": "/contact/",
-  "formHost": ""
+  "topbar": {
+    "text": "New: check your organisation's DPDP readiness in about 5 minutes",
+    "linkLabel": "Start the self-assessment",
+    "url": "/dpdp-assessment/"
+  },
+  "formEndpoint": "https://formsubmit.co/ajax/contact.avardian@gmail.com",
+  "legalName": ""
 }

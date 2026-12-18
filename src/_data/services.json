@@ -15,7 +15,10 @@
         "Executive awareness and role-based security learning"
       ],
       "image": "/assets/img/stock/svc-training.webp",
-      "imageAlt": "Colourful source code on a screen"
+      "imageAlt": "Colourful source code on a screen",
+      "tags": [
+        "Training"
+      ]
     },
     {
       "id": "grc",
@@ -28,7 +31,10 @@
         "Readiness for independent audits and certification"
       ],
       "image": "/assets/img/stock/svc-grc.webp",
-      "imageAlt": "Hand-drawn chart and pen on a desk"
+      "imageAlt": "Hand-drawn chart and pen on a desk",
+      "tags": [
+        "Governance & compliance"
+      ]
     },
     {
       "id": "leadership",
@@ -41,7 +47,11 @@
         "Security roadmaps, governance and executive reporting"
       ],
       "image": "/assets/img/stock/svc-leadership.webp",
-      "imageAlt": "Security metrics dashboards on screens"
+      "imageAlt": "Security metrics dashboards on screens",
+      "tags": [
+        "Leadership",
+        "Governance & compliance"
+      ]
     },
     {
       "id": "soc",
@@ -55,7 +65,10 @@
         "Service scope and response expectations agreed to your needs"
       ],
       "image": "/assets/img/stock/svc-soc.webp",
-      "imageAlt": "Monitoring dashboard with live charts"
+      "imageAlt": "Monitoring dashboard with live charts",
+      "tags": [
+        "Managed services"
+      ]
     },
     {
       "id": "dark-web",
@@ -69,7 +82,10 @@
         "Remediation recommendations"
       ],
       "image": "/assets/img/stock/svc-dark-web.webp",
-      "imageAlt": "Red padlock glowing on a keyboard"
+      "imageAlt": "Red padlock glowing on a keyboard",
+      "tags": [
+        "Managed services"
+      ]
     },
     {
       "id": "board",
@@ -82,7 +98,11 @@
         "Cyber insurance readiness advisory"
       ],
       "image": "/assets/img/stock/svc-board.webp",
-      "imageAlt": "Corporate office towers from below"
+      "imageAlt": "Corporate office towers from below",
+      "tags": [
+        "Leadership",
+        "Advisory"
+      ]
     },
     {
       "id": "cloud",
@@ -95,7 +115,10 @@
         "Security tooling rationalization and cost optimization"
       ],
       "image": "/assets/img/stock/svc-cloud.webp",
-      "imageAlt": "Server racks with network cabling"
+      "imageAlt": "Server racks with network cabling",
+      "tags": [
+        "Advisory"
+      ]
     },
     {
       "id": "agentic-ai",
@@ -109,7 +132,10 @@
         "Cloud security: posture analysis, risk prioritization and remediation workflows"
       ],
       "image": "/assets/img/stock/svc-agentic-ai.webp",
-      "imageAlt": "Humanoid robot"
+      "imageAlt": "Humanoid robot",
+      "tags": [
+        "AI"
+      ]
     },
     {
       "id": "ai-advisory",
@@ -122,7 +148,11 @@
         "AI threat modeling, guardrails and responsible deployment advice"
       ],
       "image": "/assets/img/stock/svc-ai-advisory.webp",
-      "imageAlt": "3D letters spelling AI"
+      "imageAlt": "3D letters spelling AI",
+      "tags": [
+        "AI",
+        "Advisory"
+      ]
     }
   ]
 }

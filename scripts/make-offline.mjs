@@ -7,7 +7,8 @@ const src = path.resolve("_site");
 const out = path.resolve(process.argv[2] || "offline");
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(src, out, { recursive: true });
-fs.rmSync(path.join(out, "admin"), { recursive: true, force: true }); // CMS needs a server
+// The CMS needs a real website, so leave it out of the double-click offline copy only.
+if (path.basename(out) === "offline") fs.rmSync(path.join(out, "admin"), { recursive: true, force: true });
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);

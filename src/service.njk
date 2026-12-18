@@ -31,7 +31,7 @@ eleventyComputed:
       <nav aria-label="All services"><h2>All services</h2>
         {% for s in services.items %}<a href="/services/{{ s.id }}/"{% if s.id == svc.id %} aria-current="page"{% endif %}>{{ icon(s.icon) }}{{ s.title }}</a>{% endfor %}
       </nav>
-      <div class="mini-cta"><h3>Discuss this service</h3><p>Tell us your sector, goals and timeline, and we'll suggest a practical next step.</p><a class="btn" href="/contact/?service={{ svc.title | urlencode }}" data-track="cta_click" data-label="service_{{ svc.id }}">Talk to Avardian {{ icon("arrow") }}</a></div>
+      <div class="mini-cta"><h3>Discuss this service</h3><p>Tell us your sector, goals and timeline, and we'll suggest a practical next step.</p><a class="btn" href="/contact/?service={{ svc.title | urlencode }}" data-open-enquiry data-service="{{ svc.title }}" data-track="cta_click" data-label="service_{{ svc.id }}">Talk to Avardian {{ icon("arrow") }}</a></div>
     </aside>
   </div>
 </section>

@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+{%- from "icons.njk" import icon -%}
+{% set crumbs = [{label: title}] %}{% set eyebrow = "Legal" %}{% set heroTitle = title %}{% set heroText = summary %}
+{% include "parts/page-hero.njk" %}
+<div class="wrap legal">
+  <nav class="legal-toc" aria-label="On this page">
+    <h2>On this page</h2>
+    {%- for s in toc %}<a href="#{{ s.id }}">{{ s.label }}</a>{% endfor %}
+  </nav>
+  <article class="prose">
+    <p class="legal-note">{{ icon("info") }}<span>Last updated {{ updated }}. Questions about this page? Email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>.</span></p>
+    {{ content | safe }}
+  </article>
+</div>

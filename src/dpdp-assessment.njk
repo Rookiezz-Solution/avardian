@@ -1,0 +1,118 @@
+---
+layout: base.njk
+title: DPDP Readiness Self-Assessment
+description: Check your organisation's readiness for India's Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 in about five minutes. Free, private and instant.
+pageScripts: ["/assets/js/dpdp.js"]
+---
+{% from "icons.njk" import icon %}
+{% set qTotal = dpdp.areas | questionCount %}
+{% set crumbs = [{label:"DPDP self-assessment"}] %}{% set heroIcon = "scale" %}{% set eyebrow = "Free self-assessment" %}{% set heroTitle = "How ready are you for India's DPDP Act?" %}
+{% set heroText = dpdp.intro %}{% set heroBg = "/assets/img/stock/bg-grc.webp" %}{% include "parts/page-hero.njk" %}
+
+<section class="sec" id="assessment">
+  <div class="wrap">
+    {#- Start screen -#}
+    <div class="assess-start assess-card reveal" id="assess-start">
+      <div>
+        <p class="area-tag">{{ qTotal }} questions · {{ dpdp.areas.length }} areas · about 5 minutes</p>
+        <h2>What you'll get</h2>
+        <ul class="assess-facts" style="margin:1rem 0 1.6rem">
+          <li>{{ icon("target") }}<span>A readiness score and a rating for each area of the Act</span></li>
+          <li>{{ icon("check") }}<span>A prioritised list of next steps, with the relevant section of the Act</span></li>
+          <li>{{ icon("lock") }}<span>Your answers stay in your browser. Nothing is sent unless you choose to share your results with us</span></li>
+        </ul>
+        <div class="actions" style="margin-top:0">
+          <button type="button" class="btn btn-primary btn-shine" id="assess-begin">Start the assessment {{ icon("arrow") }}</button>
+          <button type="button" class="btn btn-outline" id="assess-resume" hidden>{{ icon("refresh") }} Resume where you left off</button>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:.8rem">Key facts</h3>
+        <ul class="assess-facts">{% for f in dpdp.facts %}<li>{{ icon("info") }}<span>{{ f }}</span></li>{% endfor %}</ul>
+      </div>
+    </div>
+
+    {#- Questions: works as one long form without JavaScript; with it, one area at a time -#}
+    <form class="assess" id="assess" hidden novalidate>
+      <aside class="assess-side" aria-label="Progress">
+        <div class="assess-meter"><small>Progress</small><b><span id="assess-count">0</span> / {{ qTotal }}</b><div class="meter"><i id="assess-bar"></i></div><small>answered</small></div>
+        <ol class="assess-areas">
+          {%- for a in dpdp.areas %}
+          <li data-area-nav="{{ loop.index0 }}"><button type="button"><span class="st">{{ loop.index }}</span>{{ a.title }}</button></li>
+          {%- endfor %}
+        </ol>
+      </aside>
+      <div class="assess-card">
+        {%- for a in dpdp.areas | withOffsets %}
+        {%- set ai = loop.index0 %}
+        <section class="assess-area" data-area="{{ ai }}" data-id="{{ a.id }}" aria-labelledby="area-{{ a.id }}">
+          <p class="area-tag">Area {{ loop.index }} of {{ dpdp.areas.length }}</p>
+          <h2 id="area-{{ a.id }}" tabindex="-1">{{ a.title }}</h2>
+          <p class="area-intro">{{ a.intro }}</p>
+          {%- for q in a.questions %}
+          <fieldset class="aq">
+            <legend><span class="n">{{ (a.start + loop.index) | pad2 }}</span><span>{{ q.q }}</span></legend>
+            <p class="hint">DPDP reference<span class="ref">{{ q.ref }}</span></p>
+            <div class="opts" role="radiogroup" aria-label="Your answer">
+              {%- set nm = a.id ~ "-" ~ loop.index0 %}
+              <label class="opt"><input type="radio" name="{{ nm }}" value="yes"><span>Yes</span></label>
+              <label class="opt"><input type="radio" name="{{ nm }}" value="partly"><span>Partly</span></label>
+              <label class="opt"><input type="radio" name="{{ nm }}" value="no"><span>No</span></label>
+              <label class="opt"><input type="radio" name="{{ nm }}" value="unsure"><span>Not sure</span></label>
+              {%- if q.na %}<label class="opt"><input type="radio" name="{{ nm }}" value="na"><span>Not applicable</span></label>{% endif %}
+            </div>
+          </fieldset>
+          {%- endfor %}
+        </section>
+        {%- endfor %}
+        <p class="field-error" id="assess-error" hidden>Please answer every question in this area, or choose "Not sure".</p>
+        <div class="assess-nav" data-hide-float>
+          <button type="button" class="btn btn-outline" id="assess-prev">{{ icon("back") }} Back</button>
+          <button type="button" class="btn btn-primary" id="assess-next">Next area {{ icon("arrow") }}</button>
+        </div>
+      </div>
+    </form>
+
+    {#- Results -#}
+    <div class="assess-card" id="assess-results" hidden tabindex="-1">
+      <div class="result-head">
+        <div class="score-ring" id="score-ring"><span><b id="score-num">0</b><small>out of 100</small></span></div>
+        <div>
+          <p class="area-tag">Your DPDP readiness</p>
+          <h2 id="result-title">Results</h2>
+          <p><span class="band" id="result-band"></span></p>
+          <p id="result-text" style="margin-top:.8rem"></p>
+          <p id="result-unsure" class="area-intro" style="margin:.6rem 0 0"></p>
+        </div>
+      </div>
+      <h3 style="margin-top:2.4rem">Readiness by area</h3>
+      <ul class="area-bars" id="area-bars"></ul>
+      <h3>Your priority next steps</h3>
+      <ol class="recs" id="recs" style="margin-top:1rem"></ol>
+      <button type="button" class="btn btn-outline btn-sm" id="recs-more" hidden style="margin-top:1rem"></button>
+      <div class="result-actions" data-hide-float>
+        <button type="button" class="btn btn-primary btn-shine" id="share-results">Discuss my results with Avardian {{ icon("arrow") }}</button>
+        <button type="button" class="btn btn-outline" id="print-results">{{ icon("printer") }} Print or save as PDF</button>
+        <button type="button" class="btn btn-outline" id="edit-answers">{{ icon("back") }} Review answers</button>
+        <button type="button" class="btn btn-outline" id="restart">{{ icon("refresh") }} Start again</button>
+      </div>
+      <p class="legal-note" style="margin-top:2rem">{{ icon("alert") }}<span>{{ dpdp.disclaimer }}</span></p>
+    </div>
+
+    <p class="legal-note reveal" id="assess-disclaimer" style="margin-top:2rem">{{ icon("alert") }}<span>{{ dpdp.disclaimer }}</span></p>
+  </div>
+</section>
+
+<section class="sec sec-white">
+  <div class="wrap narrow">
+    <header class="sec-head reveal"><p class="eyebrow">Questions</p><h2>About the DPDP Act</h2></header>
+    <div class="faq reveal">
+      <details><summary>Who does the DPDP Act apply to?</summary><div><p>It applies to the processing of digital personal data in India, whether collected digitally or collected offline and later digitised. It also applies to processing outside India when it is connected with offering goods or services to people in India.</p></div></details>
+      <details><summary>When do the obligations take effect?</summary><div><p>The DPDP Rules, 2025 were notified on 14 November 2025. Provisions establishing the Data Protection Board took effect immediately, the provisions on consent managers apply after one year, and most remaining obligations on Data Fiduciaries apply after 18 months, in May 2027.</p></div></details>
+      <details><summary>What are the penalties?</summary><div><p>The Schedule to the Act sets penalties of up to ₹250 crore for failing to take reasonable security safeguards to prevent a personal data breach, and up to ₹200 crore for failing to notify the Board and affected people of a breach, or for breaching the obligations on children's data.</p></div></details>
+      <details><summary>Is a Data Protection Officer required?</summary><div><p>A Data Protection Officer based in India is required for organisations notified as Significant Data Fiduciaries. Other Data Fiduciaries must publish contact details of a person who can answer questions about their processing. Many organisations use a virtual DPO to cover this role.</p></div></details>
+      <details><summary>How can Avardian help?</summary><div><p>We help you turn the results into a plan: data mapping, notices and consent, rights handling, security safeguards, breach readiness and processor contracts, with a <a href="/services/leadership/">virtual DPO</a> where you need ongoing leadership.</p></div></details>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="dpdp-data">{{ { areas: dpdp.areas, bands: dpdp.bands } | jsonScript | safe }}</script>

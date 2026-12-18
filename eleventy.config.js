@@ -1,13 +1,34 @@
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/admin");
+  eleventyConfig.addPassthroughCopy("src/favicon.svg");
   eleventyConfig.addFilter("date", (d) =>
     new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
   );
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString());
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
-  eleventyConfig.addCollection("posts", (api) =>
-    api.getFilteredByGlob("src/posts/*.md").filter((p) => !p.data.draft).sort((a, b) => b.date - a.date)
+  // DPDP assessment: total questions, and each area's first question number
+  eleventyConfig.addFilter("questionCount", (areas) => areas.reduce((n, a) => n + a.questions.length, 0));
+  eleventyConfig.addFilter("withOffsets", (areas) => { let n = 0; return areas.map((a) => { const o = { ...a, start: n }; n += a.questions.length; return o; }); });
+  eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
+  // JSON that is safe to place inside a <script> element
+  eleventyConfig.addFilter("jsonScript", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
+  // Services keyed by id, for the chat assistant
+  eleventyConfig.addFilter("serviceMap", (items) =>
+    Object.fromEntries((items || []).map((s) => [s.id, { title: s.title, summary: s.summary, url: `/services/${s.id}/` }])));
+  // Social profile links for schema.org sameAs (WhatsApp is a chat link, not a profile)
+  eleventyConfig.addFilter("profileUrls", (socials) =>
+    (socials || []).filter((s) => s.url && s.platform !== "whatsapp").map((s) => s.url));
+  // News & Updates: newest first, drafts hidden
+  eleventyConfig.addCollection("news", (api) =>
+    api.getFilteredByGlob("src/news/*.md").filter((p) => !p.data.draft).sort((a, b) => b.date - a.date)
   );
+  eleventyConfig.addFilter("newsCategories", (posts) => [...new Set((posts || []).map((p) => p.data.category || "News"))]);
+  eleventyConfig.addFilter("fileExt", (f) => (String(f || "").split("?")[0].match(/\.([a-z0-9]+)$/i) || [, "file"])[1].toLowerCase());
+  eleventyConfig.addFilter("readingTime", (html) => Math.max(1, Math.round(String(html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 200)));
+  eleventyConfig.addFilter("isExternal", (u) => /^https?:\/\//.test(String(u || "")));
+  eleventyConfig.addFilter("serviceTags", (items) => [...new Set((items || []).flatMap((s) => s.tags || []))]);
+  eleventyConfig.addFilter("exceptUrl", (items, url) => (items || []).filter((p) => p.url !== url));
+  eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);
   return { dir: { input: "src", output: "_site", includes: "_includes", data: "_data" }, markdownTemplateEngine: "njk" };
 }

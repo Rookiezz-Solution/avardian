@@ -1,76 +1,68 @@
 # Avardian Cyber Security Services: Website + CMS
 
-A fast static site (Eleventy) with **Decap CMS** at `/admin` and **Google Analytics 4** built in. Hosted on Netlify.
+A fast static site (Eleventy) with **Sveltia CMS** at `/admin`, **Google Analytics 4** (consent-based),
+a **Talk to Avardian** enquiry form, a **DPDP readiness self-assessment**, a built-in **chat assistant**
+and a **News & Updates** section. Hosted on GitHub Pages: https://rookiezz-solution.github.io/avardian/
 
-## Pages (21)
-- Home
-- Services overview, plus **9 service detail pages** (`/services/<id>/`), generated automatically from the CMS
-- Sectors · For Colleges · GRC & Standards · How we work
-- Insights (blog) with article pages · Contact (Netlify form) · Privacy & Cookies · Thank-you · 404
+## Pages
+- Home · Services (filter + search) and 9 service pages · Sectors · GRC & Standards · For Colleges · How we work
+- **DPDP self-assessment** (`/dpdp-assessment/`): 31 questions across 9 areas of the DPDP Act, 2023, with a score,
+  per-area results, prioritised next steps, print/PDF, and "Discuss my results" (sends a summary with an enquiry).
+  Answers stay in the visitor's browser unless they choose to share them.
+- **News & Updates** (`/news/`): featured story, category filters, search; articles support images, links,
+  downloadable attachments (PDF, Word, Excel, PowerPoint, ZIP, images, video) and share buttons.
+- Contact · Privacy Policy (`/privacy-policy/`) · Terms of Service (`/terms/`) · 404
+- Old URLs (`/insights/…`, `/privacy/`) redirect to the new pages.
 
-## Design & animation
-A light, readable content area with dark hero, call-to-action and footer sections, all in the brand palette. The animations are modelled on popular 21st.dev patterns, written in plain CSS/JS with no framework:
-a network canvas with travelling packets, flashing grid cells, spotlight beams, animated gradient text, a shimmer button,
-a console card with a rotating border beam, spotlight cards that follow the pointer, blur-fade scroll reveals,
-a frameworks marquee and an animated process timeline. All motion is switched off for visitors who set "reduce motion".
+## Site-wide features
+- **Fixed header** with a promo bar that tucks away on scroll, a Services mega-menu and a "New" badge.
+- **Floating "Talk to Avardian" button** on every page. It opens the 3-step enquiry form in a dialog
+  (on the Contact page it jumps to the form), and steps aside while a form is already on screen.
+- **Chat assistant** (bottom-right): automated, rule-based answers about services, DPDP, ISO 27001 and more,
+  with links and a hand-off to the enquiry form or WhatsApp. It runs in the browser; nothing typed is sent anywhere.
+- **Footer**: Partnerships & Clients strip (appears once clients are added in the CMS), social icons
+  (appear once a URL is added), Privacy Policy and Terms links, cookie settings.
 
-Accessibility: an axe-core scan of the main pages against WCAG 2.1 AA reports no violations.
+## Enquiry form (FormSubmit)
+Submissions are posted to `formEndpoint` in `src/_data/settings.json`
+(default `https://formsubmit.co/ajax/contact.avardian@gmail.com`).
+- **One-time activation:** the first enquiry triggers an email from FormSubmit to that inbox. Click the activation
+  link in it; until then, visitors see "Email instead" and "WhatsApp instead" buttons with their details filled in.
+- Optional: after activating, FormSubmit gives you a random alias. Put it in place of the email address in
+  `formEndpoint` so the address is not visible in the page source.
+- Leave `formEndpoint` empty to make the form open the visitor's email app instead.
 
-## What the CMS can edit (`/admin`)
-- **Insights (Blog)**: write, schedule and publish articles with cover images
-- **Website Pages**: every heading and paragraph on Home, all 9 services, For Colleges
-- **Site Settings**: contact email/phone/WhatsApp, navigation, SEO description and the **Google Analytics ID**
+## CMS (`/admin`)
+Open https://rookiezz-solution.github.io/avardian/admin/ and choose **Sign In Using Access Token**.
+Create the token on GitHub: *Settings → Developer settings → Fine-grained tokens → Generate new token*,
+repository access **Only select repositories → Rookiezz-Solution/avardian**, permission **Contents: Read and write**.
+Every save is a commit to `main`; the site republishes in about a minute.
 
-Each save commits to GitHub and Netlify republishes the site in about a minute.
+What editors can change:
+- **News & Updates**: title, date, category, cover image, body (images, links, tables), attachments,
+  related links, external link button, featured flag, draft flag.
+- **Website Pages**: home page sections, services (including filter tags), For Colleges,
+  **DPDP self-assessment** questions, **Chat assistant** answers, **Partnerships & Clients** (logos, names, links).
+- **Site Settings**: contact details, social media links, legal entity name, promo bar, navigation,
+  form endpoint, GA4 ID.
 
-## Go-live (one-time setup, about 15 minutes)
-1. **Push to GitHub.** The repo is `Rookiezz-Solution/avardian`.
-2. **Netlify.** Choose *Add new site → Import from Git*, pick the repo. The build settings are already in `netlify.toml`.
-3. **CMS login.**
-   - In GitHub: *Settings → Developer settings → OAuth Apps → New*. Set the callback URL to `https://api.netlify.com/auth/done`.
-   - In Netlify: *Site configuration → Access & security → OAuth → Install provider → GitHub*, then paste the Client ID and Secret.
-   - Edit `src/admin/config.yml` and check `repo: Rookiezz-Solution/avardian`.
-   - Anyone with write access to the repo can now log in at `https://yoursite/admin/`.
-4. **Google Analytics.**
-   - In analytics.google.com: create a GA4 property and a Web data stream, then copy the Measurement ID (`G-XXXXXXXXXX`).
-   - In `/admin`: go to *Site Settings → Google Analytics 4 Measurement ID*, paste it and publish.
-5. **Domain.** In Netlify, open *Domain management* and add your domain. HTTPS is automatic.
-6. **Contact form.** In Netlify, open *Forms → contact → Notifications* and add an email notification to `contact.avardian@gmail.com`.
-
-## Analytics details
-- GA4 loads with **Consent Mode v2**: nothing is stored until the visitor clicks *Accept*. The privacy page explains this.
-- Events tracked automatically: `cta_click` (with button label), `contact_click` (email / phone / WhatsApp), `form_submit`, `generate_lead` (thank-you page).
-  In GA4, mark `generate_lead` as a **Key event** to track enquiries as conversions.
+## Analytics
+Add the GA4 Measurement ID in Site Settings. GA4 then loads with Consent Mode v2: nothing is stored until the
+visitor clicks *Accept*. Events: `cta_click`, `contact_click`, `enquiry_open`, `form_step`, `generate_lead`
+(mark as a Key event), `form_error`, `chat_open`, `chat_question`, `dpdp_start`, `dpdp_complete`, `dpdp_share`,
+`dpdp_teaser_complete`, `filter`, `file_download`, `share`.
 
 ## Local development
 ```bash
 npm install
 npm start                # site at http://localhost:8080
-npx decap-server         # in a 2nd terminal, then open http://localhost:8080/admin/ to edit locally
 ```
 
 ## Hosting on GitHub Pages
+Every push to `main` runs `.github/workflows/pages.yml`, which builds the site, rewrites links so they work under
+`/avardian/`, and publishes it. (Repository *Settings → Pages → Source* must be **GitHub Actions**.)
+`node scripts/make-offline.mjs` with no argument builds a copy that opens from disk (without the CMS).
 
-1. Create an empty repository `Rookiezz-Solution/avardian` on GitHub and push this project to its `main` branch.
-2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes it to
-   `https://rookiezz-solution.github.io/avardian/`.
-
-The GitHub Pages deploy currently publishes **only the home page** (`ONE_PAGE=1`): the menu jumps to
-sections of the home page, service cards open an email, and old page URLs redirect home. All other pages
-stay in `src/` and build normally; to publish them again, follow the comment in `pages.yml`.
-
-## Hosting on Vercel
-
-1. In Vercel choose **Add New → Project**, import the GitHub repository, and keep the settings from `vercel.json`
-   (build `npm run build`, output `_site`).
-2. Every push to `main` redeploys; pull requests get preview URLs.
-
-## Contact form on GitHub Pages / Vercel
-
-Netlify Forms only work when the site is hosted on Netlify. On any other host the contact form opens the
-visitor's email app with the message filled in, addressed to the email in `src/_data/settings.json`.
-If the site later moves to Netlify on a custom domain, set `"formHost": "netlify"` in `settings.json`.
-
-The `/admin` CMS logs in through Netlify's GitHub OAuth, so it needs a Netlify site (free) for login even
-when the public site is hosted on GitHub Pages or Vercel.
+## Legal pages
+The Privacy Policy and Terms of Service are written for this website and India's DPDP Act, but they are templates:
+add the legal entity name and address in Site Settings and have them reviewed by your legal adviser.

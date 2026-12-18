@@ -1,0 +1,61 @@
+---
+layout: base.njk
+---
+{%- from "icons.njk" import icon -%}{%- from "social-icons.njk" import social -%}
+{% set cat = category or "News" %}
+{% set crumbs = [{label:"News & Updates", url:"/news/"}, {label: title}] %}{% set eyebrow = cat %}{% set heroTitle = title %}{% set heroText = summary %}{% set heroBg = image %}
+{% include "parts/page-hero.njk" %}
+{% set shareUrl = page.url | absoluteUrl(settings.siteUrl) %}
+<article class="sec">
+  <div class="narrow">
+    <p class="news-meta" style="margin-bottom:2rem">
+      <span>{{ icon("calendar") }}<time datetime="{{ page.date | isoDate }}">{{ page.date | date }}</time></span>
+      {% if author %}<span>{{ icon("users") }}{{ author }}</span>{% endif %}
+      <span>{{ icon("clock") }}{{ content | readingTime }} min read</span>
+    </p>
+    {% if image %}<img class="news-cover" src="{{ image }}" alt="{{ imageAlt }}" style="border-radius:18px;margin-bottom:2.2rem;width:100%;aspect-ratio:16/8;object-fit:cover">{% endif %}
+    <div class="prose">
+      {{ content | safe }}
+
+      {% if externalUrl %}<p><a class="btn btn-primary" href="{{ externalUrl }}" target="_blank" rel="noopener">{{ externalLabel or "Read more" }} {{ icon("arrow") }}</a></p>{% endif %}
+
+      {% if attachments and attachments.length %}
+      <h2 id="downloads">Downloads</h2>
+      <ul class="attachments">
+        {%- for a in attachments %}{% set ext = a.file | fileExt %}
+        <li><a href="{{ a.file }}" {% if a.file | isExternal %}target="_blank" rel="noopener"{% else %}download{% endif %} data-track="file_download" data-label="{{ a.label }}"><span class="att-ico">{{ ext }}</span><span><b>{{ a.label }}</b>{% if a.description %}<small>{{ a.description }}</small>{% else %}<small>{{ ext | upper }} file</small>{% endif %}</span>{{ icon("download") }}</a></li>
+        {%- endfor %}
+      </ul>
+      {% endif %}
+
+      {% if links and links.length %}
+      <h2 id="links">Related links</h2>
+      <ul class="attachments">
+        {%- for l in links %}
+        <li><a href="{{ l.url }}" {% if l.url | isExternal %}target="_blank" rel="noopener"{% endif %} data-track="outbound_link" data-label="{{ l.label }}"><span class="att-ico">{{ icon("link") }}</span><span><b>{{ l.label }}</b>{% if l.description %}<small>{{ l.description }}</small>{% endif %}</span>{{ icon("arrow") }}</a></li>
+        {%- endfor %}
+      </ul>
+      {% endif %}
+    </div>
+
+    <div class="share">
+      <b>Share</b>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ shareUrl | urlencode }}" target="_blank" rel="noopener" data-track="share" data-label="linkedin">{{ social("linkedin") }} LinkedIn</a>
+      <a href="https://twitter.com/intent/tweet?url={{ shareUrl | urlencode }}&text={{ title | urlencode }}" target="_blank" rel="noopener" data-track="share" data-label="x">{{ social("x") }} X</a>
+      <a href="https://wa.me/?text={{ (title ~ ' ' ~ shareUrl) | urlencode }}" target="_blank" rel="noopener" data-track="share" data-label="whatsapp">{{ social("whatsapp") }} WhatsApp</a>
+      <button type="button" data-copy-link>{{ icon("link") }}<span> Copy link</span></button>
+    </div>
+
+    <p style="margin-top:2.5rem"><a class="link-arrow" href="/news/">{{ icon("back") }} All news and updates</a></p>
+  </div>
+</article>
+{% set more = collections.news | exceptUrl(page.url) | limit(3) %}
+{% if more.length %}
+<section class="sec sec-white">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">Keep reading</p><h2>More from Avardian</h2></header>
+    <div class="posts">{% for post in more %}{% include "parts/news-card.njk" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% include "parts/cta.njk" %}

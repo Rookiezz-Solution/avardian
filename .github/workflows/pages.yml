@@ -24,14 +24,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Publish only the home page; menu links jump to its sections.
-      # For the full multi-page site, replace the next two steps with:
-      #   - run: npx @11ty/eleventy
-      #   - run: node scripts/make-offline.mjs _pages     (and upload _pages)
       - run: npx @11ty/eleventy
-        env:
-          ONE_PAGE: "1"
-      - run: node scripts/one-page.mjs _pages
+      # GitHub Pages serves the site under /<repo-name>/, so rewrite links to relative ones.
+      - run: node scripts/make-offline.mjs _pages
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _pages

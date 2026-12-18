@@ -1,0 +1,61 @@
+---
+layout: legal.njk
+title: Terms of Service
+permalink: /terms/
+updated: 18 December 2026
+description: The terms that apply when you use the Avardian website, including the DPDP self-assessment and chat assistant.
+summary: The terms that apply when you use this website, including the DPDP self-assessment, the chat assistant and the content we publish.
+toc:
+  - { id: about, label: "About these terms" }
+  - { id: use, label: "Using the website" }
+  - { id: advice, label: "No professional advice" }
+  - { id: tools, label: "Self-assessment and assistant" }
+  - { id: ip, label: "Intellectual property" }
+  - { id: links, label: "Third-party links" }
+  - { id: liability, label: "Liability" }
+  - { id: privacy, label: "Privacy" }
+  - { id: changes, label: "Changes" }
+  - { id: law, label: "Governing law" }
+  - { id: contact, label: "Contact" }
+---
+{% set org = settings.legalName or (settings.siteName ~ " " ~ settings.tagline) %}
+<h2 id="about">About these terms</h2>
+<p>These terms apply to your use of this website, operated by {{ org }} ("Avardian", "we", "us"). By using the website you agree to them. If you do not agree, please do not use the website.</p>
+<p>These terms do not cover services we provide to clients. Those are governed by a separate written agreement, which takes precedence over anything on this website.</p>
+
+<h2 id="use">Using the website</h2>
+<p>You may use the website to learn about Avardian and to contact us. You agree not to:</p>
+<ul>
+  <li>Use the website unlawfully, or in a way that could damage, disable or impair it.</li>
+  <li>Attempt to gain unauthorised access to the website, its hosting or any connected system, or test its security without our written permission.</li>
+  <li>Submit false information, malicious code or spam through our forms.</li>
+  <li>Copy or scrape the website's content in bulk, except as allowed by law.</li>
+</ul>
+
+<h2 id="advice">No professional advice</h2>
+<p>Content on this website, including articles, news, guidance on standards such as ISO/IEC 27001 and information about the DPDP Act, is general information. It is not legal, regulatory or professional advice and does not create a client relationship. Get advice for your specific circumstances before acting on it.</p>
+<p>References to standards and certification describe readiness support. Certification decisions are made by independent certification bodies, and we do not guarantee any audit or certification outcome.</p>
+
+<h2 id="tools">The DPDP self-assessment and chat assistant</h2>
+<p>The DPDP self-assessment gives an indicative score based only on your own answers. It does not certify compliance and is not a legal opinion. The chat assistant is automated and gives pre-written answers; it may not cover your question. For anything important, talk to our team.</p>
+
+<h2 id="ip">Intellectual property</h2>
+<p>The website's text, design, logos and graphics belong to Avardian or our licensors. You may view, print and share pages for your own, non-commercial reference with attribution. Any other use needs our written permission. Third-party names and marks, including standards bodies, belong to their owners.</p>
+
+<h2 id="links">Third-party links</h2>
+<p>The website links to other sites and services, such as WhatsApp and social media. We are not responsible for their content, availability or privacy practices.</p>
+
+<h2 id="liability">Liability</h2>
+<p>We work to keep the website accurate and available, but we provide it "as is" and do not guarantee that it will be error-free or uninterrupted, or that its content is complete or current. To the extent the law allows, we are not liable for any loss arising from your use of, or reliance on, the website. Nothing in these terms limits liability that cannot be limited under applicable law.</p>
+
+<h2 id="privacy">Privacy</h2>
+<p>Our <a href="/privacy-policy/">Privacy Policy</a> explains how we handle personal data collected through the website.</p>
+
+<h2 id="changes">Changes</h2>
+<p>We may update these terms from time to time. The date at the top shows when they last changed. Continuing to use the website after a change means you accept the updated terms.</p>
+
+<h2 id="law">Governing law</h2>
+<p>These terms are governed by the laws of India, and the courts of India have jurisdiction over any dispute arising from them.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Questions about these terms? Email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a> or call {{ settings.phone }}.</p>
