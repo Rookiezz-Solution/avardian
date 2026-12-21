@@ -10,6 +10,7 @@ export default function (eleventyConfig) {
   // DPDP assessment: total questions, and each area's first question number
   eleventyConfig.addFilter("questionCount", (areas) => areas.reduce((n, a) => n + a.questions.length, 0));
   eleventyConfig.addFilter("withOffsets", (areas) => { let n = 0; return areas.map((a) => { const o = { ...a, start: n }; n += a.questions.length; return o; }); });
+  eleventyConfig.addFilter("findBy", (list, key, value) => (list || []).find((x) => x && x[key] === value));
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
   // JSON that is safe to place inside a <script> element
   eleventyConfig.addFilter("jsonScript", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));

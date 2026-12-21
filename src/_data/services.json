@@ -18,6 +18,45 @@
       "imageAlt": "Colourful source code on a screen",
       "tags": [
         "Training"
+      ],
+      "audience": [
+        "Employees who need to recognise and report phishing, fraud and social engineering",
+        "IT and security teams building defensive (blue team) or offensive (red team) skills",
+        "Auditors and compliance staff preparing to audit ISO management systems",
+        "Leaders who need enough understanding to make sound security decisions"
+      ],
+      "outcomes": [
+        {
+          "title": "Awareness that changes behaviour",
+          "text": "Role-based sessions built around the threats your people actually see, not generic slides."
+        },
+        {
+          "title": "Hands-on technical skill",
+          "text": "Practical exercises that build detection, response and testing skills your team can use at work."
+        },
+        {
+          "title": "Audit-ready internal auditors",
+          "text": "Auditor training across ISO/IEC 27001, 27701, 27017, 27018 and ISO 9001, so you can run your own internal audits."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can the training be tailored to our organisation?",
+          "a": "Yes. We shape content around your sector, the roles attending, your tools and the incidents or audit findings you want to address."
+        },
+        {
+          "q": "How is it delivered?",
+          "a": "On-site or online, as a one-off session or a programme across the year. We agree the format, group sizes and schedule with you."
+        },
+        {
+          "q": "Do you train colleges and students?",
+          "a": "Yes. See our academic partnerships for training, capstone projects and faculty development."
+        }
+      ],
+      "related": [
+        "grc",
+        "board",
+        "ai-advisory"
       ]
     },
     {
@@ -34,6 +73,45 @@
       "imageAlt": "Hand-drawn chart and pen on a desk",
       "tags": [
         "Governance & compliance"
+      ],
+      "audience": [
+        "Organisations preparing for a first certification such as ISO/IEC 27001",
+        "Teams answering customer or regulator demands for SOC 2 reports, PCI DSS or privacy assurance",
+        "Organisations with several standards that want one set of controls instead of parallel projects",
+        "Leadership teams that need a clear view of cyber and privacy risk"
+      ],
+      "outcomes": [
+        {
+          "title": "A clear gap picture",
+          "text": "Where you stand against the standard, what matters most, and a realistic remediation roadmap."
+        },
+        {
+          "title": "Controls your teams own",
+          "text": "Policies, procedures and control owners that fit how you work, with the evidence auditors expect."
+        },
+        {
+          "title": "Confidence going into audit",
+          "text": "Readiness reviews and internal audit support before the independent certification or attestation audit."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you issue the certificate?",
+          "a": "No. Certificates and attestation reports are issued by independent, accredited certification bodies and audit firms. We prepare you for that audit; we do not guarantee its outcome."
+        },
+        {
+          "q": "Which standard should we start with?",
+          "a": "Usually the one your customers, regulators or contracts ask for. ISO/IEC 27001 is a common foundation, and privacy (ISO/IEC 27701) or cloud (27017, 27018) controls can extend it."
+        },
+        {
+          "q": "Can we work towards several standards together?",
+          "a": "Yes. We map overlapping requirements to a single control set so evidence is collected once and reused."
+        }
+      ],
+      "related": [
+        "leadership",
+        "training",
+        "board"
       ]
     },
     {
@@ -51,6 +129,45 @@
       "tags": [
         "Leadership",
         "Governance & compliance"
+      ],
+      "audience": [
+        "Organisations that need security or privacy leadership but not a full-time executive",
+        "Growing companies facing customer, investor or regulator questions about security",
+        "Teams preparing for DPDP obligations that need someone to own privacy",
+        "Organisations between hires or after a leadership change"
+      ],
+      "outcomes": [
+        {
+          "title": "Someone accountable",
+          "text": "A named security or privacy lead who owns the roadmap and reports to management or the board."
+        },
+        {
+          "title": "A roadmap people follow",
+          "text": "Priorities, budgets and owners agreed, with progress reported in business terms."
+        },
+        {
+          "title": "Leadership at the right cadence",
+          "text": "Time commitment scaled to your size and risk, and adjusted as you grow."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How is a vCISO different from a full-time CISO?",
+          "a": "A vCISO provides the same direction and governance, part-time and on an agreed schedule. It suits organisations that need senior expertise without a full-time hire."
+        },
+        {
+          "q": "Can a vDPO act as our Data Protection Officer under the DPDP Act?",
+          "a": "For most organisations, a vDPO can lead privacy work and be the published contact for data questions. If you are notified as a Significant Data Fiduciary, the Act requires a DPO based in India who is responsible to your board, and we will discuss how that requirement fits your arrangement."
+        },
+        {
+          "q": "How much time does it take?",
+          "a": "It depends on your size, risk and goals. We agree a cadence at the start and review it as priorities change."
+        }
+      ],
+      "related": [
+        "grc",
+        "board",
+        "soc"
       ]
     },
     {
@@ -68,6 +185,44 @@
       "imageAlt": "Monitoring dashboard with live charts",
       "tags": [
         "Managed services"
+      ],
+      "audience": [
+        "Organisations without the staff to monitor security alerts around the clock",
+        "Teams with security tools generating alerts that no one has time to review",
+        "Organisations that need monitoring to meet customer, insurer or regulatory expectations"
+      ],
+      "outcomes": [
+        {
+          "title": "Alerts watched and triaged",
+          "text": "Security events monitored and assessed by our MSSP partners, so real threats are escalated."
+        },
+        {
+          "title": "Clear escalation",
+          "text": "Agreed contacts, severity levels and steps for incidents, coordinated with your team."
+        },
+        {
+          "title": "Scope that fits",
+          "text": "Coverage, hours and response expectations agreed to your environment and budget."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Who runs the SOC?",
+          "a": "The service is delivered through Avardian's MSSP partnerships. Scope, service levels and response expectations are agreed with you before it starts."
+        },
+        {
+          "q": "Do we have to replace our existing security tools?",
+          "a": "Not necessarily. Scope is agreed around your environment and the tools you already run."
+        },
+        {
+          "q": "Does this help with CERT-In incident reporting?",
+          "a": "CERT-In's 2022 directions require certain cyber incidents to be reported within six hours of noticing them. Monitoring and a clear escalation path help you notice and act quickly; reporting remains your organisation's responsibility."
+        }
+      ],
+      "related": [
+        "dark-web",
+        "leadership",
+        "cloud"
       ]
     },
     {
@@ -85,6 +240,44 @@
       "imageAlt": "Red padlock glowing on a keyboard",
       "tags": [
         "Managed services"
+      ],
+      "audience": [
+        "Organisations concerned about leaked staff or customer credentials",
+        "Teams that want early warning of data or access being offered for sale",
+        "Security leads who need threat signals relevant to their brand and domains"
+      ],
+      "outcomes": [
+        {
+          "title": "Early warning",
+          "text": "Notifications when exposed credentials or relevant threat signals are found."
+        },
+        {
+          "title": "Guidance, not just alerts",
+          "text": "Escalation and response guidance on what each finding means and what to do."
+        },
+        {
+          "title": "Fewer repeat exposures",
+          "text": "Remediation recommendations to close the gaps that led to the exposure."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What does the monitoring look for?",
+          "a": "Exposed organisational credentials and threat signals relevant to your organisation, such as your domains and brand. The exact scope is agreed at the start."
+        },
+        {
+          "q": "What happens when something is found?",
+          "a": "You are notified with context and guidance on next steps, such as resetting credentials, checking access logs or opening an incident."
+        },
+        {
+          "q": "Who delivers it?",
+          "a": "It is partner-enabled, delivered through Avardian's MSSP partnerships, with Avardian helping you act on the findings."
+        }
+      ],
+      "related": [
+        "soc",
+        "grc",
+        "training"
       ]
     },
     {
@@ -102,6 +295,44 @@
       "tags": [
         "Leadership",
         "Advisory"
+      ],
+      "audience": [
+        "Boards and audit or risk committees that oversee cyber risk",
+        "Executive teams setting security priorities and budgets",
+        "Organisations reviewing or buying cyber insurance"
+      ],
+      "outcomes": [
+        {
+          "title": "Cyber risk in business terms",
+          "text": "Briefings that connect threats and obligations to your strategy, operations and reputation."
+        },
+        {
+          "title": "Better investment decisions",
+          "text": "A prioritised view of where security spending reduces the most risk."
+        },
+        {
+          "title": "Insurance readiness",
+          "text": "Preparation for the controls and questions insurers commonly ask about."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What does a board engagement look like?",
+          "a": "Typically briefings, a review of current cyber risk and governance, and recommendations on priorities and reporting. We agree the format with the chair or management."
+        },
+        {
+          "q": "Do you help with cyber insurance?",
+          "a": "We help you understand and prepare for the controls insurers commonly assess. We do not sell or broker insurance."
+        },
+        {
+          "q": "Can this include DPDP obligations?",
+          "a": "Yes. Board-level oversight of personal data protection, breach readiness and accountability can be part of the engagement."
+        }
+      ],
+      "related": [
+        "leadership",
+        "grc",
+        "ai-advisory"
       ]
     },
     {
@@ -118,6 +349,44 @@
       "imageAlt": "Server racks with network cabling",
       "tags": [
         "Advisory"
+      ],
+      "audience": [
+        "Organisations moving workloads to the cloud or running hybrid environments",
+        "Teams unsure whether cloud configurations match their security policies",
+        "Organisations paying for overlapping security tools"
+      ],
+      "outcomes": [
+        {
+          "title": "Clear view of exposure",
+          "text": "Security reviews of cloud and on-premises architecture, with the issues that matter most first."
+        },
+        {
+          "title": "Consistent controls",
+          "text": "Guidance that brings identity, network, data and logging controls into line across environments."
+        },
+        {
+          "title": "Lower tooling cost",
+          "text": "Rationalisation of overlapping security tools and licences, without weakening coverage."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which environments do you review?",
+          "a": "Public cloud, private cloud and on-premises infrastructure, including hybrid set-ups that combine them."
+        },
+        {
+          "q": "Do you implement the changes?",
+          "a": "We provide architecture and control guidance and can support your team or partners through implementation. The scope is agreed with you."
+        },
+        {
+          "q": "How does cost optimisation work?",
+          "a": "We review the security tools and services you pay for, identify overlap and gaps, and recommend where to consolidate."
+        }
+      ],
+      "related": [
+        "ai-advisory",
+        "soc",
+        "grc"
       ]
     },
     {
@@ -135,6 +404,44 @@
       "imageAlt": "Humanoid robot",
       "tags": [
         "AI"
+      ],
+      "audience": [
+        "Security teams spending too much time on repetitive triage and evidence work",
+        "GRC teams managing control mapping and audit evidence by hand",
+        "Organisations exploring AI in security operations with appropriate oversight"
+      ],
+      "outcomes": [
+        {
+          "title": "Less repetitive work",
+          "text": "AI-assisted workflows for triage, enrichment and evidence collection."
+        },
+        {
+          "title": "Humans stay in control",
+          "text": "Review and approval points designed in, so people make the decisions that matter."
+        },
+        {
+          "title": "Workflows that fit your tools",
+          "text": "Automation designed around the platforms and processes you already use."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does this replace our analysts?",
+          "a": "No. The aim is to take repetitive work off your team while keeping appropriate human review and control over decisions."
+        },
+        {
+          "q": "Where can it be applied?",
+          "a": "Common areas are vulnerability assessment and penetration testing (VAPT) triage, GRC evidence and control mapping, SOC alert enrichment, and cloud security posture work."
+        },
+        {
+          "q": "How do you manage the risks of AI?",
+          "a": "We design with data protection, access control and auditability in mind, and can pair this with our AI security advisory."
+        }
+      ],
+      "related": [
+        "ai-advisory",
+        "soc",
+        "grc"
       ]
     },
     {
@@ -152,6 +459,44 @@
       "tags": [
         "AI",
         "Advisory"
+      ],
+      "audience": [
+        "Organisations building or deploying AI systems, including large language models",
+        "Teams using AI tools with sensitive or personal data",
+        "Leaders who need AI governance that keeps pace with adoption"
+      ],
+      "outcomes": [
+        {
+          "title": "Known AI risks",
+          "text": "Risk assessments and threat models covering data, models, prompts and integrations."
+        },
+        {
+          "title": "Secure by design",
+          "text": "Architecture, access and data protection guidance for each stage of the AI lifecycle."
+        },
+        {
+          "title": "Responsible deployment",
+          "text": "Guardrails and governance that let you adopt AI with clear accountability."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which frameworks do you draw on?",
+          "a": "Recognised references such as the NIST AI Risk Management Framework, ISO/IEC 42001 for AI management systems and the OWASP Top 10 for LLM applications, applied to your context."
+        },
+        {
+          "q": "Does the DPDP Act apply to AI systems?",
+          "a": "If an AI system processes digital personal data, the Act's obligations on notice, consent, purpose, security and retention apply to that processing."
+        },
+        {
+          "q": "We only use third-party AI tools. Is this relevant?",
+          "a": "Yes. Data shared with AI vendors, access controls and acceptable-use rules are a common source of risk."
+        }
+      ],
+      "related": [
+        "agentic-ai",
+        "cloud",
+        "grc"
       ]
     }
   ]

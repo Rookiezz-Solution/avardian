@@ -17,4 +17,23 @@ description: Start with the business need, build a plan your teams can own, and 
     </ol>
   </div>
 </section>
+<section class="sec" aria-labelledby="em-h">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">Engagement models</p><h2 id="em-h">Ways to work with Avardian</h2><p>Pick the shape that fits your need today. Many clients start small and grow the engagement as priorities become clear.</p></header>
+    <div class="cards">{% for m in pages.howwework.models %}<div class="card reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="icon-box">{{ icon(m.icon) }}</span><h3>{{ m.title }}</h3><p>{{ m.text }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+<section class="sec sec-white" aria-labelledby="pr-h">
+  <div class="wrap split top">
+    <header class="sec-head left reveal"><p class="eyebrow">Principles</p><h2 id="pr-h">What you can expect from us</h2></header>
+    <ul class="principles">{% for p in pages.howwework.principles %}<li class="reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="hs-n" aria-hidden="true">{{ loop.index | pad2 }}</span><div><h3>{{ p.title }}</h3><p>{{ p.text }}</p></div></li>{% endfor %}</ul>
+  </div>
+</section>
+<section class="sec" aria-labelledby="hs-h">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">Getting started</p><h2 id="hs-h">How the first conversation works</h2></header>
+    {% set steps = pages.howwework.start %}{% include "parts/steps.njk" %}
+    <p class="center-cta reveal"><a class="btn btn-primary" href="/contact/" data-open-enquiry data-track="cta_click" data-label="howwework_start">Start the conversation {{ icon("arrow") }}</a> <a class="btn btn-outline" href="/dpdp-assessment/">Take the DPDP self-assessment</a></p>
+  </div>
+</section>
 {% include "parts/cta.njk" %}

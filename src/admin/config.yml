@@ -158,6 +158,10 @@ collections:
               - { label: Summary, name: summary, widget: text }
               - { label: Features, name: features, widget: list, field: { label: Feature, name: feature, widget: string } }
               - { label: Extra detail (optional), name: body, widget: markdown, required: false }
+              - { label: "Who it's for", name: audience, widget: list, required: false, field: { label: Item, name: item, widget: string } }
+              - { label: Outcomes, name: outcomes, widget: list, required: false, summary: "{{fields.title}}", fields: [ { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
+              - { label: FAQs, name: faqs, widget: list, required: false, summary: "{{fields.q}}", fields: [ { label: Question, name: q, widget: string }, { label: Answer, name: a, widget: text } ] }
+              - { label: Related services (service IDs), name: related, widget: list, required: false, field: { label: Service ID, name: id, widget: string } }
 
       - name: colleges
         label: "For Colleges"
@@ -180,6 +184,66 @@ collections:
             fields: [ { label: Tag, name: tag, widget: string }, { label: Title, name: title, widget: string }, { label: Items, name: items, widget: list, field: { label: Item, name: item, widget: string } } ]
           - { label: Closing line, name: closing, widget: string }
           - { label: Button label, name: buttonLabel, widget: string }
+
+      - name: inner
+        label: "Inner page sections"
+        file: src/_data/pages.json
+        fields:
+          - label: Sectors page
+            name: sectors
+            widget: object
+            fields:
+              - { label: Note under the explorer, name: note, widget: text }
+              - label: Sectors (names must match the Home page sector names)
+                name: items
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Common challenges, name: challenges, widget: list, field: { label: Challenge, name: c, widget: string } }
+                  - { label: Frameworks that often apply, name: frameworks, widget: list, field: { label: Framework, name: f, widget: string } }
+                  - { label: Service IDs (e.g. grc, soc, leadership), name: services, widget: list, field: { label: Service ID, name: id, widget: string } }
+          - label: GRC page
+            name: grc
+            widget: object
+            fields:
+              - { label: "Readiness journey", name: journey, widget: list, summary: "{{fields.title}}", fields: [ { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
+              - label: Framework explorer groups
+                name: groups
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: ID (lowercase), name: id, widget: string }
+                  - { label: Tab label, name: label, widget: string }
+                  - { label: Frameworks, name: items, widget: list, summary: "{{fields.name}}", fields: [ { label: Name, name: name, widget: string }, { label: Description, name: text, widget: text } ] }
+              - { label: FAQs, name: faqs, widget: list, summary: "{{fields.q}}", fields: [ { label: Question, name: q, widget: string }, { label: Answer, name: a, widget: text } ] }
+          - label: Colleges page
+            name: colleges
+            widget: object
+            fields:
+              - { label: Benefits, name: benefits, widget: list, summary: "{{fields.title}}", fields: [ { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend, calendar, clock, file, sparkle, chat, scale, search] }, { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
+              - { label: "Partnership steps", name: steps, widget: list, summary: "{{fields.title}}", fields: [ { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
+              - { label: FAQs, name: faqs, widget: list, summary: "{{fields.q}}", fields: [ { label: Question, name: q, widget: string }, { label: Answer, name: a, widget: text } ] }
+          - label: How we work page
+            name: howwework
+            widget: object
+            fields:
+              - { label: Engagement models, name: models, widget: list, summary: "{{fields.title}}", fields: [ { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend, calendar, clock, file, sparkle, chat, scale, search] }, { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
+              - { label: "Getting started steps", name: start, widget: list, summary: "{{fields.title}}", fields: [ { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
+              - { label: "Principles", name: principles, widget: list, summary: "{{fields.title}}", fields: [ { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
+          - label: Contact page
+            name: contact
+            widget: object
+            fields:
+              - { label: "What happens next", name: next, widget: list, summary: "{{fields.title}}", fields: [ { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
+              - { label: FAQs, name: faqs, widget: list, summary: "{{fields.q}}", fields: [ { label: Question, name: q, widget: string }, { label: Answer, name: a, widget: text } ] }
+          - label: "Services page: I need to…"
+            name: servicesGuide
+            widget: list
+            summary: "{{fields.need}}"
+            fields:
+              - { label: Need, name: need, widget: string }
+              - { label: Service IDs (e.g. grc, soc, leadership), name: services, widget: list, field: { label: Service ID, name: id, widget: string } }
 
       - name: dpdp
         label: "DPDP self-assessment"

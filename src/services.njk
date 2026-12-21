@@ -19,7 +19,17 @@ description: Avardian's cyber security services, covering training, GRC and cert
   <p class="no-results" hidden>No services match that search. <button type="button" class="link-arrow" style="background:none;border:0;font:inherit;cursor:pointer" data-open-chat>Ask our assistant {{ icon("arrow") }}</button></p>
   <p class="filter-help">Not sure where to start? <button type="button" class="link-arrow" data-open-chat>Ask our assistant {{ icon("arrow") }}</button> or <a href="/dpdp-assessment/">take the DPDP self-assessment</a>.</p>
 </div></section>
-<section class="sec sec-white">
+<section class="sec sec-white" aria-labelledby="sg-h">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">Find your starting point</p><h2 id="sg-h">I need to…</h2><p>Match what you are trying to achieve with the services that usually help.</p></header>
+    <div class="need-grid">
+      {%- for n in pages.servicesGuide %}
+      <div class="need reveal" style="--d:{{ (loop.index0 % 4) * 0.05 }}s"><h3>{{ n.need }}</h3><ul>{% for id in n.services %}{% set r = services.items | findBy("id", id) %}{% if r %}<li><a href="/services/{{ r.id }}/">{{ icon(r.icon) }}{{ r.title }}</a></li>{% endif %}{% endfor %}</ul></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<section class="sec">
   <div class="wrap">
     <header class="sec-head reveal"><p class="eyebrow">{{ home.process.eyebrow }}</p><h2>{{ home.process.title }}</h2><p>{{ home.process.text }}</p></header>
     {% include "parts/timeline.njk" %}

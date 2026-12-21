@@ -1,0 +1,441 @@
+{
+  "sectors": {
+    "note": "Which regulations apply depends on your licence, activities and data. Treat these as starting points to confirm with your advisers.",
+    "items": [
+      {
+        "name": "Banking & financial services",
+        "challenges": [
+          "Fraud, account takeover and payment system attacks",
+          "Regulatory inspections and reporting expectations",
+          "Third-party and outsourcing risk across many vendors"
+        ],
+        "frameworks": [
+          "RBI Cyber Security Framework in Banks",
+          "CERT-In incident reporting directions",
+          "DPDP Act, 2023",
+          "PCI DSS for card data",
+          "ISO/IEC 27001"
+        ],
+        "services": [
+          "grc",
+          "leadership",
+          "soc",
+          "board"
+        ]
+      },
+      {
+        "name": "NBFC & fintech",
+        "challenges": [
+          "Fast product releases with security keeping pace",
+          "Customer data across apps, APIs and partners",
+          "Investor, bank-partner and regulator due diligence"
+        ],
+        "frameworks": [
+          "RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices",
+          "DPDP Act, 2023",
+          "PCI DSS",
+          "SOC 2",
+          "ISO/IEC 27001"
+        ],
+        "services": [
+          "grc",
+          "leadership",
+          "cloud",
+          "ai-advisory"
+        ]
+      },
+      {
+        "name": "Manufacturing",
+        "challenges": [
+          "Connected plant and operational technology (OT) exposed to IT threats",
+          "Ransomware that stops production",
+          "Supplier and customer security requirements"
+        ],
+        "frameworks": [
+          "IEC 62443 for industrial automation and control systems",
+          "ISO/IEC 27001",
+          "ISO 9001, ISO 14001 and ISO 45001 alignment",
+          "CERT-In incident reporting directions"
+        ],
+        "services": [
+          "cloud",
+          "training",
+          "soc",
+          "grc"
+        ]
+      },
+      {
+        "name": "Logistics",
+        "challenges": [
+          "Many partners, platforms and integrations sharing data",
+          "Operational disruption from attacks on tracking and warehouse systems",
+          "Customer data held across a distributed workforce"
+        ],
+        "frameworks": [
+          "ISO/IEC 27001",
+          "ISO 28000 for supply chain security management",
+          "DPDP Act, 2023",
+          "CERT-In incident reporting directions"
+        ],
+        "services": [
+          "grc",
+          "dark-web",
+          "soc",
+          "training"
+        ]
+      },
+      {
+        "name": "Healthcare",
+        "challenges": [
+          "Patient data that must be protected and available",
+          "Ransomware risk to clinical operations",
+          "Connected medical devices and legacy systems"
+        ],
+        "frameworks": [
+          "DPDP Act, 2023",
+          "ABDM data management requirements, where you integrate with it",
+          "ISO/IEC 27001 and ISO/IEC 27701",
+          "CERT-In incident reporting directions"
+        ],
+        "services": [
+          "leadership",
+          "grc",
+          "soc",
+          "training"
+        ]
+      },
+      {
+        "name": "Life sciences",
+        "challenges": [
+          "Protecting research data and intellectual property",
+          "Data integrity expectations in regulated processes",
+          "Partners, contract research and cross-border data flows"
+        ],
+        "frameworks": [
+          "GxP data integrity expectations",
+          "US FDA 21 CFR Part 11 for electronic records, where relevant",
+          "DPDP Act, 2023",
+          "ISO/IEC 27001"
+        ],
+        "services": [
+          "grc",
+          "cloud",
+          "ai-advisory",
+          "leadership"
+        ]
+      }
+    ]
+  },
+  "grc": {
+    "journey": [
+      {
+        "title": "Gap assessment",
+        "text": "Compare current practice with the standard's requirements and identify what is missing or undocumented."
+      },
+      {
+        "title": "Risk and roadmap",
+        "text": "Assess risks, decide how to treat them and agree a prioritised plan with owners and dates."
+      },
+      {
+        "title": "Policies and controls",
+        "text": "Write the policies and procedures, implement controls and start collecting evidence."
+      },
+      {
+        "title": "Internal audit",
+        "text": "Check that controls work as designed, review findings with management and fix what needs fixing."
+      },
+      {
+        "title": "External audit support",
+        "text": "Prepare for the certification body or audit firm, and help respond to their findings."
+      }
+    ],
+    "groups": [
+      {
+        "id": "security",
+        "label": "Information security",
+        "items": [
+          {
+            "name": "ISO/IEC 27001:2022",
+            "text": "The international standard for an information security management system (ISMS): risk-based controls, governance and continual improvement."
+          },
+          {
+            "name": "ISO/IEC 27017",
+            "text": "Guidance on security controls for cloud services, for both cloud providers and cloud customers."
+          },
+          {
+            "name": "ISO/IEC 27018",
+            "text": "A code of practice for protecting personal data in public clouds, for cloud providers acting as processors."
+          }
+        ]
+      },
+      {
+        "id": "privacy",
+        "label": "Privacy",
+        "items": [
+          {
+            "name": "ISO/IEC 27701",
+            "text": "Extends an ISMS into a privacy information management system (PIMS), covering controllers and processors of personal data."
+          },
+          {
+            "name": "DPDP Act, 2023",
+            "text": "India's law on processing digital personal data, with obligations phased in under the DPDP Rules, 2025."
+          }
+        ]
+      },
+      {
+        "id": "assurance",
+        "label": "Assurance reports",
+        "items": [
+          {
+            "name": "SOC 1",
+            "text": "A report on controls relevant to customers' financial reporting, issued by an independent auditor."
+          },
+          {
+            "name": "SOC 2 Type I & II",
+            "text": "A report on controls for security, availability, processing integrity, confidentiality and privacy. Type I covers design at a point in time; Type II covers operation over a period."
+          },
+          {
+            "name": "SOC 3",
+            "text": "A shorter, general-use version of a SOC 2 report that can be shared publicly."
+          }
+        ]
+      },
+      {
+        "id": "payments",
+        "label": "Payments",
+        "items": [
+          {
+            "name": "PCI DSS",
+            "text": "The Payment Card Industry Data Security Standard, for organisations that store, process or transmit payment card data."
+          }
+        ]
+      },
+      {
+        "id": "resilience",
+        "label": "Continuity & management systems",
+        "items": [
+          {
+            "name": "ISO 22301",
+            "text": "Business continuity management: preparing for, responding to and recovering from disruption."
+          },
+          {
+            "name": "ISO 9001",
+            "text": "Quality management systems."
+          },
+          {
+            "name": "ISO 14001",
+            "text": "Environmental management systems."
+          },
+          {
+            "name": "ISO 45001",
+            "text": "Occupational health and safety management systems."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do you issue certificates?",
+        "a": "No. Certificates are issued by independent, accredited certification bodies, and SOC reports by independent audit firms. We prepare you for those audits; we do not guarantee the outcome."
+      },
+      {
+        "q": "How long does certification readiness take?",
+        "a": "It depends on your size, scope and starting point. The gap assessment gives a realistic plan and timeline before you commit to an audit date."
+      },
+      {
+        "q": "Can our own staff run internal audits?",
+        "a": "Yes. Our ISO internal auditor training prepares your team to audit ISO/IEC 27001, 27701, 27017, 27018 and ISO 9001 management systems."
+      }
+    ]
+  },
+  "colleges": {
+    "benefits": [
+      {
+        "icon": "users",
+        "title": "For students",
+        "text": "Hands-on exposure to how security work is done in industry, through training, capstone projects and practical exercises."
+      },
+      {
+        "icon": "grad",
+        "title": "For faculty",
+        "text": "Faculty development programmes and practitioners in the classroom through Professor of Practice as a service."
+      },
+      {
+        "icon": "bank",
+        "title": "For the institution",
+        "text": "A cybersecurity offering connected to real-world needs, with a partner to help it grow over time."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Share your goals",
+        "text": "Tell us about your programmes, faculty, student cohorts and what you want to achieve."
+      },
+      {
+        "title": "Shape the collaboration",
+        "text": "We propose the right mix of training, projects and faculty support for your calendar."
+      },
+      {
+        "title": "Deliver and review",
+        "text": "Run the sessions or projects, gather feedback and plan the next term together."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is Professor of Practice as a service?",
+        "a": "Experienced security practitioners teach or co-teach sessions, bringing current industry practice into your courses."
+      },
+      {
+        "q": "Can you support capstone projects?",
+        "a": "Yes. We help define realistic security project briefs and provide practitioner guidance for student teams."
+      },
+      {
+        "q": "When will the planned offerings be available?",
+        "a": "Curriculum advisory, CTF and cyber-range workshops, lab set-up, internships and research collaboration are being developed. Tell us your interest and we'll discuss what is possible."
+      }
+    ]
+  },
+  "howwework": {
+    "models": [
+      {
+        "icon": "target",
+        "title": "Focused projects",
+        "text": "A defined piece of work, such as a gap assessment, a cloud security review or a certification readiness programme."
+      },
+      {
+        "icon": "crown",
+        "title": "Ongoing leadership",
+        "text": "Virtual or fractional CISO and DPO support at an agreed cadence, with regular reporting."
+      },
+      {
+        "icon": "grad",
+        "title": "Training programmes",
+        "text": "One-off sessions or a learning programme across the year for leaders, staff and technical teams."
+      },
+      {
+        "icon": "layers",
+        "title": "Partner-delivered services",
+        "text": "Managed SOC and dark web monitoring through our MSSP partnerships, scoped to your needs."
+      }
+    ],
+    "start": [
+      {
+        "title": "An initial conversation",
+        "text": "Tell us your goals, obligations and timeline. There is no obligation."
+      },
+      {
+        "title": "Scope and proposal",
+        "text": "We confirm what is in scope, who is involved, deliverables and timing, in writing."
+      },
+      {
+        "title": "Kick-off",
+        "text": "We meet the people involved, gather what we need and agree how progress will be reported."
+      }
+    ],
+    "principles": [
+      {
+        "title": "Business first",
+        "text": "Security priorities follow what the organisation needs to achieve and protect."
+      },
+      {
+        "title": "Owned by your team",
+        "text": "Plans and controls are built so your people can run them after we step back."
+      },
+      {
+        "title": "Plain language",
+        "text": "Findings and reports are written for the people who must act on them."
+      },
+      {
+        "title": "Honest about limits",
+        "text": "We say what a service covers and what it does not, including where certification bodies or partners decide."
+      }
+    ]
+  },
+  "contact": {
+    "next": [
+      {
+        "title": "We read your enquiry",
+        "text": "A consultant reviews what you sent, usually within one working day."
+      },
+      {
+        "title": "A short call",
+        "text": "We talk through your goals, obligations and timeline, by phone, video or WhatsApp."
+      },
+      {
+        "title": "A practical proposal",
+        "text": "If it is a fit, you get a written scope with deliverables and timing."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is the first conversation free?",
+        "a": "Yes. The first conversation is to understand your needs and see whether we can help."
+      },
+      {
+        "q": "Do you work outside your home city?",
+        "a": "Many engagements can be delivered remotely. Tell us where you are and we will discuss on-site needs."
+      },
+      {
+        "q": "How do I ask about my personal data?",
+        "a": "Email us with the subject \"Data request\". The Privacy Policy explains your rights."
+      }
+    ]
+  },
+  "servicesGuide": [
+    {
+      "need": "Get certified or pass an audit",
+      "services": [
+        "grc",
+        "training"
+      ]
+    },
+    {
+      "need": "Prepare for the DPDP Act",
+      "services": [
+        "leadership",
+        "grc"
+      ]
+    },
+    {
+      "need": "Have someone lead security",
+      "services": [
+        "leadership",
+        "board"
+      ]
+    },
+    {
+      "need": "Watch for attacks around the clock",
+      "services": [
+        "soc",
+        "dark-web"
+      ]
+    },
+    {
+      "need": "Secure our cloud or infrastructure",
+      "services": [
+        "cloud",
+        "soc"
+      ]
+    },
+    {
+      "need": "Use AI safely, or use AI in security",
+      "services": [
+        "ai-advisory",
+        "agentic-ai"
+      ]
+    },
+    {
+      "need": "Train our people",
+      "services": [
+        "training"
+      ]
+    },
+    {
+      "need": "Brief our board",
+      "services": [
+        "board",
+        "leadership"
+      ]
+    }
+  ]
+}

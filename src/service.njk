@@ -20,6 +20,16 @@ eleventyComputed:
         {% for f in svc.features %}<li class="reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="num">0{{ loop.index }}</span>{{ f }}</li>{% endfor %}
       </ul>
       {% if svc.body %}<div class="prose reveal" style="margin-top:2.5rem">{{ svc.body | safe }}</div>{% endif %}
+      {% if svc.audience %}
+      <div class="panel reveal" style="margin-top:3rem"><span class="tag">Who it's for</span><h3>Is this service right for you?</h3><ul class="checks">{% for a in svc.audience %}<li>{{ a }}</li>{% endfor %}</ul></div>
+      {% endif %}
+      {% if svc.outcomes %}
+      <header class="sec-head left reveal" style="margin:4rem 0 2rem"><p class="eyebrow">Outcomes</p><h2>What you get</h2></header>
+      <div class="outcomes">{% for o in svc.outcomes %}<div class="outcome reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="icon-box">{{ icon("check") }}</span><h3>{{ o.title }}</h3><p>{{ o.text }}</p></div>{% endfor %}</div>
+      {% endif %}
+      {% if svc.id in ["leadership", "grc", "board"] %}
+      <a class="dpdp-callout reveal" href="/dpdp-assessment/" data-track="cta_click" data-label="service_dpdp"><span class="icon-box">{{ icon("scale") }}</span><span><b>Preparing for the DPDP Act?</b>Take the free 5-minute readiness self-assessment and get a prioritised list of next steps.</span>{{ icon("arrow") }}</a>
+      {% endif %}
       {% if svc.badge %}<p class="disclaimer" style="margin:2rem 0 0">{{ icon("layers") }}This service is delivered through Avardian's {{ svc.badge | replace('partnerships','partners') }}, with scope and response expectations agreed to your needs.</p>{% endif %}
 
       <header class="sec-head left reveal" style="margin:4.5rem 0 2rem"><p class="eyebrow">{{ home.process.eyebrow }}</p><h2>{{ home.process.title }}</h2></header>
@@ -35,4 +45,13 @@ eleventyComputed:
     </aside>
   </div>
 </section>
+{% set faqs = svc.faqs %}{% set faqWhite = true %}{% set faqTitle = "Questions about " ~ svc.title %}{% include "parts/faq.njk" %}
+{% if svc.related %}
+<section class="sec" aria-labelledby="rel-h">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">Often combined</p><h2 id="rel-h">Related services</h2></header>
+    {% set relatedIds = svc.related %}{% include "parts/related.njk" %}
+  </div>
+</section>
+{% endif %}
 {% include "parts/cta.njk" %}

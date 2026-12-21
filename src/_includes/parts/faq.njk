@@ -1,0 +1,13 @@
+{#- Set faqs (list of {q, a}) and optionally faqTitle before including -#}
+{%- if faqs and faqs.length %}
+<section class="sec{% if faqWhite %} sec-white{% endif %}" aria-labelledby="faq-h">
+  <div class="wrap narrow">
+    <header class="sec-head reveal"><p class="eyebrow">Questions</p><h2 id="faq-h">{{ faqTitle or "Frequently asked questions" }}</h2></header>
+    <div class="faq reveal">
+      {%- for f in faqs %}
+      <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><div><p>{{ f.a }}</p></div></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

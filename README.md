@@ -41,7 +41,8 @@ Every save is a commit to `main`; the site republishes in about a minute.
 What editors can change:
 - **News & Updates**: title, date, category, cover image, body (images, links, tables), attachments,
   related links, external link button, featured flag, draft flag.
-- **Website Pages**: home page sections, services (including filter tags), For Colleges,
+- **Website Pages**: home page sections, services (filter tags, who it's for, outcomes, FAQs, related services), For Colleges,
+  **Inner page sections** (sector explorer, GRC journey and framework explorer, colleges, how we work, contact FAQs, "I need to…" guide),
   **DPDP self-assessment** questions, **Chat assistant** answers, **Partnerships & Clients** (logos, names, links).
 - **Site Settings**: contact details, social media links, legal entity name, promo bar, navigation,
   form endpoint, GA4 ID.

@@ -23,3 +23,10 @@ description: Talk to Avardian about GRC, security leadership, training, managed 
     </div>
   </div>
 </section>
+<section class="sec sec-white" aria-labelledby="nx-h">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">After you send it</p><h2 id="nx-h">What happens next</h2></header>
+    {% set steps = pages.contact.next %}{% include "parts/steps.njk" %}
+  </div>
+</section>
+{% set faqs = pages.contact.faqs %}{% include "parts/faq.njk" %}

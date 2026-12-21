@@ -1,0 +1,7 @@
+{#- Set relatedIds (list of service ids) before including -#}
+{%- from "icons.njk" import icon -%}
+<div class="mini-cards">
+  {%- for id in relatedIds %}{% set r = services.items | findBy("id", id) %}{% if r %}
+  <a class="mini-card reveal" href="/services/{{ r.id }}/" style="--d:{{ loop.index0 * 0.06 }}s"><span class="icon-box">{{ icon(r.icon) }}</span><span><b>{{ r.title }}</b><small>{{ r.summary | truncate(90) }}</small></span>{{ icon("arrow") }}</a>
+  {%- endif %}{% endfor %}
+</div>

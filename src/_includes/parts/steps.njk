@@ -1,0 +1,6 @@
+{#- Set steps (list of {title, text}) before including: a numbered horizontal sequence -#}
+<ol class="hsteps">
+  {%- for s in steps %}
+  <li class="reveal" style="--d:{{ loop.index0 * 0.08 }}s"><span class="hs-n" aria-hidden="true">{{ loop.index }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+  {%- endfor %}
+</ol>

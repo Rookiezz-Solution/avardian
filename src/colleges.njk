@@ -6,6 +6,12 @@ description: Avardian helps colleges strengthen faculty capability, give student
 {% from "icons.njk" import icon %}
 {% set crumbs = [{label:"For Colleges"}] %}{% set heroIcon = "grad" %}{% set eyebrow = colleges.eyebrow %}{% set heroTitle = colleges.title %}{% set heroText = colleges.lead + " " + colleges.text %}
 {% set heroBg = colleges.heroImage %}{% set heroImage = colleges.image %}{% set heroImageAlt = colleges.imageAlt %}{% include "parts/page-hero.njk" %}
+<section class="sec sec-white" aria-labelledby="cb-h">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">Why partner with us</p><h2 id="cb-h">What your institution gains</h2></header>
+    <div class="cards">{% for b in pages.colleges.benefits %}<div class="card reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="icon-box">{{ icon(b.icon) }}</span><h3>{{ b.title }}</h3><p>{{ b.text }}</p></div>{% endfor %}</div>
+  </div>
+</section>
 <section class="sec">
   <div class="wrap"><header class="sec-head reveal"><p class="eyebrow">How we collaborate</p><h2>Academic services</h2></header></div>
   <div class="wrap duo">
@@ -13,5 +19,12 @@ description: Avardian helps colleges strengthen faculty capability, give student
     <div class="panel panel-dark reveal" style="--d:.1s"><span class="tag">{{ colleges.planned.tag }}</span><h3>{{ colleges.planned.title }}</h3><ul class="checks soon on-dark">{% for i in colleges.planned.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
   </div>
 </section>
+<section class="sec sec-white" aria-labelledby="cs-h">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">Getting started</p><h2 id="cs-h">How a partnership comes together</h2></header>
+    {% set steps = pages.colleges.steps %}{% include "parts/steps.njk" %}
+  </div>
+</section>
+{% set faqs = pages.colleges.faqs %}{% include "parts/faq.njk" %}
 {% set ctaEyebrow = "Academic partnership" %}{% set ctaTitle = colleges.closing %}{% set ctaText = "Share your institution's goals and we'll shape a collaboration around your faculty and students." %}{% set ctaLabel = colleges.buttonLabel %}{% set ctaUrl = "/contact/?service=Academic%20partnership" %}
 {% include "parts/cta.njk" %}
