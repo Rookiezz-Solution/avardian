@@ -1,0 +1,30 @@
+{#- Service orbit: every service as a chip around a central disc. Pointing at (or focusing) a chip shows it in the centre;
+    while idle the orbit steps through the services on its own. Each chip is a normal link to its service page. -#}
+{%- from "icons.njk" import icon -%}
+{%- set n = services.items | length -%}
+<div class="orbit" data-orbit>
+  <svg class="orbit-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <ellipse class="orbit-ring" cx="50" cy="50" rx="47" ry="41"/>
+    <circle class="orbit-ring orbit-ring-2" cx="50" cy="50" r="32"/>
+    {%- for s in services.items %}{% set pos = loop.index0 | orbitPos(n, 47, 41) %}
+    <line class="orbit-spoke" x1="{{ 50 + pos.x * 0.52 }}" y1="{{ 50 + pos.y * 0.52 }}" x2="{{ 50 + pos.x * 0.86 }}" y2="{{ 50 + pos.y * 0.86 }}" data-i="{{ loop.index0 }}"/>
+    {%- endfor %}
+  </svg>
+  <span class="orbit-comet" aria-hidden="true"></span>
+  <div class="orbit-core" aria-hidden="true">
+    <span class="orbit-sweep"></span>
+    <div class="orbit-text" data-default>
+      <small>Avardian</small>
+      <b>{{ n }} services, one security partner</b>
+      <span>Choose a service to see what it covers.</span>
+    </div>
+    <div class="orbit-text" data-live hidden><small></small><b></b><span></span></div>
+  </div>
+  <ul class="orbit-nodes">
+    {%- for s in services.items %}{% set pos = loop.index0 | orbitPos(n, 47, 41) %}
+    <li class="orbit-node" style="--x:{{ pos.x }}%;--y:{{ pos.y }}%;--i:{{ loop.index0 }}">
+      <a class="orbit-chip" href="/services/{{ s.id }}/" data-title="{{ s.short or s.title }}" data-summary="{{ s.summary | truncate(92) }}" data-tag="{{ (s.tags | first) or 'Service' }}">{{ icon(s.icon) }}<span>{{ s.short or s.title }}</span></a>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>

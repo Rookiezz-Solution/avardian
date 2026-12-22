@@ -158,17 +158,34 @@
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // backdrop
   }
 
-  /* ---------- Floating button: steps aside when a form is already on screen ---------- */
-  const floatBox = one('.float-actions');
-  const inlineForms = all('main form.enquiry, .foot, [data-hide-float]');
-  if (floatBox && inlineForms.length) {
-    const seen = new Set();
-    const io2 = new IntersectionObserver(es => {
-      es.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target));
-      floatBox.classList.toggle('is-hidden', seen.size > 0);
-    }, { threshold: .05 });
-    inlineForms.forEach(el => io2.observe(el));
-  }
+  /* ---------- Service orbit: show the pointed-at service in the centre; step through them while idle ---------- */
+  all('[data-orbit]').forEach(o => {
+    const chips = all('.orbit-chip', o), spokes = all('.orbit-spoke', o);
+    const def = one('[data-default]', o), live = one('[data-live]', o);
+    const [tag, title, sum] = [...live.children];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let idx = -1, held = false, timer = null;
+    const show = i => {
+      idx = i;
+      chips.forEach((c, k) => c.classList.toggle('is-active', k === i));
+      spokes.forEach((l, k) => l.classList.toggle('is-active', k === i));
+      const c = chips[i];
+      tag.textContent = c.dataset.tag; title.textContent = c.dataset.title; sum.textContent = c.dataset.summary;
+      def.hidden = true; live.hidden = false;
+      live.classList.remove('swap'); void live.offsetWidth; live.classList.add('swap');
+    };
+    chips.forEach((c, i) => {
+      ['mouseenter', 'focus'].forEach(ev => c.addEventListener(ev, () => { held = true; show(i); }));
+      ['mouseleave', 'blur'].forEach(ev => c.addEventListener(ev, () => { held = false; }));
+    });
+    o.classList.add('orbit-armed');
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        o.classList.add('is-on');
+        if (!reduce && !timer) timer = setInterval(() => { if (!held && !document.hidden) show((idx + 1) % chips.length); }, 3200);
+      } else { clearInterval(timer); timer = null; }
+    }), { threshold: .3 }).observe(o);
+  });
 
   /* ---------- Chat assistant ---------- */
   const chat = one('#chat'), launch = one('.chat-launch'), dataEl = one('#chat-data');

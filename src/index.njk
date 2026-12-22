@@ -45,7 +45,12 @@ title: Home
 
 <section class="sec" id="services">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="eyebrow">{{ home.servicesIntro.eyebrow }}</p><h2>{{ home.servicesIntro.title }}</h2><p>{{ home.servicesIntro.text }}</p></header>
+    <div class="orbit-split" style="margin-bottom:4rem">
+      <header class="sec-head left reveal" style="margin:0"><p class="eyebrow">{{ home.servicesIntro.eyebrow }}</p><h2>{{ home.servicesIntro.title }}</h2><p>{{ home.servicesIntro.text }}</p>
+        <ul class="orbit-points"><li>Advisory, training and partner-delivered services in one programme</li><li>Shaped around your sector, obligations and resources</li><li>Point to any service in the orbit to see what it covers</li></ul>
+        <p style="margin-top:1.8rem"><a class="btn btn-primary" href="/services/">Explore all services {{ icon("arrow") }}</a></p></header>
+      <div class="reveal">{% include "parts/orbit.njk" %}</div>
+    </div>
     {% set featureFirst = true %}{% include "parts/service-cards.njk" %}
   </div>
 </section>

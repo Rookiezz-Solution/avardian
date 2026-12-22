@@ -66,7 +66,7 @@ pageScripts: ["/assets/js/dpdp.js"]
         </section>
         {%- endfor %}
         <p class="field-error" id="assess-error" hidden>Please answer every question in this area, or choose "Not sure".</p>
-        <div class="assess-nav" data-hide-float>
+        <div class="assess-nav">
           <button type="button" class="btn btn-outline" id="assess-prev">{{ icon("back") }} Back</button>
           <button type="button" class="btn btn-primary" id="assess-next">Next area {{ icon("arrow") }}</button>
         </div>
@@ -90,7 +90,7 @@ pageScripts: ["/assets/js/dpdp.js"]
       <h3>Your priority next steps</h3>
       <ol class="recs" id="recs" style="margin-top:1rem"></ol>
       <button type="button" class="btn btn-outline btn-sm" id="recs-more" hidden style="margin-top:1rem"></button>
-      <div class="result-actions" data-hide-float>
+      <div class="result-actions">
         <button type="button" class="btn btn-primary btn-shine" id="share-results">Discuss my results with Avardian {{ icon("arrow") }}</button>
         <button type="button" class="btn btn-outline" id="print-results">{{ icon("printer") }} Print or save as PDF</button>
         <button type="button" class="btn btn-outline" id="edit-answers">{{ icon("back") }} Review answers</button>

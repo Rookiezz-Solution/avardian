@@ -6,6 +6,13 @@ description: Avardian's cyber security services, covering training, GRC and cert
 {% set crumbs = [{label:"Services"}] %}{% set eyebrow = "What we do" %}{% set heroTitle = services.title %}{% set heroText = services.intro %}
 {% set heroBg = "/assets/img/stock/bg-services.webp" %}{% include "parts/page-hero.njk" %}
 {% from "icons.njk" import icon %}
+<section class="sec sec-white" aria-labelledby="orb-h">
+  <div class="wrap orbit-split">
+    <header class="sec-head left reveal" style="margin:0"><p class="eyebrow">All under one roof</p><h2 id="orb-h">{{ services.items | length }} services, one security partner</h2><p>Strategy, certification, leadership, monitoring and training planned together, so each piece supports the others.</p>
+      <ul class="orbit-points"><li>One team that understands your obligations end to end</li><li>Start with one service and add others as priorities become clear</li><li>Point to any service in the orbit to see what it covers</li></ul></header>
+    <div class="reveal">{% include "parts/orbit.njk" %}</div>
+  </div>
+</section>
 <section class="sec"><div class="wrap"><h2 class="sr-only">All services</h2>
   <div class="news-tools">
     <div class="filters" data-filters="#service-grid" role="group" aria-label="Filter services">

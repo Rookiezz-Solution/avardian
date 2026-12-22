@@ -6,6 +6,7 @@
       "id": "training",
       "icon": "users",
       "title": "Cyber security training",
+      "short": "Security training",
       "summary": "Build practical security awareness and technical capability for leaders, employees and specialist teams.",
       "features": [
         "Blue Teaming training",
@@ -63,6 +64,7 @@
       "id": "grc",
       "icon": "check",
       "title": "GRC consultation and certification readiness",
+      "short": "GRC & certification",
       "summary": "Translate standards and regulatory expectations into practical governance, risk treatment and control improvement plans.",
       "features": [
         "Gap assessments, risk registers and remediation roadmaps",
@@ -118,6 +120,7 @@
       "id": "leadership",
       "icon": "crown",
       "title": "vCISO, vDPO and fractional security leadership",
+      "short": "vCISO & vDPO",
       "summary": "Get experienced security and privacy leadership at a level and cadence suited to your organization.",
       "features": [
         "Virtual or fractional CISO (vCISO) services",
@@ -174,6 +177,7 @@
       "id": "soc",
       "icon": "shield",
       "title": "Managed SOC services",
+      "short": "Managed SOC",
       "badge": "MSSP partnerships",
       "summary": "Partner-delivered security monitoring and response support aligned to your environment and operating model.",
       "features": [
@@ -229,6 +233,7 @@
       "id": "dark-web",
       "icon": "eye",
       "title": "Dark web monitoring",
+      "short": "Dark web monitoring",
       "badge": "MSSP partnerships",
       "summary": "Partner-enabled monitoring to help identify exposed organizational credentials and relevant threat signals.",
       "features": [
@@ -284,6 +289,7 @@
       "id": "board",
       "icon": "target",
       "title": "Board and enterprise cyber security advisory",
+      "short": "Board advisory",
       "summary": "Help boards and executive teams understand cyber risk and guide enterprise-wide security priorities.",
       "features": [
         "Enterprise cyber security direction and governance",
@@ -339,6 +345,7 @@
       "id": "cloud",
       "icon": "cloud",
       "title": "Cloud and on-prem security advisory and cost optimization",
+      "short": "Cloud security",
       "summary": "Improve architecture, control coverage and cost efficiency across cloud and on-premises environments.",
       "features": [
         "Cloud and infrastructure security reviews",
@@ -393,6 +400,7 @@
       "id": "agentic-ai",
       "icon": "cpu",
       "title": "Agentic AI cyber security automation",
+      "short": "Agentic AI automation",
       "summary": "Design AI-enabled workflows that help security teams reduce repetitive work while retaining appropriate human review and control.",
       "features": [
         "VAPT: finding triage, prioritization and remediation tracking",
@@ -448,6 +456,7 @@
       "id": "ai-advisory",
       "icon": "lock",
       "title": "AI security advisory",
+      "short": "AI security",
       "summary": "Assess and strengthen the security, privacy and governance of AI systems across their lifecycle.",
       "features": [
         "AI security risk assessments and control roadmaps",

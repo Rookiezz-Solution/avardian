@@ -11,6 +11,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("questionCount", (areas) => areas.reduce((n, a) => n + a.questions.length, 0));
   eleventyConfig.addFilter("withOffsets", (areas) => { let n = 0; return areas.map((a) => { const o = { ...a, start: n }; n += a.questions.length; return o; }); });
   eleventyConfig.addFilter("findBy", (list, key, value) => (list || []).find((x) => x && x[key] === value));
+  // Position of item i of n around a circle, as percentage offsets from the centre (first item at the top)
+  eleventyConfig.addFilter("orbitPos", (i, n, rx = 40, ry = rx) => { const a = (-90 + (360 / n) * i) * Math.PI / 180; return { x: +(Math.cos(a) * rx).toFixed(2), y: +(Math.sin(a) * ry).toFixed(2) }; });
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
   // JSON that is safe to place inside a <script> element
   eleventyConfig.addFilter("jsonScript", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));

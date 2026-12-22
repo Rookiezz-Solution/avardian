@@ -113,9 +113,8 @@
   </div>
 </footer>
 
-{#- Floating actions: Talk to Avardian + chat assistant #}
-<aside class="float-actions" aria-label="Quick contact">
-  <a class="float-cta" href="{{ settings.ctaUrl }}" data-open-enquiry data-track="cta_click" data-label="floating">{{ icon("chat") }}<span>{{ settings.ctaLabel }}</span></a>
+{#- Floating chat assistant #}
+<aside class="float-actions" aria-label="Chat assistant">
   <button class="chat-launch" type="button" aria-label="Open chat assistant" aria-expanded="false" aria-controls="chat">{{ icon("message") }}<span class="chat-ping" aria-hidden="true"></span></button>
 </aside>
 {% include "parts/chatbot.njk" %}
@@ -140,6 +139,7 @@
 {%- endif %}
 <script src="/assets/js/main.js" defer></script>
 <script src="/assets/js/interactive.js" defer></script>
+<script src="/assets/js/motion.js" defer></script>
 {%- for s in pageScripts %}<script src="{{ s }}" defer></script>{% endfor %}
 </body>
 </html>
