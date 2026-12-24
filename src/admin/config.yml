@@ -22,6 +22,9 @@ theme:
     accent: '#2563EB'
     neutral: '#191970'
     background: '#0F1338'
+  fonts:
+    body: Inter
+    monospace: JetBrains Mono
   border_radius: 8
 logout_redirect_url: https://rookiezz-solution.github.io/avardian/
 
