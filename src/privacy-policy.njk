@@ -2,92 +2,269 @@
 layout: legal.njk
 title: Privacy Policy
 permalink: /privacy-policy/
-updated: 18 December 2026
-description: How Avardian collects, uses and protects personal data on this website, and your rights under India's Digital Personal Data Protection Act, 2023.
-summary: What we collect through this website, why, who we share it with, and how to exercise your rights under India's Digital Personal Data Protection Act, 2023.
+updated: 22 December 2026
+effective: 25 December 2026
+description: How Avardian collects, uses, shares, transfers and protects personal data, and the rights you have under the DPDP Act, 2023, the GDPR and other privacy laws.
+summary: How we collect, use, store, share, transfer and keep personal data when you use our website or deal with us, and the rights and choices you have.
 toc:
-  - { id: who, label: "Who we are" }
-  - { id: collect, label: "What we collect" }
-  - { id: use, label: "How we use it" }
-  - { id: share, label: "Who we share it with" }
-  - { id: cookies, label: "Cookies and analytics" }
-  - { id: retention, label: "How long we keep it" }
-  - { id: security, label: "Security" }
-  - { id: rights, label: "Your rights" }
-  - { id: children, label: "Children" }
-  - { id: changes, label: "Changes" }
-  - { id: contact, label: "Contact and grievances" }
+  - { id: glance, label: "Privacy at a glance" }
+  - { id: about, label: "1. About this Policy" }
+  - { id: roles, label: "2. Our roles" }
+  - { id: collect, label: "3. Personal data we collect" }
+  - { id: purposes, label: "4. Why we use personal data" }
+  - { id: cookies, label: "5. Cookies and marketing" }
+  - { id: share, label: "6. Who we share it with" }
+  - { id: transfers, label: "7. International transfers" }
+  - { id: retention, label: "8. How long we keep it" }
+  - { id: security, label: "9. Security and breaches" }
+  - { id: ai, label: "10. Automated decisions and AI" }
+  - { id: rights, label: "11. Your rights" }
+  - { id: regions, label: "12. Specific regions" }
+  - { id: children, label: "13. Children" }
+  - { id: changes, label: "14. Changes" }
+  - { id: grievances, label: "15. Grievances and contact" }
 ---
-{% set org = settings.legalName or (settings.siteName ~ " " ~ settings.tagline) %}
-<h2 id="who">Who we are</h2>
-<p>This website is operated by {{ org }} ("Avardian", "we", "us"). For the personal data described here, we are the Data Fiduciary under India's Digital Personal Data Protection Act, 2023 (the "DPDP Act"): we decide why and how it is processed.</p>
-<p>This policy covers personal data collected through this website. It does not cover data we process for clients under a contract; that is governed by the contract.</p>
+{% set org = settings.legalName or "Avardian Private Limited" %}{% set mail %}<a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% endset %}
+<section class="legal-glance" aria-labelledby="glance">
+<h2 id="glance">Privacy at a glance</h2>
+<dl>
+  <div><dt>Who we are</dt><dd>{{ org }} is a cybersecurity company. We provide GRC and security consulting, managed security services, virtual and fractional CISO and DPO services, certification readiness, and software products.</dd></div>
+  <div><dt>What this Policy covers</dt><dd>Personal data we handle through this website and in our own dealings with visitors, prospects, the contacts of our customers, job applicants, vendors and partners.</dd></div>
+  <div><dt>Our roles</dt><dd>We are the Data Fiduciary (controller) for the personal data covered here. For Customer Data we handle when delivering our products and services, we act as a Data Processor under our contract with the Customer (<a href="#roles">Section 2</a>).</dd></div>
+  <div><dt>What we do not do</dt><dd>We do not sell personal data, and we do not share it for cross-context behavioural advertising.</dd></div>
+  <div><dt>Cookies</dt><dd>We use non-essential cookies only with your consent (<a href="#cookies">Section 5</a>).</dd></div>
+  <div><dt>Your rights</dt><dd>Depending on where you live, you can access, correct, erase or move your data, withdraw consent, object and complain (<a href="#rights">Section 11</a>).</dd></div>
+  <div><dt>Contact</dt><dd>{{ mail }} (<a href="#grievances">Section 15</a>).</dd></div>
+</dl>
+</section>
 
-<h2 id="collect">What we collect</h2>
-<table>
-  <thead><tr><th>Where</th><th>What</th></tr></thead>
+<h2 id="about">1. About this Policy</h2>
+<h3>1.1 Who we are</h3>
+<p>This Privacy Policy explains how {{ org }} (together with its group companies and affiliates, "Avardian", "we", "us" or "our") collects, uses, stores, shares, transfers and retains personal data when you use our website, and the rights and choices you have.</p>
+<p>We are committed to protecting the personal data of our website visitors, customers, vendors, partners and job applicants, in line with the data protection laws that apply where they are located. You can generally visit our website without giving us personal data. When we do ask for it, we will explain why. Where local law gives you greater protection than this Policy, we follow local law.</p>
+<h3>1.2 What this Policy covers</h3>
+<p>This Policy applies to personal data we process through:</p>
+<ul>
+  <li>our websites, web portals and customer dashboards (the "Website");</li>
+  <li>sales, marketing, events, webinars and customer support;</li>
+  <li>job applications, and vendor and partner onboarding; and</li>
+  <li>visits to our offices and security operations centres.</li>
+</ul>
+<h3>1.3 What this Policy does not cover</h3>
+<ul>
+  <li><strong>Customer Data processed on a Customer's instructions.</strong> Where we process personal data only on behalf of a Customer, the Customer's own privacy notice and our contract with the Customer (including the Data Processing Agreement) govern that processing. See <a href="#roles">Section 2</a>.</li>
+  <li><strong>Employees and contractors.</strong> We give our workforce separate internal privacy notices.</li>
+  <li><strong>Third-party websites.</strong> The Website may link to websites run by third parties that are not affiliated with Avardian. We provide these links for convenience only. We do not control, endorse or take responsibility for their content, security or privacy practices, and we encourage you to read their privacy policies before sharing personal data with them.</li>
+</ul>
+<p>Use of the Website is also subject to our <a href="/terms/">Terms and Conditions</a>. For Customer Data, the terms of our contract with the Customer take precedence over this Policy.</p>
+
+<h2 id="roles">2. Our roles</h2>
+<p>We act in two capacities, and our obligations to you depend on which applies.</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th scope="col">Activity</th><th scope="col">Our role</th><th scope="col">Whose notice applies</th></tr></thead>
   <tbody>
-    <tr><td>Talk to Avardian enquiry form</td><td>Your name, work email and the consent you give. Optionally: phone number, organisation, role, sector, organisation size, the services and timeline you select, your preferred way to be contacted and your message.</td></tr>
-    <tr><td>DPDP self-assessment</td><td>Your answers are stored only in your own browser so you can resume later. They are not sent to us unless you choose "Discuss my results", in which case a summary of your score is added to your enquiry.</td></tr>
-    <tr><td>Chat assistant</td><td>The assistant runs in your browser and answers from a fixed set of responses. What you type is not sent to us or stored.</td></tr>
-    <tr><td>Email, phone and WhatsApp</td><td>Whatever you choose to share when you contact us directly.</td></tr>
-    <tr><td>Analytics (only if you accept)</td><td>Pages visited, approximate location, device and browser type, and how you arrived at the site. See <a href="#cookies">Cookies and analytics</a>.</td></tr>
-    <tr><td>Hosting</td><td>Our hosting provider receives standard technical data, such as your IP address and browser, to deliver pages and protect the service.</td></tr>
+    <tr><td>Website visitors, enquiries, marketing, events and webinars</td><td>Data Fiduciary (Controller)</td><td>This Policy</td></tr>
+    <tr><td>Customer account administration, billing, contracts, licence management and support</td><td>Data Fiduciary (Controller)</td><td>This Policy</td></tr>
+    <tr><td>Job applicants, vendors and partners</td><td>Data Fiduciary (Controller)</td><td>This Policy</td></tr>
+    <tr><td>Customer Data in our products, and data we handle in managed security, consulting, GRC, training and virtual or fractional CISO and DPO services</td><td>Data Processor (Processor, Service Provider)</td><td>The Customer's privacy notice and our contract with the Customer</td></tr>
   </tbody>
-</table>
-<p>Please do not send us sensitive information, such as passwords, financial account details or health information, through the website.</p>
+</table></div>
+<p>When we act as a Data Processor, we process Customer Data only on the Customer's documented instructions and under a written contract. We do not sell Customer Data. We do not use it for our own purposes, except to the limited extent needed to deliver, secure and support the service, to comply with law, or, where our contract allows, to produce aggregated and de-identified threat intelligence and product-improvement insights that do not identify any individual or Customer.</p>
+<p>If you are an employee, user or customer of one of our Customers, please contact that organisation first to exercise your rights. We will help the Customer respond, including by forwarding your request to it.</p>
 
-<h2 id="use">How we use it</h2>
+<h2 id="collect">3. Personal data we collect</h2>
+<p>We collect only the personal data that is necessary for the purposes in <a href="#purposes">Section 4</a>. We may also receive information about you from third parties, such as your employer, event organisers, business directories, recruitment agencies and background verification agencies.</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th scope="col">Category</th><th scope="col">Examples</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    <tr><td>Identity and contact</td><td>Name, designation, company, business email, phone number, postal address</td><td>You, your employer, event organisers, business directories</td></tr>
+    <tr><td>Account and login</td><td>Username, hashed password, multi-factor authentication details, user role, access logs</td><td>You, your organisation's administrator</td></tr>
+    <tr><td>Commercial and billing</td><td>Purchase orders, invoices, GSTIN or tax ID, billing contact, payment status. Card details are handled by our payment partner and are not stored by us.</td><td>You, your organisation, payment partners</td></tr>
+    <tr><td>Technical and device</td><td>IP address, browser type, operating system, device identifiers, time zone, access times, pages viewed, referral URL, collected through cookies, log files, web beacons and similar technologies</td><td>Automatically, through our Website</td></tr>
+    <tr><td>Product and licence usage</td><td>Licence usage, version, account-level usage and diagnostic data sent by our products</td><td>Automatically, through our products deployed by the Customer</td></tr>
+    <tr><td>Communications</td><td>Emails, support tickets, chat transcripts, call recordings (with prior notice), meeting notes, feedback</td><td>You</td></tr>
+    <tr><td>Marketing</td><td>Communication preferences, event and webinar registrations, content downloads, survey responses</td><td>You, cookies and similar technologies</td></tr>
+    <tr><td>Recruitment</td><td>CV, education, work history, references, salary expectations, background verification results (with your consent)</td><td>You, recruitment agencies, referees, background verification agencies</td></tr>
+    <tr><td>Vendors and partners</td><td>Contact details of representatives, KYC and due diligence documents, bank details for payments</td><td>The vendor or partner</td></tr>
+    <tr><td>Visitors and CCTV</td><td>Name, contact number, photo identity, CCTV footage at our offices and security operations centres</td><td>You, our physical security systems</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Sensitive information.</strong> We do not intentionally collect health, financial account, biometric or other sensitive data through our Website or products. Our security services may incidentally expose such data on a Customer's systems. In that case we handle it only as a Data Processor, as described in <a href="#roles">Section 2</a>.</p>
+<p><strong>If you do not share data.</strong> Where certain data is needed to provide a service, enter into a contract or meet a legal obligation, we may not be able to provide that service without it. We will tell you at the time of collection which fields are mandatory.</p>
+
+<h2 id="purposes">4. Why we use personal data</h2>
+<h3>4.1 Purposes and legal basis</h3>
+<p>We process personal data only for specified, clear and lawful purposes. Under India's Digital Personal Data Protection Act, 2023 (DPDP Act) we rely on your consent or on a legitimate use the Act permits. The DPDP Act has no general "legitimate interests" ground. For people covered by the GDPR and similar laws, we also rely on contract, legal obligation or legitimate interests, as shown below.</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th scope="col">Purpose</th><th scope="col">DPDP Act basis</th><th scope="col">GDPR and similar laws basis</th></tr></thead>
+  <tbody>
+    <tr><td>Responding to enquiries, demo requests and quotations</td><td>Consent, or data you voluntarily provide for that purpose</td><td>Steps before entering a contract; legitimate interests</td></tr>
+    <tr><td>Creating and managing customer accounts, and delivering products and services</td><td>Consent, or data voluntarily provided for the specified purpose</td><td>Performance of a contract</td></tr>
+    <tr><td>Billing, invoicing, tax filings and accounting</td><td>Compliance with law</td><td>Legal obligation</td></tr>
+    <tr><td>Securing our Website and systems, and preventing fraud and misuse</td><td>Consent, or a legitimate use where one applies</td><td>Legitimate interests; legal obligation</td></tr>
+    <tr><td>Product improvement, analytics and threat research using aggregated or de-identified data</td><td>Consent</td><td>Legitimate interests</td></tr>
+    <tr><td>Marketing, newsletters, threat advisories, event invitations, market research and surveys</td><td>Consent, which you may withdraw at any time</td><td>Consent, or legitimate interests for existing business contacts where the law permits</td></tr>
+    <tr><td>Recruitment and onboarding</td><td>Consent, or employment purposes where they apply</td><td>Steps before entering a contract; legitimate interests; legal obligation</td></tr>
+    <tr><td>Vendor and partner management</td><td>Data voluntarily provided for the specified purpose</td><td>Performance of a contract; legitimate interests</td></tr>
+    <tr><td>Complying with law, regulation, court orders, CERT-In directions, audit requirements and requests from authorities</td><td>Compliance with law or a judgment</td><td>Legal obligation</td></tr>
+    <tr><td>Establishing, exercising or defending legal claims, and obtaining professional or legal advice</td><td>Legitimate use where it applies; otherwise consent</td><td>Legitimate interests; legal claims</td></tr>
+    <tr><td>Office safety, visitor management and CCTV</td><td>Notice displayed at premises; legitimate use where it applies</td><td>Legitimate interests</td></tr>
+  </tbody>
+</table></div>
+<h3 id="consent">4.2 Consent</h3>
+<p>Where we rely on consent, we will give you a clear notice, in English or, on request, in any language listed in the Eighth Schedule to the Constitution of India. The notice will state what personal data we collect and why, how to withdraw consent, how to exercise your rights and how to complain to the Data Protection Authority. Your consent will be free, specific, informed, unconditional and unambiguous, and given by a clear affirmative action.</p>
+<p>You may withdraw consent at any time, as easily as you gave it, using the unsubscribe link, your account settings, a registered Consent Manager or by writing to us (<a href="#grievances">Section 15</a>). Withdrawal does not affect processing done before it. After withdrawal we will stop processing, and cause our Data Processors to stop, within a reasonable time, unless the law allows or requires us to continue.</p>
+
+<h2 id="cookies">5. Cookies and marketing choices</h2>
+<h3>5.1 Cookies and similar technologies</h3>
+<p>Our Website uses cookies, pixels, log files and similar technologies to improve site functionality, analyse traffic and improve your experience. We use:</p>
 <ul>
-  <li><strong>To respond to your enquiry</strong> and discuss our services, based on the consent you give when you submit the form.</li>
-  <li><strong>To understand how the website is used</strong> and improve it, only if you accept analytics cookies.</li>
-  <li><strong>To keep the website secure</strong> and to meet legal obligations, where the DPDP Act allows this without consent.</li>
+  <li>strictly necessary cookies, for security, load balancing and login sessions, which cannot be switched off;</li>
+  <li>functional cookies, to remember your preferences;</li>
+  <li>analytics cookies, to understand how visitors use our Website; and</li>
+  <li>marketing cookies, to measure campaigns and show relevant content.</li>
 </ul>
-<p>We do not sell personal data, and we do not use enquiry details for unrelated marketing without asking you first.</p>
+<p>We use non-essential cookies only with your consent, which you can give, refuse or change at any time through our cookie banner or <button type="button" class="link-btn prose-link" data-cookie-settings>cookie settings</button>. Continuing to browse is not consent to non-essential cookies. Where required by law, we honour Global Privacy Control signals as an opt-out request. Our <a href="/cookie-policy/">Cookie Policy</a> gives the details.</p>
+<h3 id="marketing">5.2 Marketing communications</h3>
+<p>We send marketing emails only where you have consented or where the law allows, for example to existing business contacts. Every marketing message includes an unsubscribe link and our contact details, and we honour opt-outs promptly. You will still receive service and security messages that are necessary for your account.</p>
 
-<h2 id="share">Who we share it with</h2>
-<p>We use a small number of service providers (Data Processors) that process data on our behalf:</p>
+<h2 id="share">6. Who we share personal data with</h2>
+<p>We do not sell or rent personal data. We do not share it for cross-context behavioural advertising as defined under the California Consumer Privacy Act as amended by the California Privacy Rights Act (CCPA/CPRA). We share personal data only on a need-to-know basis with:</p>
 <ul>
-  <li><strong>FormSubmit</strong>, which delivers enquiry form submissions to our email inbox.</li>
-  <li><strong>Our email provider</strong>, where enquiries are received and answered.</li>
-  <li><strong>GitHub Pages</strong>, which hosts this website.</li>
-  <li><strong>Google Fonts</strong>, which serves the typefaces used on this site (your browser requests them from Google).</li>
-  {% if settings.ga4Id %}<li><strong>Google Analytics</strong>, only if you accept analytics cookies.</li>{% endif %}
-  <li><strong>WhatsApp (Meta)</strong>, if you choose to contact us on WhatsApp.</li>
+  <li><strong>Group companies</strong> that help us deliver services, under intra-group agreements.</li>
+  <li><strong>Data Processors and service providers</strong>, such as cloud hosting, data centre, email, CRM, ticketing, payment, analytics, background verification and professional advisers. Each is bound by a contract that requires it to process data only on our instructions and to keep reasonable security safeguards.</li>
+  <li><strong>Technology, OEM and channel partners</strong>, including resellers and distributors, where a product we resell or integrate needs your data for licensing, support or threat intelligence. We share only the minimum required.</li>
+  <li><strong>Customers</strong>, where we act as their Data Processor and return or report Customer Data to them as part of the service.</li>
+  <li><strong>Auditors, certification bodies and insurers</strong>, under confidentiality obligations.</li>
+  <li><strong>Government authorities, regulators, CERT-In, law enforcement and courts</strong>, where required by law, legal process or an enforceable governmental request.</li>
+  <li><strong>A buyer or successor</strong>, in a merger, acquisition, restructuring or sale of assets, subject to this Policy.</li>
 </ul>
-<p>Some of these providers may store or process data outside India. We will not transfer personal data to any country the Government of India restricts under Section 16 of the DPDP Act. We may also disclose personal data where the law requires it.</p>
 
-<h2 id="cookies">Cookies and analytics</h2>
-{% if settings.ga4Id %}
-<p>We use Google Analytics 4 to understand how visitors use the website. Analytics cookies are set only after you click <strong>Accept</strong> on the cookie banner. We do not use advertising cookies. You can change your choice at any time:</p>
-<p><button type="button" class="btn btn-outline btn-sm" data-cookie-settings>Change cookie settings</button></p>
-{% else %}
-<p>This website does not currently set analytics or advertising cookies. If we add analytics in future, we will ask for your permission first with a cookie banner, and you will be able to change your choice here.</p>
-{% endif %}
-<p>We store a few small values in your browser's local storage to make the site work: your cookie choice, and your DPDP self-assessment answers if you start it. You can clear them in your browser settings at any time.</p>
-
-<h2 id="retention">How long we keep it</h2>
-<p>We keep enquiry details for as long as we need them to respond and follow up, and for up to 24 months after our last contact with you, unless you become a client (in which case the contract applies) or the law requires us to keep them longer. When the purpose has been served, or you withdraw consent, we delete the data and ask our processors to do the same.</p>
-
-<h2 id="security">Security</h2>
-<p>We take reasonable security safeguards to protect personal data, including encrypted connections (HTTPS), access controls on our inbox and systems, and limiting access to people who need it. If a personal data breach occurs, we will notify the Data Protection Board of India and affected people as the DPDP Act and Rules require.</p>
-
-<h2 id="rights">Your rights</h2>
-<p>Under the DPDP Act you can:</p>
+<h2 id="transfers">7. International transfers</h2>
+<p>Avardian is based in India. We may store or process personal data in India and in other countries where we, our group companies or our service providers operate, such as the UAE, Saudi Arabia, Singapore, the UK, the EU and the US. A transfer is made only where it is necessary to perform a contract or for a legitimate business purpose, and the recipient must protect the data to a standard at least equivalent to ours. The safeguards we use depend on where the data comes from:</p>
 <ul>
-  <li>Ask for a summary of the personal data we hold about you and how we process it.</li>
-  <li>Ask us to correct, complete, update or erase your personal data.</li>
-  <li>Withdraw your consent at any time. This does not affect processing already carried out.</li>
-  <li>Nominate another person to exercise your rights in the event of your death or incapacity.</li>
-  <li>Raise a grievance with us, and if you are not satisfied with our response, complain to the Data Protection Board of India.</li>
+  <li><strong>India.</strong> Transfers outside India are permitted under the DPDP Act except to countries the Central Government restricts by notification. We also follow any additional requirements of the DPDP Rules or a sector regulator that apply to a Customer.</li>
+  <li><strong>EEA and UK.</strong> An adequacy decision (including the EU-US Data Privacy Framework and the UK-US data bridge for certified recipients), or the European Commission's Standard Contractual Clauses or the UK International Data Transfer Agreement or Addendum, with a transfer risk assessment and supplementary measures where needed.</li>
+  <li><strong>Saudi Arabia.</strong> Adequacy, or appropriate safeguards such as SDAIA Standard Contractual Clauses or Binding Common Rules, and a risk assessment, as the Personal Data Protection Law and the Regulation on Personal Data Transfer outside the Kingdom require.</li>
+  <li><strong>UAE, DIFC and ADGM.</strong> Adequacy where available, DIFC or ADGM standard clauses, or contractual safeguards as each law provides.</li>
+  <li><strong>Other countries.</strong> Contractual safeguards that give a comparable standard of protection, as the local law requires.</li>
 </ul>
-<p>To use any of these rights, email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a> with the subject "Data request". We may need to confirm your identity before acting on a request.</p>
+<p>Some Customers must keep data in a particular country or region. We honour data residency commitments given in the contract. If a public authority asks us for personal data, we will check that the request is lawful, challenge it where there are grounds to do so, disclose only what is required, and tell the affected Customer unless the law prevents us from doing so.</p>
 
-<h2 id="children">Children</h2>
-<p>This website is intended for organisations and professionals and is not directed at children (people under 18). We do not knowingly collect children's personal data through it. If you believe a child has sent us personal data, contact us and we will delete it.</p>
+<h2 id="retention">8. How long we keep personal data</h2>
+<p>We keep personal data in an identifiable form only for as long as needed for the purpose for which we collected it, or as the law requires. When the purpose is served, or when you withdraw consent, we erase the data and require our Data Processors to do the same, unless the law requires us to retain it. Where more than one period could apply, the longer legal requirement applies.</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th scope="col">Data</th><th scope="col">Typical retention period</th></tr></thead>
+  <tbody>
+    <tr><td>Enquiry and marketing data</td><td>Until consent is withdrawn, or 3 years from your last interaction, whichever is earlier</td></tr>
+    <tr><td>Customer account and contract data</td><td>Duration of the contract plus 8 years, to meet tax, accounting and limitation requirements</td></tr>
+    <tr><td>Invoices and accounting records</td><td>8 years, as required under the Companies Act, 2013 and tax laws</td></tr>
+    <tr><td>Website and system logs, traffic data and related personal data</td><td>At least 1 year, as required by the DPDP Rules, and at least 180 days within India, as required by the CERT-In Directions</td></tr>
+    <tr><td>Recruitment data (unsuccessful candidates)</td><td>3 years, unless you agree to a longer period</td></tr>
+    <tr><td>CCTV footage</td><td>90 days, unless needed for an investigation</td></tr>
+    <tr><td>Customer Data processed as a Data Processor</td><td>As instructed by the Customer, and deleted or returned as agreed in the contract after it ends</td></tr>
+  </tbody>
+</table></div>
+<p>Where personal data must be retained as evidence or for an investigation or legal claim, we keep it until the matter is closed.</p>
 
-<h2 id="changes">Changes to this policy</h2>
-<p>We may update this policy, for example when the DPDP Rules take further effect. The date at the top shows when it last changed. Significant changes will be highlighted on this page.</p>
+<h2 id="security">9. Security and personal data breaches</h2>
+<p>As a cybersecurity company we hold ourselves to a high standard. Our information security management practices are aligned with ISO/IEC 27001 and ISO/IEC 27701. We take a risk-based approach and maintain reasonable security safeguards that include:</p>
+<ul>
+  <li>encryption of personal data in transit and at rest, with masking, tokenisation or pseudonymisation where suitable;</li>
+  <li>role-based access control, least privilege, multi-factor authentication and periodic access reviews;</li>
+  <li>logging and monitoring of access to personal data, so that unauthorised access can be detected, investigated and remediated;</li>
+  <li>backups, business continuity and disaster recovery arrangements;</li>
+  <li>secure development practices, regular vulnerability assessments and penetration tests for our own products;</li>
+  <li>confidentiality commitments and security and privacy training for our employees; and</li>
+  <li>written contracts with our Data Processors that require equivalent safeguards.</li>
+</ul>
+<p>No method of transmission or storage is completely secure. Security is also a shared responsibility: Customers are responsible for securing their own environment, access credentials and users.</p>
+<p>We have a documented incident response and breach notification procedure. If a personal data breach affects you, we will notify you and the relevant regulators within the time the applicable law requires. In India this includes the Data Protection Board of India and CERT-In. When we act as a Data Processor, we will tell the affected Customer without undue delay so that it can meet its own notification duties.</p>
 
-<h2 id="contact">Contact and grievances</h2>
-<p>For questions, requests or grievances about personal data, contact us at <a href="mailto:{{ settings.email }}">{{ settings.email }}</a> or {{ settings.phone }}. We aim to acknowledge requests within five working days.{% if settings.address %} Postal address: {{ settings.address }}.{% endif %}</p>
+<h2 id="ai">10. Automated decisions and AI</h2>
+<p>We do not currently use automated decision-making or profiling that produces legal or similarly significant effects on individuals. If this changes, we will update this Policy and, where required by law, inform affected individuals and provide a way to request human review. We do not use Customer Data to train AI models made available to other customers, unless the Customer has agreed in writing.</p>
+
+<h2 id="rights">11. Your rights</h2>
+<h3>11.1 Rights under the DPDP Act (India)</h3>
+<p>If your personal data is processed in India, or in connection with offering goods or services to you in India, you have the right to:</p>
+<ol>
+  <li><strong>Access information:</strong> a summary of the personal data we process and the processing activities, the identities of the Data Fiduciaries and Data Processors with whom it has been shared, and a description of the data shared.</li>
+  <li><strong>Correction, completion, updating and erasure:</strong> to correct inaccurate or misleading data, complete incomplete data, update data, and erase data that is no longer needed, unless the law requires us to retain it.</li>
+  <li><strong>Grievance redressal:</strong> to raise a complaint with us and receive a response (<a href="#grievances">Section 15</a>).</li>
+  <li><strong>Nominate:</strong> to nominate another individual to exercise your rights if you die or become incapacitated.</li>
+  <li><strong>Withdraw consent:</strong> at any time, as described in <a href="#consent">Section 4.2</a>.</li>
+</ol>
+<p>You also have duties under the DPDP Act. These include not impersonating another person, not suppressing material information, not filing false or frivolous complaints, and giving only verifiably authentic information when you ask for correction or erasure.</p>
+<h3>11.2 Rights under other laws</h3>
+<ul>
+  <li><strong>EU and UK GDPR:</strong> to be informed; access; rectification; erasure; restriction; data portability; object (including to direct marketing and to processing based on legitimate interests); withdraw consent; not to be subject to solely automated decisions; and complain to a supervisory authority.</li>
+  <li><strong>CCPA/CPRA and other US state laws:</strong> to know and access; delete; correct; opt out of sale, sharing, targeted advertising and profiling; limit use of sensitive personal information; appeal a refusal; and not to be discriminated against for exercising rights. See <a href="#us">Section 12.1</a>.</li>
+  <li><strong>Saudi Arabia, UAE (including DIFC and ADGM), Qatar, Bahrain and Oman:</strong> the rights given under each country's data protection law, such as to be informed, access, correction, erasure or destruction, restriction, objection, portability and withdrawal of consent.</li>
+  <li><strong>Singapore, Malaysia, Taiwan and Australia:</strong> access, correction, withdrawal of consent and the other rights each law provides, including the right to complain to the local regulator.</li>
+</ul>
+<h3 id="exercise">11.3 How to exercise your rights</h3>
+<p>For any inquiry, grievance or request about the processing of your personal data or the exercise of your rights, contact Avardian's Data Protection Officer at {{ mail }}.</p>
+<ul>
+  <li><strong>Response time.</strong> We aim to respond within 30 days. Where the law sets a different period, we follow it. In India, a response will not take longer than 90 days. Where the law permits, we may extend the period for complex requests or high volumes, and we will tell you of the extension and the reasons within the original period.</li>
+  <li><strong>Verification.</strong> We will verify your identity before acting, using information we already hold where possible. An authorised agent may act for you if you give them written permission, and we may ask you to confirm it with us directly.</li>
+  <li><strong>Fees and refusals.</strong> We do not charge a fee unless the law allows us to for manifestly unfounded or excessive requests. We may refuse or limit a request where the law allows, for example to protect the rights of others, legal privilege or the security of our systems. If we refuse, we will tell you why. Where the law gives a right of appeal (for example in some US states), you may appeal by replying to our decision.</li>
+  <li><strong>Customer Data.</strong> If we process your data only as a Data Processor for a Customer, we will forward your request to that Customer and support them in responding.</li>
+</ul>
+
+<h2 id="regions">12. Information for specific regions</h2>
+<p>These sections supplement the rest of this Policy. Where a law applies only to people in a particular place, the section for that place applies to you in addition to the general sections. In case of conflict, we follow the law that gives you greater protection.</p>
+<h3 id="us">12.1 US residents</h3>
+<p>This section is our notice at collection under the CCPA/CPRA for residents of California and other US states with privacy laws. It does not apply to Customer Data that we process as a service provider, which is covered by the Customer's notice. In the last 12 months we collected the following categories of personal information, for the purposes in <a href="#purposes">Section 4</a>, from the sources in <a href="#collect">Section 3</a>, and we keep each category for the periods in <a href="#retention">Section 8</a>.</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th scope="col">CCPA category</th><th scope="col">Examples</th><th scope="col">Disclosed for a business purpose to</th></tr></thead>
+  <tbody>
+    <tr><td>Identifiers</td><td>Name, business email, phone, address, IP address, device identifiers, account name</td><td>Group companies, service providers, partners, auditors, authorities</td></tr>
+    <tr><td>Customer records and commercial information</td><td>Billing details, purchase and subscription history</td><td>Group companies, payment and accounting service providers, authorities</td></tr>
+    <tr><td>Internet and network activity</td><td>Pages viewed, usage and log data, product telemetry</td><td>Hosting, analytics and security service providers</td></tr>
+    <tr><td>Professional and employment information; education</td><td>Job title, employer, CV, work history (applicants)</td><td>Recruitment and background verification providers</td></tr>
+    <tr><td>Audio, visual and similar information</td><td>Call recordings (with notice), CCTV footage</td><td>Service providers, authorities where required</td></tr>
+    <tr><td>Approximate location</td><td>Country or city inferred from IP address</td><td>Analytics and security service providers</td></tr>
+    <tr><td>Inferences</td><td>Preferences and interests drawn from marketing activity</td><td>Marketing service providers</td></tr>
+    <tr><td>Sensitive personal information (limited)</td><td>Account log-in credentials; for applicants only, government ID and background check data</td><td>Service providers acting on our behalf</td></tr>
+  </tbody>
+</table></div>
+<p>We use sensitive personal information only to provide the services reasonably expected, to secure our systems and for legal compliance. We do not use it to infer characteristics about you.</p>
+<p><strong>Sale, sharing and targeted advertising.</strong> We do not sell personal information and we do not share it for cross-context behavioural advertising. We do not knowingly sell or share the personal information of anyone under 16. Because we do not sell or share, we do not offer a "Do Not Sell or Share" link, but we honour Global Privacy Control signals as an opt-out request where the law requires. California residents may also ask which categories of personal information we have disclosed to third parties for their direct marketing. We make no such disclosures. Residents of Nevada may submit a request to opt out of the sale of covered information. We do not sell it.</p>
+<p><strong>Your US privacy rights.</strong> Subject to the law that applies to you, you may ask us to tell you what we collect, use and disclose; give you a copy of your data; delete or correct it; and stop any sale, sharing, targeted advertising or profiling. You may appeal a refusal. We will not discriminate against you for exercising your rights. To make a request or an appeal, use the methods in <a href="#exercise">Section 11.3</a>. We confirm receipt within 10 business days and respond within 45 days, extendable once by 45 days.</p>
+<p><strong>Service provider status and de-identified data.</strong> When we act as a service provider, contractor or processor, we use Customer Data only for the business purposes in our contract and do not sell it or retain, use or disclose it outside our direct business relationship with the Customer. Where we hold de-identified data, we take reasonable measures to keep it de-identified, we commit not to re-identify it, and we require recipients to do the same.</p>
+<h3>12.2 EEA and UK residents</h3>
+<ul>
+  <li><strong>Who is responsible.</strong> For the activities in <a href="#roles">Section 2</a> where we act as Controller, the Avardian entity that decides how and why your data is used is the controller. Our contact details are in <a href="#grievances">Section 15</a>. Where the law requires us to appoint a representative in the EU or the UK, we do so, and their details are also in Section 15.</li>
+  <li><strong>Legal bases.</strong> <a href="#purposes">Section 4.1</a> lists the bases we use. Where we rely on legitimate interests, these are keeping our networks and information systems secure, preventing fraud, direct marketing to business contacts, and managing our business relationships. You can object to processing based on legitimate interests at any time, and to direct marketing without giving a reason.</li>
+  <li><strong>Special category data.</strong> We do not intentionally process special category data (<a href="#collect">Section 3</a>).</li>
+  <li><strong>Transfers.</strong> <a href="#transfers">Section 7</a> explains how we protect personal data that leaves the EEA or the UK.</li>
+  <li><strong>Your regulator.</strong> You have the right to complain to the data protection authority in the country where you live or work, or where the issue arose. In the UK this is the Information Commissioner's Office, and in the EU it is the supervisory authority of the relevant Member State. You do not have to use our process before approaching a regulator.</li>
+</ul>
+<h3>12.3 Middle East</h3>
+<ul>
+  <li><strong>Saudi Arabia.</strong> We make this Policy available before we collect personal data, and we limit collection to what is necessary for the stated purpose. We transfer personal data outside the Kingdom only as the Personal Data Protection Law and the transfer regulation allow (<a href="#transfers">Section 7</a>). You may complain to the Saudi Data and AI Authority (SDAIA).</li>
+  <li><strong>United Arab Emirates.</strong> Onshore UAE is governed by the UAE Personal Data Protection Law. Entities in the Dubai International Financial Centre are governed by the DIFC Data Protection Law, and those in the Abu Dhabi Global Market by the ADGM Data Protection Regulations. You may complain to the competent authority in the UAE, the DIFC Commissioner of Data Protection or the ADGM Office of Data Protection, as applicable.</li>
+  <li><strong>Qatar, Bahrain, Oman and other Gulf countries.</strong> We follow the data protection law of each country in which we operate or serve Customers. You may complain to the competent national authority.</li>
+</ul>
+<h3>12.4 Other countries</h3>
+<p>Where the laws of Singapore, Malaysia, Taiwan, Australia or another country apply to your personal data, we honour the rights described in <a href="#rights">Section 11.2</a>. You may also complain to the local regulator, such as the Personal Data Protection Commission (Singapore), the Personal Data Protection Commissioner (Malaysia) or the Office of the Australian Information Commissioner.</p>
+
+<h2 id="children">13. Children</h2>
+<p>Our Website, products and services are meant for businesses and professionals and are not directed at children. Under the DPDP Act a child is anyone under 18 years of age. Other laws set different ages, for example 13 under US COPPA and between 13 and 16 under the GDPR, and we apply the age that the applicable law sets.</p>
+<p>We do not knowingly collect personal data of children without the verifiable consent of a parent or lawful guardian, as the DPDP Act and DPDP Rules require. We do not track, monitor the behaviour of or target advertising at children. If we learn that we have collected a child's data without proper permission, we will delete it promptly. If you believe this has happened, please contact us.</p>
+
+<h2 id="changes">14. Changes to this Policy</h2>
+<p>We may update this Policy from time to time to reflect changes in law, our services or our practices. The "Last updated" date at the top shows when it was last revised. Where changes are significant, we will tell you by email or a prominent notice on our Website before they take effect and, where required, ask for fresh consent.</p>
+
+<h2 id="grievances">15. Grievances and contact details</h2>
+<p>For any question, request or complaint about this Policy or your personal data, contact us:</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th scope="col">Contact</th><th scope="col">Details</th></tr></thead>
+  <tbody>
+    <tr><td>Company</td><td>{{ org }}</td></tr>
+    <tr><td>Data Protection Officer and Grievance contact</td><td>{{ mail }}</td></tr>
+  </tbody>
+</table></div>
+<h3>How we handle grievances</h3>
+<p>We will acknowledge your grievance within 7 working days. We will resolve it as soon as possible, aiming for 30 days, and in any case within the time the law requires. In India this will not exceed 90 days from receipt. In the UK we will acknowledge a complaint within 30 days and respond without undue delay.</p>
+<p>If you are not satisfied with our response, or your complaint remains unresolved within these timelines, you may complain to the Data Protection Authority that applies to you. In India this is the Data Protection Board, and the DPDP Act requires you to use our grievance process first. In the EU, the UK, the Middle East or another country, it is your local data protection authority (see <a href="#regions">Section 12</a>). US residents may contact their state Attorney General.</p>

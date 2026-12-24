@@ -10,7 +10,7 @@ layout: base.njk
     {%- for s in toc %}<a href="#{{ s.id }}">{{ s.label }}</a>{% endfor %}
   </nav>
   <article class="prose">
-    <p class="legal-note">{{ icon("info") }}<span>Last updated {{ updated }}. Questions about this page? Email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>.</span></p>
+    <p class="legal-note">{{ icon("info") }}<span>Last updated {{ updated }}.{% if effective %} Effective {{ effective }}.{% elif effectiveTbc %} Effective date <mark class="tbc">{{ effectiveTbc }}</mark>.{% endif %} Questions about this page? Email <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>.</span></p>
     {{ content | safe }}
   </article>
 </div>

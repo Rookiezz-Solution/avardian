@@ -1,12 +1,11 @@
 ---
 layout: base.njk
 title: DPDP Readiness Self-Assessment
-description: Check your organisation's readiness for India's Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 in about five minutes. Free, private and instant.
+description: Ten questions on the DPDP Act obligations that carry the most regulatory risk. Get a readiness score out of 10 and a short list of priority gaps in about three minutes. Free and private.
 pageScripts: ["/assets/js/dpdp.js"]
 ---
 {% from "icons.njk" import icon %}
-{% set qTotal = dpdp.areas | questionCount %}
-{% set crumbs = [{label:"DPDP self-assessment"}] %}{% set heroIcon = "scale" %}{% set eyebrow = "Free self-assessment" %}{% set heroTitle = "How ready are you for India's DPDP Act?" %}
+{% set crumbs = [{label:"DPDP self-assessment"}] %}{% set heroIcon = "scale" %}{% set eyebrow = "Free self-assessment" %}{% set heroTitle = dpdp.heading %}
 {% set heroText = dpdp.intro %}{% set heroBg = "/assets/img/stock/bg-grc.webp" %}{% include "parts/page-hero.njk" %}
 
 <section class="sec" id="assessment">
@@ -14,17 +13,19 @@ pageScripts: ["/assets/js/dpdp.js"]
     {#- Start screen -#}
     <div class="assess-start assess-card reveal" id="assess-start">
       <div>
-        <p class="area-tag">{{ qTotal }} questions · {{ dpdp.areas.length }} areas · about 5 minutes</p>
+        <ul class="q-meta">{% for m in dpdp.meta %}<li>{{ icon(["file","clock","lock"][loop.index0] or "check") }}{{ m }}</li>{% endfor %}</ul>
         <h2>What you'll get</h2>
-        <ul class="assess-facts" style="margin:1rem 0 1.6rem">
-          <li>{{ icon("target") }}<span>A readiness score and a rating for each area of the Act</span></li>
-          <li>{{ icon("check") }}<span>A prioritised list of next steps, with the relevant section of the Act</span></li>
+        <ul class="assess-facts" style="margin:1rem 0 1.4rem">
+          <li>{{ icon("target") }}<span>A readiness score out of 10 and a rating of where you stand</span></li>
+          <li>{{ icon("check") }}<span>A short list of priority gaps, each with a practical next step</span></li>
           <li>{{ icon("lock") }}<span>Your answers stay in your browser. Nothing is sent unless you choose to share your results with us</span></li>
         </ul>
-        <div class="actions" style="margin-top:0">
-          <button type="button" class="btn btn-primary btn-shine" id="assess-begin">Start the assessment {{ icon("arrow") }}</button>
+        <p class="q-instruction">{{ icon("info") }}<span>{{ dpdp.instruction }}</span></p>
+        <div class="actions" style="margin-top:1.4rem">
+          <button type="button" class="btn btn-primary btn-shine" id="assess-begin">Start assessment {{ icon("arrow") }}</button>
           <button type="button" class="btn btn-outline" id="assess-resume" hidden>{{ icon("refresh") }} Resume where you left off</button>
         </div>
+        <noscript><p class="legal-note" style="margin-top:1.4rem">The self-assessment needs JavaScript. You can also <a href="/contact/">contact us</a> for a readiness review.</p></noscript>
       </div>
       <div>
         <h3 style="margin-bottom:.8rem">Key facts</h3>
@@ -32,74 +33,48 @@ pageScripts: ["/assets/js/dpdp.js"]
       </div>
     </div>
 
-    {#- Questions: works as one long form without JavaScript; with it, one area at a time -#}
-    <form class="assess" id="assess" hidden novalidate>
-      <aside class="assess-side" aria-label="Progress">
-        <div class="assess-meter"><small>Progress</small><b><span id="assess-count">0</span> / {{ qTotal }}</b><div class="meter"><i id="assess-bar"></i></div><small>answered</small></div>
-        <ol class="assess-areas">
-          {%- for a in dpdp.areas %}
-          <li data-area-nav="{{ loop.index0 }}"><button type="button"><span class="st">{{ loop.index }}</span>{{ a.title }}</button></li>
+    {#- One question at a time -#}
+    <div class="assess-card q-card" id="assess" hidden>
+      <div class="q-progress" aria-hidden="true"><i id="q-bar"></i></div>
+      <div class="q-step"><span class="area-tag" id="q-domain"></span><span id="q-count" aria-live="polite"></span></div>
+      <fieldset class="q-field">
+        <legend><h2 id="q-text" tabindex="-1"></h2></legend>
+        <div class="q-opts" id="q-opts">
+          {%- for o in dpdp.options %}
+          <label class="q-opt"><input type="radio" name="q-answer" value="{{ o.value }}"><span class="q-radio" aria-hidden="true"></span><span><b>{{ o.label }}</b><small>{{ o.text }}</small></span></label>
           {%- endfor %}
-        </ol>
-      </aside>
-      <div class="assess-card">
-        {%- for a in dpdp.areas | withOffsets %}
-        {%- set ai = loop.index0 %}
-        <section class="assess-area" data-area="{{ ai }}" data-id="{{ a.id }}" aria-labelledby="area-{{ a.id }}">
-          <p class="area-tag">Area {{ loop.index }} of {{ dpdp.areas.length }}</p>
-          <h2 id="area-{{ a.id }}" tabindex="-1">{{ a.title }}</h2>
-          <p class="area-intro">{{ a.intro }}</p>
-          {%- for q in a.questions %}
-          <fieldset class="aq">
-            <legend><span class="n">{{ (a.start + loop.index) | pad2 }}</span><span>{{ q.q }}</span></legend>
-            <p class="hint">DPDP reference<span class="ref">{{ q.ref }}</span></p>
-            <div class="opts" role="radiogroup" aria-label="Your answer">
-              {%- set nm = a.id ~ "-" ~ loop.index0 %}
-              <label class="opt"><input type="radio" name="{{ nm }}" value="yes"><span>Yes</span></label>
-              <label class="opt"><input type="radio" name="{{ nm }}" value="partly"><span>Partly</span></label>
-              <label class="opt"><input type="radio" name="{{ nm }}" value="no"><span>No</span></label>
-              <label class="opt"><input type="radio" name="{{ nm }}" value="unsure"><span>Not sure</span></label>
-              {%- if q.na %}<label class="opt"><input type="radio" name="{{ nm }}" value="na"><span>Not applicable</span></label>{% endif %}
-            </div>
-          </fieldset>
-          {%- endfor %}
-        </section>
-        {%- endfor %}
-        <p class="field-error" id="assess-error" hidden>Please answer every question in this area, or choose "Not sure".</p>
-        <div class="assess-nav">
-          <button type="button" class="btn btn-outline" id="assess-prev">{{ icon("back") }} Back</button>
-          <button type="button" class="btn btn-primary" id="assess-next">Next area {{ icon("arrow") }}</button>
         </div>
+      </fieldset>
+      <div class="assess-nav">
+        <button type="button" class="btn btn-outline" id="assess-prev">{{ icon("back") }} Back</button>
+        <span class="q-hint">Choosing an answer moves you on.</span>
+        <button type="button" class="btn btn-primary" id="assess-next" disabled>Next {{ icon("arrow") }}</button>
       </div>
-    </form>
+    </div>
 
     {#- Results -#}
     <div class="assess-card" id="assess-results" hidden tabindex="-1">
       <div class="result-head">
-        <div class="score-ring" id="score-ring"><span><b id="score-num">0</b><small>out of 100</small></span></div>
+        <div class="score-ring" id="score-ring"><span><b id="score-num">0</b><small>out of 10</small></span></div>
         <div>
-          <p class="area-tag">Your DPDP readiness</p>
+          <p class="area-tag">Your DPDP readiness score</p>
           <h2 id="result-title">Results</h2>
+          <div class="q-meter" id="q-meter" role="img"></div>
           <p><span class="band" id="result-band"></span></p>
           <p id="result-text" style="margin-top:.8rem"></p>
-          <p id="result-unsure" class="area-intro" style="margin:.6rem 0 0"></p>
         </div>
       </div>
-      <h3 style="margin-top:2.4rem">Readiness by area</h3>
-      <ul class="area-bars" id="area-bars"></ul>
-      <h3>Your priority next steps</h3>
+      <h3 style="margin-top:2.4rem" id="gaps-title">Priority gaps</h3>
       <ol class="recs" id="recs" style="margin-top:1rem"></ol>
-      <button type="button" class="btn btn-outline btn-sm" id="recs-more" hidden style="margin-top:1rem"></button>
+      <p class="q-ok" id="q-ok" hidden></p>
       <div class="result-actions">
-        <button type="button" class="btn btn-primary btn-shine" id="share-results">Discuss my results with Avardian {{ icon("arrow") }}</button>
+        <button type="button" class="btn btn-primary btn-shine" id="share-results">Discuss these results with us {{ icon("arrow") }}</button>
+        <a class="btn btn-outline" id="email-results" href="mailto:{{ settings.email }}">{{ icon("mail") }} Email my results</a>
         <button type="button" class="btn btn-outline" id="print-results">{{ icon("printer") }} Print or save as PDF</button>
-        <button type="button" class="btn btn-outline" id="edit-answers">{{ icon("back") }} Review answers</button>
-        <button type="button" class="btn btn-outline" id="restart">{{ icon("refresh") }} Start again</button>
+        <button type="button" class="btn btn-outline" id="restart">{{ icon("refresh") }} Retake assessment</button>
       </div>
       <p class="legal-note" style="margin-top:2rem">{{ icon("alert") }}<span>{{ dpdp.disclaimer }}</span></p>
     </div>
-
-    <p class="legal-note reveal" id="assess-disclaimer" style="margin-top:2rem">{{ icon("alert") }}<span>{{ dpdp.disclaimer }}</span></p>
   </div>
 </section>
 
@@ -115,4 +90,4 @@ pageScripts: ["/assets/js/dpdp.js"]
     </div>
   </div>
 </section>
-<script type="application/json" id="dpdp-data">{{ { areas: dpdp.areas, bands: dpdp.bands } | jsonScript | safe }}</script>
+<script type="application/json" id="dpdp-data">{{ { questions: dpdp.questions, options: dpdp.options, bands: dpdp.bands, email: settings.email } | jsonScript | safe }}</script>

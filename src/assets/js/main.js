@@ -24,13 +24,30 @@
 
   /* ---------- Google Analytics: consent + events ---------- */
   const banner = one('#consent');
-  if (banner && !localStorage.getItem('av-consent')) banner.hidden = false;
-  all('[data-consent]').forEach(b => b.addEventListener('click', () => {
-    const v = b.dataset.consent;
-    localStorage.setItem('av-consent', v);
-    window.gtag && gtag('consent', 'update', { analytics_storage: v });
+  const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private mode */ } };
+  const stored = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  // A Global Privacy Control signal counts as an opt-out: no banner, nothing optional set
+  if (!stored('av-consent') && navigator.globalPrivacyControl) { store('av-consent', 'denied'); store('av-functional', 'denied'); }
+  if (banner && !stored('av-consent')) banner.hidden = false;
+  const cats = banner && one('.cs-cats', banner), choose = banner && one('[data-consent-choose]', banner);
+  const decide = (analytics, functional) => {
+    store('av-consent', analytics); store('av-functional', functional);
+    if (functional !== 'granted') store('av-news-seen', null);
+    window.gtag && gtag('consent', 'update', { analytics_storage: analytics });
     banner.hidden = true;
-  }));
+    if (cats) { cats.hidden = true; choose.textContent = 'Choose'; choose.setAttribute('aria-expanded', 'false'); }
+  };
+  all('[data-consent]').forEach(b => b.addEventListener('click', () => decide(b.dataset.consent, b.dataset.consent)));
+  choose?.addEventListener('click', () => {
+    if (cats.hidden) {
+      cats.hidden = false; choose.textContent = 'Save choices'; choose.setAttribute('aria-expanded', 'true');
+      one('[name=functional]', cats).checked = stored('av-functional') === 'granted';
+      one('[name=analytics]', cats).checked = stored('av-consent') === 'granted';
+      one('[name=functional]', cats).focus();
+    } else {
+      decide(one('[name=analytics]', cats).checked ? 'granted' : 'denied', one('[name=functional]', cats).checked ? 'granted' : 'denied');
+    }
+  });
   const track = (name, params) => window.gtag && gtag('event', name, params);
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-track]');

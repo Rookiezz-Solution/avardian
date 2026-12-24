@@ -10,7 +10,7 @@ permalink: /404.html
   <p><a class="btn btn-primary" href="/">Go to homepage</a> <a class="btn btn-outline" href="/services/">View services</a></p>
   <h2 style="margin-top:3rem">Popular pages</h2>
   <div class="mini-cards">
-    {% for l in [{u:"/dpdp-assessment/",t:"DPDP self-assessment",d:"A free 5-minute readiness check against the DPDP Act.",i:"scale"},{u:"/grc/",t:"GRC & Standards",d:"ISO 27001, PCI DSS, SOC 2 and other certification readiness.",i:"check"},{u:"/news/",t:"News & updates",d:"Advisories, insights and company news.",i:"file"},{u:"/contact/",t:"Contact",d:"Tell us what you need and we'll reply within one working day.",i:"mail"}] %}
+    {% for l in [{u:"/dpdp-assessment/",t:"DPDP self-assessment",d:"A free 3-minute readiness check against the DPDP Act.",i:"scale"},{u:"/grc/",t:"GRC & Standards",d:"ISO 27001, PCI DSS, SOC 2 and other certification readiness.",i:"check"},{u:"/news/",t:"News & updates",d:"Advisories, insights and company news.",i:"file"},{u:"/contact/",t:"Contact",d:"Tell us what you need and we'll reply within one working day.",i:"mail"}] %}
     <a class="mini-card" href="{{ l.u }}"><span class="icon-box">{{ icon(l.i) }}</span><span><b>{{ l.t }}</b><small>{{ l.d }}</small></span>{{ icon("arrow") }}</a>
     {% endfor %}
   </div>

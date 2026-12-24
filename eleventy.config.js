@@ -2,14 +2,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.addPassthroughCopy("src/favicon.svg");
+  eleventyConfig.addPassthroughCopy("src/favicon-32.png");
+  eleventyConfig.addPassthroughCopy("src/apple-touch-icon.png");
   eleventyConfig.addFilter("date", (d) =>
     new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
   );
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString());
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
-  // DPDP assessment: total questions, and each area's first question number
-  eleventyConfig.addFilter("questionCount", (areas) => areas.reduce((n, a) => n + a.questions.length, 0));
-  eleventyConfig.addFilter("withOffsets", (areas) => { let n = 0; return areas.map((a) => { const o = { ...a, start: n }; n += a.questions.length; return o; }); });
+  // Look up one item in a list by a field value (Nunjucks selectattr cannot compare values)
   eleventyConfig.addFilter("findBy", (list, key, value) => (list || []).find((x) => x && x[key] === value));
   // Position of item i of n around a circle, as percentage offsets from the centre (first item at the top)
   eleventyConfig.addFilter("orbitPos", (i, n, rx = 40, ry = rx) => { const a = (-90 + (360 / n) * i) * Math.PI / 180; return { x: +(Math.cos(a) * rx).toFixed(2), y: +(Math.sin(a) * ry).toFixed(2) }; });
@@ -18,7 +18,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("jsonScript", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
   // Services keyed by id, for the chat assistant
   eleventyConfig.addFilter("serviceMap", (items) =>
-    Object.fromEntries((items || []).map((s) => [s.id, { title: s.title, summary: s.summary, url: `/services/${s.id}/` }])));
+    Object.fromEntries((items || []).filter((s) => !s.comingSoon).map((s) => [s.id, { title: s.title, summary: s.summary, url: `/services/${s.id}/` }])));
   // Social profile links for schema.org sameAs (WhatsApp is a chat link, not a profile)
   eleventyConfig.addFilter("profileUrls", (socials) =>
     (socials || []).filter((s) => s.url && s.platform !== "whatsapp").map((s) => s.url));
@@ -30,6 +30,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("fileExt", (f) => (String(f || "").split("?")[0].match(/\.([a-z0-9]+)$/i) || [, "file"])[1].toLowerCase());
   eleventyConfig.addFilter("readingTime", (html) => Math.max(1, Math.round(String(html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 200)));
   eleventyConfig.addFilter("isExternal", (u) => /^https?:\/\//.test(String(u || "")));
+  // Services marked "coming soon" in the CMS show in menus and lists, but get no page, form option or chat answer yet
+  eleventyConfig.addFilter("liveOnly", (items) => (items || []).filter((s) => !s.comingSoon));
   eleventyConfig.addFilter("serviceTags", (items) => [...new Set((items || []).flatMap((s) => s.tags || []))]);
   eleventyConfig.addFilter("exceptUrl", (items, url) => (items || []).filter((p) => p.url !== url));
   eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);

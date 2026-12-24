@@ -187,8 +187,8 @@
         "label": "Assurance reports",
         "items": [
           {
-            "name": "SOC 1",
-            "text": "A report on controls relevant to customers' financial reporting, issued by an independent auditor."
+            "name": "SOC 1 Type I & II",
+            "text": "A report on controls relevant to customers' financial reporting, issued by an independent auditor. Type I covers design at a point in time; Type II covers operation over a period."
           },
           {
             "name": "SOC 2 Type I & II",

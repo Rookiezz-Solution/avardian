@@ -12,7 +12,18 @@ media_folder: src/assets/uploads
 public_folder: /assets/uploads
 site_url: https://rookiezz-solution.github.io/avardian/
 display_url: https://rookiezz-solution.github.io/avardian/
-logo_url: https://rookiezz-solution.github.io/avardian/assets/img/logo.svg
+# Branding (temporary console: the plan is to move content management to Supabase later)
+app_title: Avardian Console
+logo:
+  src: ../assets/img/brand/avardian-mark.svg
+  show_in_header: true
+theme:
+  colors:
+    accent: '#2563EB'
+    neutral: '#191970'
+    background: '#0F1338'
+  border_radius: 8
+logout_redirect_url: https://rookiezz-solution.github.io/avardian/
 
 collections:
   # ---------- NEWS & UPDATES ----------
@@ -52,7 +63,7 @@ collections:
         summary: "{{fields.label}}"
         fields:
           - { label: Link text, name: label, widget: string }
-          - { label: URL (a page on this site such as /services/ or a full https:// link), name: url, widget: string }
+          - { label: "URL (a page on this site such as /services/ or a full https:// link)", name: url, widget: string }
           - { label: Short description, name: description, widget: string, required: false }
       - { label: External link button (optional), name: externalUrl, widget: string, required: false, hint: "For example a news article, event registration or video." }
       - { label: External button text, name: externalLabel, widget: string, required: false }
@@ -74,6 +85,7 @@ collections:
               - { label: Small label above heading, name: eyebrow, widget: string }
               - { label: Heading line 1, name: title, widget: string }
               - { label: Heading line 2 (gradient), name: titleAccent, widget: string }
+              - { label: "Rotating line 2 phrases (optional; each one slides in turn, add as many as you like)", name: rotatingAccents, widget: list, required: false }
               - { label: Sub-heading, name: subtitle, widget: text }
               - { label: Primary button, name: primaryCta, widget: object, fields: [ { label: Label, name: label, widget: string }, { label: Link, name: url, widget: string } ] }
               - { label: Secondary button, name: secondaryCta, widget: object, fields: [ { label: Label, name: label, widget: string }, { label: Link, name: url, widget: string } ] }
@@ -83,7 +95,7 @@ collections:
           - label: Pillars
             name: pillars
             widget: list
-            fields: [ { label: Bold text, name: value, widget: string }, { label: Text, name: label, widget: string }, { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend] } ]
+            fields: [ { label: Bold text, name: value, widget: string }, { label: Text, name: label, widget: string }, { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend, atom] } ]
           - label: Sectors section
             name: sectors
             widget: object
@@ -150,14 +162,15 @@ collections:
             fields:
               - { label: Title, name: title, widget: string }
               - { label: Short label (service orbit), name: short, widget: string, required: false }
-              - { label: Anchor ID (lowercase, no spaces), name: id, widget: string, pattern: ['^[a-z0-9-]+$', "Lowercase letters, numbers and dashes only"] }
+              - { label: "Anchor ID (lowercase, no spaces)", name: id, widget: string, pattern: ['^[a-z0-9-]+$', "Lowercase letters, numbers and dashes only"] }
               - { label: Icon, name: icon, widget: select, options: [shield, target, cloud, alert, check, users, crown, eye, cpu, lock, grad, bank, card, factory, truck, heart, flask, compass, layers, trend] }
+              - { label: "Coming soon (shows in menus and lists with a badge, but gets no page, form option or chat answer yet)", name: comingSoon, widget: boolean, required: false, default: false }
               - { label: Badge (optional), name: badge, widget: string, required: false }
               - { label: Filter tags (Services page), name: tags, widget: list, required: false, field: { label: Tag, name: tag, widget: string } }
               - { label: Photo, name: image, widget: image, required: false }
               - { label: Photo description (for screen readers), name: imageAlt, widget: string, required: false }
               - { label: Summary, name: summary, widget: text }
-              - { label: Features, name: features, widget: list, field: { label: Feature, name: feature, widget: string } }
+              - { label: Features, name: features, widget: list, required: false, field: { label: Feature, name: feature, widget: string } }
               - { label: Extra detail (optional), name: body, widget: markdown, required: false }
               - { label: "Who it's for", name: audience, widget: list, required: false, field: { label: Item, name: item, widget: string } }
               - { label: Outcomes, name: outcomes, widget: list, required: false, summary: "{{fields.title}}", fields: [ { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
@@ -203,7 +216,7 @@ collections:
                   - { label: Name, name: name, widget: string }
                   - { label: Common challenges, name: challenges, widget: list, field: { label: Challenge, name: c, widget: string } }
                   - { label: Frameworks that often apply, name: frameworks, widget: list, field: { label: Framework, name: f, widget: string } }
-                  - { label: Service IDs (e.g. grc, soc, leadership), name: services, widget: list, field: { label: Service ID, name: id, widget: string } }
+                  - { label: "Service IDs (e.g. grc, soc, leadership)", name: services, widget: list, field: { label: Service ID, name: id, widget: string } }
           - label: GRC page
             name: grc
             widget: object
@@ -244,38 +257,37 @@ collections:
             summary: "{{fields.need}}"
             fields:
               - { label: Need, name: need, widget: string }
-              - { label: Service IDs (e.g. grc, soc, leadership), name: services, widget: list, field: { label: Service ID, name: id, widget: string } }
+              - { label: "Service IDs (e.g. grc, soc, leadership)", name: services, widget: list, field: { label: Service ID, name: id, widget: string } }
 
       - name: dpdp
         label: "DPDP self-assessment"
         file: src/_data/dpdp.json
         fields:
           - { label: Title, name: title, widget: string }
+          - { label: Page heading, name: heading, widget: string }
           - { label: Intro, name: intro, widget: text }
-          - { label: Disclaimer, name: disclaimer, widget: text }
+          - { label: Facts under the intro (e.g. 10 questions), name: meta, widget: list, field: { label: Item, name: item, widget: string } }
+          - { label: Instruction before starting, name: instruction, widget: text }
           - { label: Key facts, name: facts, widget: list, field: { label: Fact, name: fact, widget: text } }
-          - label: Score bands
+          - label: Answer options
+            name: options
+            widget: list
+            summary: "{{fields.label}} ({{fields.value}})"
+            fields: [ { label: Label, name: label, widget: string }, { label: Description, name: text, widget: string }, { label: Points (0 to 1), name: value, widget: number, value_type: float, min: 0, max: 1, step: 0.5 } ]
+          - label: Score bands (highest first)
             name: bands
             widget: list
             summary: "{{fields.label}} (from {{fields.min}})"
-            fields: [ { label: Minimum score, name: min, widget: number, value_type: int }, { label: Style, name: id, widget: select, options: [adv, dev, early] }, { label: Label, name: label, widget: string }, { label: Text, name: text, widget: text } ]
-          - label: Areas
-            name: areas
+            fields: [ { label: Minimum score out of 10, name: min, widget: number, value_type: float, step: 0.5 }, { label: Colour, name: id, widget: select, options: [ { label: Green, value: adv }, { label: Blue, value: prog }, { label: Amber, value: dev }, { label: Red, value: early } ] }, { label: Label, name: label, widget: string }, { label: Text, name: text, widget: text } ]
+          - label: Questions
+            name: questions
             widget: list
-            summary: "{{fields.title}}"
+            summary: "{{fields.domain}}"
             fields:
-              - { label: ID (lowercase, no spaces; changing it resets saved answers), name: id, widget: string }
-              - { label: Title, name: title, widget: string }
-              - { label: Intro, name: intro, widget: string }
-              - label: Questions
-                name: questions
-                widget: list
-                summary: "{{fields.q}}"
-                fields:
-                  - { label: Question, name: q, widget: text }
-                  - { label: DPDP reference, name: ref, widget: string }
-                  - { label: Recommendation if not in place, name: rec, widget: text }
-                  - { label: Allow "Not applicable", name: na, widget: boolean, default: false, required: false }
+              - { label: Area, name: domain, widget: string }
+              - { label: Question, name: question, widget: text }
+              - { label: Recommended fix if not fully in place, name: fix, widget: text }
+          - { label: Disclaimer, name: disclaimer, widget: text }
 
       - name: chatbot
         label: "Chat assistant"
@@ -302,19 +314,19 @@ collections:
               - { label: Follow-up suggestions (topic IDs), name: next, widget: list, required: false, field: { label: Topic ID, name: id, widget: string } }
 
       - name: clients
-        label: "Partnerships & Clients (footer)"
+        label: "Partners (logo carousel above the footer)"
         file: src/_data/clients.json
         fields:
           - { label: Heading, name: title, widget: string }
           - { label: Intro, name: intro, widget: string, required: false }
-          - label: Clients and partners (the section is hidden while this list is empty)
+          - label: Partners (add as many as you like; the row slides with arrows once there are more than fit, and is hidden while empty)
             name: items
             widget: list
             required: false
             summary: "{{fields.name}}"
             fields:
               - { label: Name, name: name, widget: string }
-              - { label: Logo (SVG or PNG, transparent background works best), name: logo, widget: image, required: false }
+              - { label: "Logo (SVG or PNG, transparent background works best)", name: logo, widget: image, required: false }
               - { label: Type, name: type, widget: select, options: [Client, Partner, Technology partner, Academic partner, MSSP partner], required: false }
               - { label: Website, name: url, widget: string, required: false }
 
@@ -348,11 +360,16 @@ collections:
               - { label: Platform, name: platform, widget: select, options: [linkedin, instagram, facebook, whatsapp, x, youtube] }
               - { label: Label, name: label, widget: string }
               - { label: URL, name: url, widget: string, required: false }
-          - label: Promo bar above the header
-            name: topbar
+          - label: News mascot (bottom-left helper whose board shows the latest News & Updates posts)
+            name: mascot
             widget: object
             required: false
-            fields: [ { label: Text (leave empty to hide the bar), name: text, widget: string, required: false }, { label: Link text, name: linkLabel, widget: string, required: false }, { label: Link, name: url, widget: string, required: false } ]
+            fields:
+              - { label: Show the mascot, name: enabled, widget: boolean, default: true }
+              - { label: Mascot name, name: name, widget: string }
+              - { label: Greeting bubble, name: greeting, widget: string }
+              - { label: Board label, name: boardLabel, widget: string }
+              - { label: How many posts the board shows, name: items, widget: number, value_type: int, min: 1, max: 12, default: 5 }
           - label: Navigation (the Services menu is added automatically)
             name: nav
             widget: list

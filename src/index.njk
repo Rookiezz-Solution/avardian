@@ -3,7 +3,7 @@ layout: base.njk
 title: Home
 ---
 {% from "icons.njk" import icon %}
-<section class="dark hero">
+<section class="dark hero" data-meteors="16">
   {% if home.hero.bgImage %}<img class="hero-photo" src="{{ home.hero.bgImage }}" alt="" aria-hidden="true" data-parallax>{% endif %}
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="grid-bg" aria-hidden="true"></div><div class="grid-cells" aria-hidden="true"></div>
@@ -11,7 +11,12 @@ title: Home
   <div class="wrap hero-in">
     <div class="stagger">
       <p class="pill"><span class="dot"></span>{{ home.hero.eyebrow }}</p>
-      <h1><span class="split-words">{{ home.hero.title }}</span> <span class="text-grad">{{ home.hero.titleAccent }}</span></h1>
+      <h1><span class="split-words">{{ home.hero.title }}</span>
+        {%- set accents = home.hero.rotatingAccents if (home.hero.rotatingAccents and home.hero.rotatingAccents.length > 1) else [] %}
+        {%- if accents.length %}
+        <span class="sr-only">{{ home.hero.titleAccent or accents[0] }}</span>
+        <span class="rotator" data-rotate="2600" aria-hidden="true">{% for w in accents %}<span class="rot-item text-grad{% if loop.first %} is-on{% endif %}">{{ w }}</span>{% endfor %}</span>
+        {%- else %} <span class="text-grad">{{ home.hero.titleAccent }}</span>{% endif %}</h1>
       <p class="lead">{{ home.hero.subtitle }}</p>
       <div class="actions">
         <a class="btn btn-primary btn-shine" href="{{ home.hero.primaryCta.url }}" data-track="cta_click" data-label="hero_primary">{{ home.hero.primaryCta.label }} {{ icon("arrow") }}</a>
@@ -43,17 +48,7 @@ title: Home
   </div></div>
 </section>
 
-<section class="sec" id="services">
-  <div class="wrap">
-    <div class="orbit-split" style="margin-bottom:4rem">
-      <header class="sec-head left reveal" style="margin:0"><p class="eyebrow">{{ home.servicesIntro.eyebrow }}</p><h2>{{ home.servicesIntro.title }}</h2><p>{{ home.servicesIntro.text }}</p>
-        <ul class="orbit-points"><li>Advisory, training and partner-delivered services in one programme</li><li>Shaped around your sector, obligations and resources</li><li>Point to any service in the orbit to see what it covers</li></ul>
-        <p style="margin-top:1.8rem"><a class="btn btn-primary" href="/services/">Explore all services {{ icon("arrow") }}</a></p></header>
-      <div class="reveal">{% include "parts/orbit.njk" %}</div>
-    </div>
-    {% set featureFirst = true %}{% include "parts/service-cards.njk" %}
-  </div>
-</section>
+{% include "parts/service-tunnel.njk" %}
 
 <section class="sec sec-white" id="sectors">
   <div class="wrap split">

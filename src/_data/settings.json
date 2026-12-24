@@ -66,11 +66,13 @@
   ],
   "ctaLabel": "Talk to Avardian",
   "ctaUrl": "/contact/",
-  "topbar": {
-    "text": "New: check your organisation's DPDP readiness in about 5 minutes",
-    "linkLabel": "Start the self-assessment",
-    "url": "/dpdp-assessment/"
-  },
   "formEndpoint": "https://formsubmit.co/ajax/contact.avardian@gmail.com",
-  "legalName": ""
+  "legalName": "Avardian Private Limited",
+  "mascot": {
+    "enabled": true,
+    "name": "Avi",
+    "greeting": "Hi, I'm Avi! Tap my board for the latest news.",
+    "boardLabel": "News board",
+    "items": 5
+  }
 }

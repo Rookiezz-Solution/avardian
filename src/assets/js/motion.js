@@ -31,7 +31,7 @@
   }, .6);
 
   /* ---------- Magnetic buttons and click ripples ---------- */
-  if (finePointer) all('.btn-primary, .btn-glass, .nav-cta, .chat-launch').forEach(b => {
+  if (finePointer) all('.btn-primary, .btn-glass, .nav-cta, .chat-launch').filter(b => !b.closest('.quiz, form, dialog, .assess-card')).forEach(b => {
     b.addEventListener('pointermove', e => {
       const r = b.getBoundingClientRect();
       b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 10}px ${((e.clientY - r.top) / r.height - .5) * 8}px`;
@@ -87,7 +87,7 @@
   });
 
   /* ---------- Banner particles: drifting nodes that link up when close ---------- */
-  all('.page-hero, .cta-box').forEach(host => {
+  all('.page-hero').forEach(host => {
     const cv = document.createElement('canvas');
     cv.className = 'particles'; cv.setAttribute('aria-hidden', 'true');
     host.prepend(cv);
@@ -121,5 +121,94 @@
       cancelAnimationFrame(raf);
       if (running) raf = requestAnimationFrame(draw);
     }).observe(host);
+  });
+
+  /* ---------- Auto-stagger: any list gets an index, so items added in the CMS join the sequence ---------- */
+  all('.stagger, .hsteps, .principles, .mp-list, [data-stagger]').forEach(list =>
+    [...list.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 12))));
+
+  /* ---------- Word rotate (after 21st.dev / Magic UI "Word Rotate"): any [data-rotate] with .rot-item children ---------- */
+  all('[data-rotate]').forEach(box => {
+    const items = all('.rot-item', box);
+    if (items.length < 2) return;
+    const wait = Number(box.dataset.rotate) || 2600;
+    let i = items.findIndex(el => el.classList.contains('is-on'));
+    if (i < 0) i = 0;
+    let timer = null;
+    const step = () => {
+      const cur = items[i];
+      i = (i + 1) % items.length;
+      cur.classList.remove('is-on'); cur.classList.add('is-out');
+      setTimeout(() => cur.classList.remove('is-out'), 500);
+      items[i].classList.add('is-on');
+    };
+    const start = () => { if (!timer) timer = setInterval(step, wait); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(box);
+    box.closest('a,button')?.addEventListener('pointerenter', stop);
+    box.closest('a,button')?.addEventListener('pointerleave', start);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  });
+
+  /* ---------- Meteors (after 21st.dev / Aceternity "Meteors"): any [data-meteors="n"] container ---------- */
+  all('[data-meteors]').forEach(host => {
+    const n = Math.min(Number(host.dataset.meteors) || 12, 30);
+    const layer = document.createElement('div');
+    layer.className = 'meteors';
+    layer.setAttribute('aria-hidden', 'true');
+    for (let k = 0; k < n; k++) {
+      const m = document.createElement('span');
+      m.style.left = `${Math.random() * 110 - 5}%`;
+      m.style.animationDelay = `${(Math.random() * 8).toFixed(2)}s`;
+      m.style.animationDuration = `${(4 + Math.random() * 6).toFixed(2)}s`;
+      layer.appendChild(m);
+    }
+    host.prepend(layer);
+  });
+})();
+
+/* ---------- Service tunnel: cards fly out of the distance while you scroll (home page) ---------- */
+(() => {
+  const sec = document.querySelector('[data-tunnel]');
+  if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = [...sec.querySelectorAll('.tunnel-card')];
+  const n = cards.length; if (!n) return;
+  sec.classList.add('is-3d');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  // u runs from 0 (first card up front) to n - 0.25 (last card resting up front); later cards queue behind in the distance
+  const span = n - 0.25, toU = p => p * span, toP = u => u / span;
+  const progress = () => {
+    const total = sec.offsetHeight - innerHeight;
+    return total > 0 ? clamp(-sec.getBoundingClientRect().top / total, 0, 1) : 0;
+  };
+  let raf = 0;
+  const draw = () => {
+    raf = 0;
+    const u = toU(progress()), w = innerWidth, phone = w < 641;
+    const k = phone ? .28 : Math.min(1, w / 1240);
+    cards.forEach((c, i) => {
+      const t = u - i, side = c.dataset.side === 'l' ? -1 : 1;
+      const fade = phone ? 0.8 : 0.95, out = phone ? 0.3 : 0.55;
+      const op = t < -5 || t > fade + out ? 0 : t < -4 ? t + 5 : t > fade ? 1 - (t - fade) / out : 1;
+      const s = c.style;
+      s.setProperty('--z', ((t - 0.75) * 900).toFixed(0) + 'px');
+      s.setProperty('--x', (side * (40 + (t + 5) * 72) * k).toFixed(0) + 'px');
+      s.setProperty('--y', ((((i % 3) - 1) * 22) - (phone ? 0 : t * 14)).toFixed(0) + 'px');
+      s.setProperty('--ry', (-side * 12).toFixed(1) + 'deg');
+      s.opacity = clamp(op, 0, 1).toFixed(3);
+      s.zIndex = Math.round((t + 6) * 100);
+      c.classList.toggle('is-gone', op < .15);
+    });
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  draw();
+  // keyboard users: bring a focused card to the front
+  sec.addEventListener('focusin', e => {
+    const c = e.target.closest('.tunnel-card'); if (!c) return;
+    const total = sec.offsetHeight - innerHeight;
+    const top = sec.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + clamp(toP(cards.indexOf(c)), 0, 1) * total, behavior: 'instant' });
   });
 })();

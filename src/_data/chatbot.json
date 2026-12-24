@@ -17,7 +17,7 @@
       "id": "dpdp",
       "label": "DPDP compliance",
       "keywords": ["dpdp", "data protection", "personal data", "privacy law", "consent", "data principal", "data fiduciary", "privacy act"],
-      "answer": "India's Digital Personal Data Protection Act, 2023 applies to organisations that process digital personal data in India. The DPDP Rules, 2025 were notified in November 2025, and most obligations apply from May 2027. Our free self-assessment takes about 5 minutes and shows where you stand.",
+      "answer": "India's Digital Personal Data Protection Act, 2023 applies to organisations that process digital personal data in India. The DPDP Rules, 2025 were notified in November 2025, and most obligations apply from May 2027. Our free self-assessment takes about 3 minutes and shows where you stand.",
       "links": [{ "label": "Start the DPDP self-assessment", "url": "/dpdp-assessment/" }, { "label": "vDPO and privacy leadership", "url": "/services/leadership/" }],
       "next": ["contact"]
     },

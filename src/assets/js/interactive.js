@@ -298,7 +298,7 @@
       yes += +b.dataset.a;
       if (i < qs.length - 1) { go(i + 1); one('[data-a]', qs[i + 1]).focus(); return; }
       one('[data-result]', res).textContent = yes === qs.length
-        ? 'A good start. The full assessment asks 31 questions across nine areas of the Act, including rights, children\'s data and processors.'
+        ? 'A good start. The full assessment asks 10 questions on the obligations that carry the most risk, including rights, children\'s data and vendors.'
         : yes > 0 ? `You answered yes to ${yes} of ${qs.length}. There are likely gaps worth closing before May 2027.`
           : 'These are core DPDP obligations, so now is a good time to start. The full assessment gives you a prioritised plan.';
       go(qs.length); res.focus();
@@ -340,7 +340,6 @@
   /* ---------- Cookie settings: show the consent banner again ---------- */
   document.addEventListener('click', e => {
     if (!e.target.closest('[data-cookie-settings]')) return;
-    try { localStorage.removeItem('av-consent'); } catch { /* ignore */ }
     const b = one('#consent'); if (b) { b.hidden = false; one('button', b)?.focus(); }
   });
 
@@ -349,4 +348,68 @@
     const b = e.target.closest('[data-copy-link]'); if (!b) return;
     try { await navigator.clipboard.writeText(location.href); b.lastChild.textContent = ' Link copied'; } catch { /* clipboard blocked */ }
   });
+})();
+
+/* ---------- Partners rail: arrows and gentle auto-slide appear only when the logos overflow ---------- */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-partners]').forEach((rail) => {
+    const track = rail.querySelector('.partners-track');
+    const prev = rail.querySelector('.pr-prev'), next = rail.querySelector('.pr-next');
+    let timer = null, paused = false;
+    const step = () => { const c = track.querySelector('.partner-card'); return c ? c.getBoundingClientRect().width + 18 : 240; };
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const go = (dir) => {
+      if (dir > 0 && atEnd()) track.scrollTo({ left: 0 });
+      else if (dir < 0 && track.scrollLeft <= 2) track.scrollTo({ left: track.scrollWidth });
+      else track.scrollBy({ left: dir * step() });
+    };
+    const update = () => {
+      const scroll = track.scrollWidth > track.clientWidth + 2;
+      rail.classList.toggle('is-scroll', scroll);
+      prev.hidden = next.hidden = !scroll;
+      clearInterval(timer); timer = null;
+      if (scroll && !reduce) timer = setInterval(() => { if (!paused && !document.hidden) go(1); }, 3200);
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    ['pointerenter', 'focusin'].forEach((e) => rail.addEventListener(e, () => { paused = true; }));
+    rail.addEventListener('pointerleave', () => { paused = false; });
+    rail.addEventListener('focusout', (e) => { if (!rail.contains(e.relatedTarget)) paused = false; });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+})();
+
+/* ---------- Scroll progress bar + services stack (depth, image ease-in, list follows) ---------- */
+(() => {
+  const root = document.documentElement;
+  const bar = document.querySelector('.scroll-progress');
+  const cards = [...document.querySelectorAll('.stack-card')];
+  const links = [...document.querySelectorAll('.stack-nav a')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const max = root.scrollHeight - innerHeight;
+    if (bar) bar.style.setProperty('--sp', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+    if (!cards.length) return;
+    let current = 0;
+    cards.forEach((c, i) => {
+      const r = c.getBoundingClientRect();
+      const stickTop = parseFloat(getComputedStyle(c).top) || 0;
+      if (r.top <= stickTop + 2) current = i;
+      if (!reduce) {
+        const next = cards[i + 1];
+        const p = next ? Math.max(0, Math.min(1, 1 - (next.getBoundingClientRect().top - r.top) / r.height)) : 0;
+        c.style.setProperty('--p', p.toFixed(3));
+        c.style.setProperty('--e', Math.max(0, Math.min(1, 1 - (r.top - stickTop) / innerHeight)).toFixed(3));
+      }
+    });
+    links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
 })();

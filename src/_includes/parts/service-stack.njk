@@ -1,0 +1,30 @@
+{#- Scroll stack: each service card sticks and the next slides over it; the list on the left follows along.
+    Built from services.json, so services added in the CMS join the stack automatically. #}
+{% from "icons.njk" import icon %}
+<section class="sec sec-white stack-sec" aria-labelledby="stack-h">
+  <div class="wrap stack-split">
+    <header class="stack-side reveal">
+      <p class="eyebrow">All under one roof</p>
+      <h2 id="stack-h">{{ services.items | liveOnly | length }} services, one security partner</h2>
+      <p>Strategy, certification, leadership, monitoring and training planned together, so each piece supports the others. Scroll to move through them.</p>
+      <ol class="stack-nav">
+        {%- for s in services.items %}<li><a href="#stack-{{ s.id }}"><span>{{ loop.index | pad2 }}</span>{{ s.short or s.title }}{% if s.comingSoon %} <em class="soon-tag">Soon</em>{% endif %}</a></li>{% endfor %}
+      </ol>
+    </header>
+    <ol class="stack-list">
+      {%- for s in services.items %}
+      <li class="stack-card" id="stack-{{ s.id }}" style="--i:{{ loop.index0 }}">
+        <div class="sc-body">
+          <p class="sc-num"><span>{{ loop.index | pad2 }}</span> / {{ services.items | length | pad2 }}</p>
+          <span class="icon-box">{{ icon(s.icon) }}</span>
+          <h3>{{ s.title }}{% if s.comingSoon %} <em class="soon-tag">Coming soon</em>{% endif %}</h3>
+          <p>{{ s.summary }}</p>
+          {% if s.features and s.features.length %}<ul class="sc-tags">{% for f in s.features | limit(3) %}<li>{{ f | truncate(40) }}</li>{% endfor %}</ul>{% endif %}
+          {% if not s.comingSoon %}<a class="link-arrow" href="/services/{{ s.id }}/">Explore {{ s.short or s.title }} {{ icon("arrow") }}</a>{% endif %}
+        </div>
+        {% if s.image %}<div class="sc-img"><img src="{{ s.image }}" alt="" loading="lazy" width="900" height="600"></div>{% else %}<div class="sc-img sc-img-soon" aria-hidden="true">{{ icon(s.icon) }}</div>{% endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

@@ -3,6 +3,12 @@
     "eyebrow": "Security leadership · Advisory · Training",
     "title": "Stronger security.",
     "titleAccent": "Clearer decisions.",
+    "rotatingAccents": [
+      "Clearer decisions.",
+      "Prepared teams.",
+      "Faster recovery.",
+      "Sharper controls."
+    ],
     "subtitle": "Avardian helps organizations turn cyber security, privacy and resilience into practical business priorities, from boardroom direction to day-to-day execution.",
     "primaryCta": {
       "label": "Explore our services",
@@ -98,7 +104,7 @@
       "ISO 14001",
       "ISO 9001",
       "PCI DSS",
-      "SOC 1",
+      "SOC 1 Type I & II",
       "SOC 2 Type I & II",
       "SOC 3"
     ],

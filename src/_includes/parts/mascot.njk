@@ -1,0 +1,43 @@
+{% from "icons.njk" import icon %}
+{#- News mascot: a robot helper (Avardian's own artwork) who hides at the right edge and jumps out with a board. The board cycles through the newest
+    News & Updates posts (built from the CMS collection, so new posts appear automatically);
+    clicking it opens a panel listing them. Settings live under "News mascot" in Site Settings. #}
+{%- set m = settings.mascot %}
+{%- set posts = collections.news | limit(m.items or 5) %}
+<div class="mascot" id="mascot" hidden>
+  <p class="mascot-bubble" aria-hidden="true">{{ m.greeting }}</p>
+
+  <button class="mascot-board" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mascot-panel"
+          aria-label="Open {{ m.boardLabel or 'news board' }}: {{ posts.length }} latest announcement{% if posts.length != 1 %}s{% endif %} and news">
+    <span class="mb-head" aria-hidden="true"><span class="mb-live"></span>{{ m.boardLabel or "News board" }}<b class="mb-badge" hidden></b></span>
+    <span class="mb-rot rotator" data-rotate="3800" aria-hidden="true">
+      {%- for post in posts %}<span class="rot-item{% if loop.first %} is-on{% endif %}"><em>{{ post.data.category or "News" }}</em>{{ post.data.title }}</span>{% endfor -%}
+    </span>
+    <span class="mb-hint" aria-hidden="true">Tap to read {{ icon("arrow") }}</span>
+  </button>
+
+  <img class="mascot-char" src="/assets/img/mascot/avi.webp" alt="" width="135" height="180" decoding="async">
+
+  <button class="mascot-peek" type="button" aria-controls="mascot-panel" aria-label="{{ m.name }} is peeking: show the {{ m.boardLabel or 'news board' }}"><b class="pk-badge" hidden aria-hidden="true"></b></button>
+  <button class="mascot-hide" type="button" aria-label="Send {{ m.name }} back into hiding">{{ icon("x") }}</button>
+</div>
+
+
+<div class="mascot-panel" id="mascot-panel" role="dialog" aria-modal="false" aria-labelledby="mascot-panel-title" hidden>
+  <div class="mp-head">
+    <div><p class="mp-kicker">{{ m.name }}'s board</p><h2 id="mascot-panel-title">Announcements &amp; news</h2></div>
+    <button class="mp-close" type="button" aria-label="Close the news board">{{ icon("x") }}</button>
+  </div>
+  <ul class="mp-list">
+    {%- for post in posts %}
+    <li style="--i:{{ loop.index0 }}">
+      <a class="mp-item" href="{{ post.url }}" data-track="cta_click" data-label="mascot_news">
+        <span class="mp-meta"><span class="mp-cat{% if (post.data.category or '') | lower == 'announcement' %} is-ann{% endif %}">{{ post.data.category or "News" }}</span>{% if post.data.featured %}<span class="mp-pin">Pinned</span>{% endif %}<time datetime="{{ post.date | isoDate }}">{{ post.date | date }}</time></span>
+        <strong>{{ post.data.title }}</strong>
+        {% if post.data.summary %}<span class="mp-sum">{{ post.data.summary }}</span>{% endif %}
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <a class="mp-all" href="/news/" data-track="cta_click" data-label="mascot_all_news">See all news &amp; updates {{ icon("arrow") }}</a>
+</div>

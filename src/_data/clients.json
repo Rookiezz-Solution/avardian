@@ -1,5 +1,12 @@
 {
-  "title": "Partnerships & Clients",
-  "intro": "Organisations we work with and alongside.",
-  "items": []
+  "title": "Our partners",
+  "intro": "Organisations we work alongside to deliver security for our clients.",
+  "items": [
+    {
+      "name": "Trench Security",
+      "logo": "",
+      "url": "https://www.linkedin.com/company/trenchsecurity/",
+      "type": "Partner"
+    }
+  ]
 }

@@ -1,0 +1,30 @@
+{#- Service tunnel: while you scroll, service cards fly out of the distance towards you, alternating left and right.
+    Built from services.json, so services added in the CMS join the tunnel automatically.
+    Without JavaScript, or with reduced motion, the cards show as an ordinary grid. #}
+{% from "icons.njk" import icon %}
+{% set n = services.items | length %}{% set live = services.items | liveOnly | length %}
+<section class="tunnel" id="services" aria-labelledby="tunnel-h" style="--n:{{ n }}" data-tunnel>
+  <div class="tunnel-stage">
+    <header class="tunnel-head">
+      <p class="eyebrow">{{ home.servicesIntro.eyebrow }}</p>
+      <h2 id="tunnel-h">{{ home.servicesIntro.title }}</h2>
+      <p>{{ live }} services, planned together{% if n > live %}, and more on the way{% endif %}. <span class="tunnel-hint">Scroll through them.</span></p>
+      <p class="tunnel-cta"><a class="btn btn-primary btn-sm" href="/services/">Explore all services {{ icon("arrow") }}</a></p>
+    </header>
+    <ol class="tunnel-list">
+      {%- for s in services.items %}
+      <li class="tunnel-card" style="--i:{{ loop.index0 }}" data-side="{{ 'l' if loop.index0 % 2 == 0 else 'r' }}">
+        {% if s.comingSoon %}<div class="tc-in is-soon">{% else %}<a class="tc-in" href="/services/{{ s.id }}/">{% endif %}
+          {% if s.image %}<span class="tc-img"><img src="{{ s.image }}" alt="" loading="lazy" width="600" height="400"></span>{% else %}<span class="tc-img tc-img-soon" aria-hidden="true">{{ icon(s.icon) }}</span>{% endif %}
+          <span class="tc-body">
+            <span class="tc-tag">{{ icon(s.icon) }}{% if s.comingSoon %}Coming soon{% else %}{{ (s.tags and s.tags[0]) or "Service" }}{% endif %}</span>
+            <strong class="tc-title">{{ s.title }}</strong>
+            <span class="tc-sum">{{ s.summary | truncate(110) }}</span>
+            {% if not s.comingSoon %}<span class="tc-link">Explore {{ icon("arrow") }}</span>{% endif %}
+          </span>
+        {% if s.comingSoon %}</div>{% else %}</a>{% endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

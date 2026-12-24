@@ -1,0 +1,73 @@
+---
+layout: legal.njk
+title: Cookie Policy
+permalink: /cookie-policy/
+updated: 22 December 2026
+effectiveTbc: "[DD Month YYYY]"
+description: How Avardian uses cookies and similar technologies on its website, and how to give, refuse or withdraw your consent.
+summary: How we use cookies and similar technologies on this website, and how you can accept, refuse or change your choice at any time.
+toc:
+  - { id: about, label: "1. About this Policy" }
+  - { id: what, label: "2. What are cookies?" }
+  - { id: use, label: "3. Cookies we use" }
+  - { id: choices, label: "4. Your consent and choices" }
+  - { id: third, label: "5. Third-party cookies" }
+  - { id: data, label: "6. Personal data collected" }
+  - { id: transfers, label: "7. International transfers" }
+  - { id: children, label: "8. Children" }
+  - { id: rights, label: "9. Your rights" }
+  - { id: changes, label: "10. Changes" }
+  - { id: contact, label: "11. Contact" }
+---
+{% set org = settings.legalName or "Avardian Private Limited" %}{% set mail %}<a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% endset %}
+<h2 id="about">1. About this Policy</h2>
+<p>This Cookie Policy explains how {{ org }} ("Avardian", "we", "us") uses cookies and similar technologies on our Website. It supplements our <a href="/privacy-policy/#cookies">Privacy Policy</a> (Section 5) and should be read with it. We are the Data Fiduciary (controller) for the personal data collected through these technologies.</p>
+
+<h2 id="what">2. What are cookies?</h2>
+<p>Cookies are small text files stored on your device when you visit a website. They help the site work, remember your preferences and understand usage. Similar technologies include:</p>
+<ul>
+  <li><strong>Pixels and web beacons:</strong> tiny images or code that record when a page or email is viewed.</li>
+  <li><strong>Local and session storage:</strong> browser storage used like cookies.</li>
+  <li><strong>Log files:</strong> server records of requests, including IP address, browser type and pages viewed.</li>
+  <li><strong>SDKs and scripts:</strong> code from third parties that collects usage data.</li>
+</ul>
+<p>Cookies may be session (deleted when you close the browser) or persistent (kept for a set period). They may be first-party (set by us) or third-party (set by another provider).</p>
+
+<h2 id="use">3. Cookies we use</h2>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th scope="col">Category</th><th scope="col">Purpose</th><th scope="col">Consent needed?</th><th scope="col">Examples / duration</th></tr></thead>
+  <tbody>
+    <tr><td>Strictly necessary</td><td>Security, load balancing, login sessions, storing your cookie choice</td><td>No; cannot be switched off</td><td><code>av-consent</code> (your cookie choice, browser storage); <code>av-dpdp-10</code> (keeps the DPDP self-assessment you started, only if you use it). Kept until you clear your browser storage or change your choice.</td></tr>
+    <tr><td>Functional</td><td>Remember preferences such as language or form details</td><td>Yes</td><td><code>av-news-seen</code> (which news items you have already seen, browser storage, up to 12 months); <code>av-mascot-greeted</code> (session only).</td></tr>
+    <tr><td>Analytics</td><td>Understand how visitors use the Website so we can improve it</td><td>Yes</td><td>Google Analytics 4 (<code>_ga</code>, <code>_ga_*</code>), set only after you accept; up to 24 months.</td></tr>
+    <tr><td>Marketing</td><td>Measure campaigns and show relevant content</td><td>Yes</td><td>None at present. We will update this table and ask for your consent before using any.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="choices">4. Your consent and choices</h2>
+<p>4.1 We set non-essential cookies (functional, analytics and marketing) only after you consent. Continuing to browse is not consent.</p>
+<p>4.2 You can accept all, reject all, or choose by category through our cookie banner. You can change or withdraw consent at any time using the "Cookie settings" link in the Website footer. Withdrawing is as easy as giving consent.</p>
+<p>4.3 Where required by law, we treat a Global Privacy Control (GPC) signal as an opt-out request.</p>
+<p>4.4 You can also block or delete cookies in your browser settings. Blocking strictly necessary cookies may stop parts of the Website, such as login, from working. Withdrawal does not affect processing done before it.</p>
+<p>4.5 For email marketing, use the unsubscribe link in each message, as explained in <a href="/privacy-policy/#marketing">Section 5.2 of our Privacy Policy</a>.</p>
+
+<h2 id="third">5. Third-party cookies</h2>
+<p>Some cookies are set by providers acting for us, such as analytics, advertising measurement, embedded video or event and webinar platforms. These providers may process data under their own privacy policies. We do not sell personal data or share it for cross-context behavioural advertising. Where a provider's use would go beyond that, we will not enable it without a valid legal basis and your consent.</p>
+
+<h2 id="data">6. Personal data collected</h2>
+<p>Cookies and similar technologies may collect IP address, device and browser identifiers, operating system, time zone, pages viewed, referral URL, access times and approximate location (country or city). We use this data for the purposes in <a href="/privacy-policy/#purposes">Section 4.1 of the Privacy Policy</a> and keep it as set out in <a href="/privacy-policy/#retention">Section 8</a> of that policy. Server logs are retained for at least the periods required by the DPDP Rules and the CERT-In Directions.</p>
+
+<h2 id="transfers">7. International transfers</h2>
+<p>Some providers may process cookie data outside India. We apply the safeguards in <a href="/privacy-policy/#transfers">Section 7 of the Privacy Policy</a>.</p>
+
+<h2 id="children">8. Children</h2>
+<p>The Website is not directed at children, and we do not knowingly track the behaviour of children or target advertising at them.</p>
+
+<h2 id="rights">9. Your rights</h2>
+<p>You have the rights described in <a href="/privacy-policy/#rights">Section 11 of the Privacy Policy</a>, including access, correction, erasure, withdrawal of consent and complaint. To exercise them, contact {{ mail }}.</p>
+
+<h2 id="changes">10. Changes</h2>
+<p>We may update this Policy to reflect changes in technology, law or our practices. The "Last updated" date shows the latest revision. If we add new categories of cookies, we will ask for fresh consent where required.</p>
+
+<h2 id="contact">11. Contact</h2>
+<p>{{ org }} | {{ mail }} | {% if settings.address %}{{ settings.address }}{% else %}<mark class="tbc">[Registered address]</mark>{% endif %}</p>

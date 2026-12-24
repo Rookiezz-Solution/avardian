@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 pagination:
-  data: services.items
+  data: liveServices
   size: 1
   alias: svc
 permalink: "/services/{{ svc.id }}/"
@@ -28,7 +28,7 @@ eleventyComputed:
       <div class="outcomes">{% for o in svc.outcomes %}<div class="outcome reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="icon-box">{{ icon("check") }}</span><h3>{{ o.title }}</h3><p>{{ o.text }}</p></div>{% endfor %}</div>
       {% endif %}
       {% if svc.id in ["leadership", "grc", "board"] %}
-      <a class="dpdp-callout reveal" href="/dpdp-assessment/" data-track="cta_click" data-label="service_dpdp"><span class="icon-box">{{ icon("scale") }}</span><span><b>Preparing for the DPDP Act?</b>Take the free 5-minute readiness self-assessment and get a prioritised list of next steps.</span>{{ icon("arrow") }}</a>
+      <a class="dpdp-callout reveal" href="/dpdp-assessment/" data-track="cta_click" data-label="service_dpdp"><span class="icon-box">{{ icon("scale") }}</span><span><b>Preparing for the DPDP Act?</b>Take the free 3-minute readiness self-assessment and get a prioritised list of next steps.</span>{{ icon("arrow") }}</a>
       {% endif %}
       {% if svc.badge %}<p class="disclaimer" style="margin:2rem 0 0">{{ icon("layers") }}This service is delivered through Avardian's {{ svc.badge | replace('partnerships','partners') }}, with scope and response expectations agreed to your needs.</p>{% endif %}
 
@@ -39,7 +39,7 @@ eleventyComputed:
     </div>
     <aside class="aside">
       <nav aria-label="All services"><h2>All services</h2>
-        {% for s in services.items %}<a href="/services/{{ s.id }}/"{% if s.id == svc.id %} aria-current="page"{% endif %}>{{ icon(s.icon) }}{{ s.title }}</a>{% endfor %}
+        {% for s in services.items | liveOnly %}<a href="/services/{{ s.id }}/"{% if s.id == svc.id %} aria-current="page"{% endif %}>{{ icon(s.icon) }}{{ s.title }}</a>{% endfor %}
       </nav>
       <div class="mini-cta"><h3>Discuss this service</h3><p>Tell us your sector, goals and timeline, and we'll suggest a practical next step.</p><a class="btn" href="/contact/?service={{ svc.title | urlencode }}" data-open-enquiry data-service="{{ svc.title }}" data-track="cta_click" data-label="service_{{ svc.id }}">Talk to Avardian {{ icon("arrow") }}</a></div>
     </aside>

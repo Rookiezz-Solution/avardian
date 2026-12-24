@@ -3,6 +3,63 @@
   "intro": "From board-level direction to hands-on capability building, select a service to explore how we can support your organization.",
   "items": [
     {
+      "id": "leadership",
+      "icon": "crown",
+      "title": "vCISO, vDPO and fractional security leadership",
+      "short": "vCISO & vDPO",
+      "summary": "Get experienced security and privacy leadership at a level and cadence suited to your organization.",
+      "features": [
+        "Virtual or fractional CISO (vCISO) services",
+        "Virtual or fractional DPO (vDPO) services",
+        "Security roadmaps, governance and executive reporting"
+      ],
+      "image": "/assets/img/stock/svc-leadership.webp",
+      "imageAlt": "Security metrics dashboards on screens",
+      "tags": [
+        "Leadership",
+        "Governance & compliance"
+      ],
+      "audience": [
+        "Organisations that need security or privacy leadership but not a full-time executive",
+        "Growing companies facing customer, investor or regulator questions about security",
+        "Teams preparing for DPDP obligations that need someone to own privacy",
+        "Organisations between hires or after a leadership change"
+      ],
+      "outcomes": [
+        {
+          "title": "Someone accountable",
+          "text": "A named security or privacy lead who owns the roadmap and reports to management or the board."
+        },
+        {
+          "title": "A roadmap people follow",
+          "text": "Priorities, budgets and owners agreed, with progress reported in business terms."
+        },
+        {
+          "title": "Leadership at the right cadence",
+          "text": "Time commitment scaled to your size and risk, and adjusted as you grow."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How is a vCISO different from a full-time CISO?",
+          "a": "A vCISO provides the same direction and governance, part-time and on an agreed schedule. It suits organisations that need senior expertise without a full-time hire."
+        },
+        {
+          "q": "Can a vDPO act as our Data Protection Officer under the DPDP Act?",
+          "a": "For most organisations, a vDPO can lead privacy work and be the published contact for data questions. If you are notified as a Significant Data Fiduciary, the Act requires a DPO based in India who is responsible to your board, and we will discuss how that requirement fits your arrangement."
+        },
+        {
+          "q": "How much time does it take?",
+          "a": "It depends on your size, risk and goals. We agree a cadence at the start and review it as priorities change."
+        }
+      ],
+      "related": [
+        "grc",
+        "board",
+        "soc"
+      ]
+    },
+    {
       "id": "training",
       "icon": "users",
       "title": "Cyber security training",
@@ -114,63 +171,6 @@
         "leadership",
         "training",
         "board"
-      ]
-    },
-    {
-      "id": "leadership",
-      "icon": "crown",
-      "title": "vCISO, vDPO and fractional security leadership",
-      "short": "vCISO & vDPO",
-      "summary": "Get experienced security and privacy leadership at a level and cadence suited to your organization.",
-      "features": [
-        "Virtual or fractional CISO (vCISO) services",
-        "Virtual or fractional DPO (vDPO) services",
-        "Security roadmaps, governance and executive reporting"
-      ],
-      "image": "/assets/img/stock/svc-leadership.webp",
-      "imageAlt": "Security metrics dashboards on screens",
-      "tags": [
-        "Leadership",
-        "Governance & compliance"
-      ],
-      "audience": [
-        "Organisations that need security or privacy leadership but not a full-time executive",
-        "Growing companies facing customer, investor or regulator questions about security",
-        "Teams preparing for DPDP obligations that need someone to own privacy",
-        "Organisations between hires or after a leadership change"
-      ],
-      "outcomes": [
-        {
-          "title": "Someone accountable",
-          "text": "A named security or privacy lead who owns the roadmap and reports to management or the board."
-        },
-        {
-          "title": "A roadmap people follow",
-          "text": "Priorities, budgets and owners agreed, with progress reported in business terms."
-        },
-        {
-          "title": "Leadership at the right cadence",
-          "text": "Time commitment scaled to your size and risk, and adjusted as you grow."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "How is a vCISO different from a full-time CISO?",
-          "a": "A vCISO provides the same direction and governance, part-time and on an agreed schedule. It suits organisations that need senior expertise without a full-time hire."
-        },
-        {
-          "q": "Can a vDPO act as our Data Protection Officer under the DPDP Act?",
-          "a": "For most organisations, a vDPO can lead privacy work and be the published contact for data questions. If you are notified as a Significant Data Fiduciary, the Act requires a DPO based in India who is responsible to your board, and we will discuss how that requirement fits your arrangement."
-        },
-        {
-          "q": "How much time does it take?",
-          "a": "It depends on your size, risk and goals. We agree a cadence at the start and review it as priorities change."
-        }
-      ],
-      "related": [
-        "grc",
-        "board",
-        "soc"
       ]
     },
     {
@@ -507,6 +507,17 @@
         "cloud",
         "grc"
       ]
+    },
+    {
+      "id": "quantum",
+      "icon": "atom",
+      "title": "Quantum security",
+      "short": "Quantum security",
+      "comingSoon": true,
+      "badge": "Coming soon",
+      "summary": "A new Avardian service area. Details coming soon.",
+      "features": [],
+      "tags": []
     }
   ]
 }

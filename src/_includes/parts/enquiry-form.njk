@@ -18,7 +18,7 @@
   <fieldset class="enq-step" data-step="1">
     <legend>What can we help with? <small>Choose one or more</small></legend>
     <div class="opts" role="group" aria-label="Services">
-      {%- for s in services.items %}
+      {%- for s in services.items | liveOnly %}
       <label class="opt"><input type="checkbox" name="services" value="{{ s.title }}"><span>{{ s.title }}</span></label>
       {%- endfor %}
       <label class="opt"><input type="checkbox" name="services" value="DPDP compliance"><span>DPDP compliance</span></label>
