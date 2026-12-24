@@ -333,6 +333,46 @@ collections:
               - { label: Type, name: type, widget: select, options: [Client, Partner, Technology partner, Academic partner, MSSP partner], required: false }
               - { label: Website, name: url, widget: string, required: false }
 
+      - name: about
+        label: "About us page"
+        file: src/_data/about.json
+        fields:
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Page heading, name: title, widget: string }
+          - { label: Intro, name: lead, widget: text }
+          - { label: Story heading, name: storyTitle, widget: string }
+          - { label: Story paragraphs, name: story, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+          - { label: Approach heading, name: valuesTitle, widget: string }
+          - { label: Approach cards, name: values, widget: list, summary: "{{fields.title}}", fields: [ { label: Icon, name: icon, widget: string }, { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
+          - { label: Careers box heading, name: joinTitle, widget: string }
+          - { label: Careers box text, name: joinText, widget: text }
+
+      - name: careers
+        label: "Careers (open positions on /careers/)"
+        file: src/_data/careers.json
+        fields:
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Page heading, name: title, widget: string }
+          - { label: Intro, name: lead, widget: text }
+          - { label: Standards chips, name: standards, widget: list, required: false, field: { label: Standard, name: standard, widget: string } }
+          - { label: Positions heading, name: rolesTitle, widget: string }
+          - { label: Positions intro, name: rolesIntro, widget: text, required: false }
+          - { label: "Perk shown on every role (e.g. Attractive incentives)", name: perk, widget: string, required: false }
+          - label: "Positions (untick Open to hide a role without deleting it)"
+            name: roles
+            widget: list
+            required: false
+            summary: "{{fields.title}} ({{fields.experience}})"
+            fields:
+              - { label: Job title, name: title, widget: string }
+              - { label: "Experience (e.g. 5–10 years of experience)", name: experience, widget: string }
+              - { label: Team, name: team, widget: string, required: false }
+              - { label: Short description (optional), name: summary, widget: text, required: false }
+              - { label: Open, name: open, widget: boolean, default: true }
+          - { label: Application heading, name: applyTitle, widget: string }
+          - { label: Application text, name: applyText, widget: text }
+          - { label: Text when no positions are open, name: noRoles, widget: text }
+
   # ---------- SETTINGS ----------
   - name: settings
     label: "Site Settings"

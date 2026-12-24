@@ -1,0 +1,17 @@
+{
+  "eyebrow": "Careers",
+  "title": "We are hiring",
+  "lead": "Cybersecurity and privacy consulting. We help organizations get ready and certified for standards and regulations including ISO 27001, SOC 2, DPDPA and more.",
+  "standards": ["ISO 27001", "SOC 2", "DPDPA & more"],
+  "rolesTitle": "Open positions",
+  "rolesIntro": "Join a team helping organizations meet security and privacy standards with confidence.",
+  "perk": "Attractive incentives",
+  "roles": [
+    { "title": "Sales Intern", "experience": "0–6 months of experience", "team": "Sales", "summary": "", "open": true },
+    { "title": "Sales Manager", "experience": "5–10 years of experience", "team": "Sales", "summary": "", "open": true },
+    { "title": "Sales Partner", "experience": "10+ years of experience", "team": "Sales", "summary": "", "open": true }
+  ],
+  "applyTitle": "Apply now",
+  "applyText": "Tell us a little about yourself and the role you're interested in. We'll get back to you if your profile is a good fit.",
+  "noRoles": "There are no open positions right now. You're welcome to send us your profile for future openings."
+}

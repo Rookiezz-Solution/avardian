@@ -1,0 +1,87 @@
+---
+layout: base.njk
+title: Careers
+description: Careers at Avardian. Join our cybersecurity and privacy consulting team. Open positions in sales, with attractive incentives.
+---
+{% from "icons.njk" import icon %}
+{% set openRoles = careers.roles | selectattr("open") %}
+{% set crumbs = [{label:"Careers"}] %}{% set heroIcon = "users" %}{% set eyebrow = careers.eyebrow %}{% set heroTitle = careers.title %}{% set heroText = careers.lead %}
+{% include "parts/page-hero.njk" %}
+<section class="sec sec-white" aria-labelledby="roles-h">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">{{ openRoles.length }} open position{% if openRoles.length != 1 %}s{% endif %}</p>
+      <h2 id="roles-h">{{ careers.rolesTitle }}</h2>
+      {% if careers.rolesIntro %}<p>{{ careers.rolesIntro }}</p>{% endif %}
+      {% if careers.standards.length %}<ul class="job-stds" aria-label="Standards we work with">{% for s in careers.standards %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+    </header>
+    {% if openRoles.length %}
+    <ol class="jobs">
+      {% for r in openRoles %}
+      <li class="job reveal" style="--d:{{ loop.index0 * 0.07 }}s">
+        <span class="job-num" aria-hidden="true">{{ loop.index | pad2 }}</span>
+        <div class="job-body">
+          {% if r.team %}<span class="tag">{{ r.team }}</span>{% endif %}
+          <h3>{{ r.title }}</h3>
+          <p class="job-meta">{{ icon("clock") }}{{ r.experience }}</p>
+          {% if r.summary %}<p class="job-sum">{{ r.summary }}</p>{% endif %}
+          {% if careers.perk %}<p class="job-perk">{{ icon("check") }}{{ careers.perk }}</p>{% endif %}
+        </div>
+        <a class="btn btn-primary btn-sm job-apply" href="#apply" data-apply="{{ r.title }}">Apply <span class="sr-only">for {{ r.title }}</span>{{ icon("arrow") }}</a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="jobs-empty">{{ careers.noRoles }}</p>
+    {% endif %}
+  </div>
+</section>
+<section class="sec" id="apply" aria-labelledby="apply-h">
+  <div class="wrap apply-grid">
+    <header class="reveal">
+      <p class="eyebrow">Join Avardian</p>
+      <h2 id="apply-h">{{ careers.applyTitle }}</h2>
+      <p>{{ careers.applyText }}</p>
+      <p class="apply-alt">You can also email your CV to <a href="mailto:{{ settings.email }}?subject={{ 'Job application' | urlencode }}">{{ settings.email }}</a>.</p>
+    </header>
+    <div class="form-card reveal"><form class="enquiry apply-form" id="enquiry-careers" method="POST" action="{{ settings.formEndpoint | replace('/ajax/', '/') }}" data-endpoint="{{ settings.formEndpoint }}" data-email="{{ settings.email }}" data-whatsapp="{{ settings.whatsapp }}" data-source="careers" data-kind="application" novalidate>
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
+      <p class="sr-only enq-status" aria-live="polite"></p>
+      <fieldset class="enq-step" data-step="1">
+        <legend>Your application</legend>
+        <label for="ap-pos"><span class="lbl">Position <span class="req">*</span></span><select id="ap-pos" name="position" required>
+          {% for r in openRoles %}<option>{{ r.title }}</option>{% endfor %}<option>General application</option></select></label>
+        <div class="row">
+          <div class="fld"><label for="ap-name"><span class="lbl">Full name <span class="req">*</span></span><input id="ap-name" name="name" required autocomplete="name"></label><p class="field-error" data-error-for="name" hidden>Please enter your name.</p></div>
+          <div class="fld"><label for="ap-email"><span class="lbl">Email <span class="req">*</span></span><input id="ap-email" type="email" name="email" required autocomplete="email"></label><p class="field-error" data-error-for="email" hidden>Please enter a valid email address.</p></div>
+        </div>
+        <div class="row">
+          <label for="ap-phone"><span class="lbl">Phone <small>(optional)</small></span><input id="ap-phone" type="tel" name="phone" autocomplete="tel" placeholder="+91"></label>
+          <label for="ap-exp"><span class="lbl">Years of experience <small>(optional)</small></span><input id="ap-exp" name="experience" inputmode="decimal" placeholder="e.g. 6"></label>
+        </div>
+        <label for="ap-link"><span class="lbl">LinkedIn profile or CV link <small>(optional)</small></span><input id="ap-link" type="url" name="linkedin" placeholder="https://"></label>
+        <label for="ap-msg"><span class="lbl">Why this role? <small>(optional)</small></span><textarea id="ap-msg" name="message" rows="4" placeholder="A few lines about you and your sales experience"></textarea></label>
+        <label class="consent-check" for="ap-consent"><input id="ap-consent" type="checkbox" name="consent" value="Yes" required><span>I agree that Avardian may use these details to review my application and contact me, as described in the <a href="/privacy-policy/" target="_blank">Privacy Policy</a>. <span class="req">*</span></span></label>
+        <p class="field-error" data-error-for="consent" hidden>Please tick the box so we can review your application.</p>
+      </fieldset>
+      <div class="enq-nav">
+        <button type="button" class="btn btn-outline enq-back" hidden>{{ icon("back") }} Back</button>
+        <button type="button" class="btn btn-primary enq-next" hidden>Continue {{ icon("arrow") }}</button>
+        <button type="submit" class="btn btn-primary enq-submit">Send application {{ icon("send") }}</button>
+      </div>
+      <div class="enq-done" hidden tabindex="-1">
+        <span class="done-ico">{{ icon("check") }}</span>
+        <h3>Thank you, we've received your application</h3>
+        <p>Our team will review it and get in touch if your profile is a good fit. A copy of what you sent is below.</p>
+        <dl class="enq-summary"></dl>
+      </div>
+      <div class="enq-fail" hidden tabindex="-1">
+        <h3>We couldn't send that just now</h3>
+        <p>Your details are still here. Please try again, or email your application instead:</p>
+        <p class="enq-fail-actions"><a class="btn btn-primary btn-sm" data-fallback="email" href="mailto:{{ settings.email }}">{{ icon("mail") }} Email instead</a> <a class="btn btn-outline btn-sm" data-fallback="whatsapp" href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener">{{ icon("chat") }} WhatsApp instead</a></p>
+      </div>
+    </form></div>
+  </div>
+</section>

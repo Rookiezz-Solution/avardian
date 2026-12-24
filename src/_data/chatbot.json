@@ -3,117 +3,373 @@
   "status": "Automated assistant · our team replies within one working day",
   "greeting": "Hi, I'm the Avardian assistant. I can point you to the right service, help you check your DPDP readiness, or put you in touch with our team. What would you like to do?",
   "fallback": "I'm not sure I understood that. I can tell you about our services, DPDP compliance, standards such as ISO 27001, or connect you with the team.",
-  "quickReplies": ["services", "dpdp", "grc", "colleges", "contact"],
+  "quickReplies": [
+    "services",
+    "dpdp",
+    "grc",
+    "colleges",
+    "contact"
+  ],
   "topics": [
     {
       "id": "services",
       "label": "Explore services",
-      "keywords": ["service", "services", "offer", "what do you do", "help with", "capabilities"],
+      "keywords": [
+        "service",
+        "services",
+        "offer",
+        "what do you do",
+        "help with",
+        "capabilities"
+      ],
       "answer": "Avardian offers security leadership, advisory and training: training, GRC and certification readiness, vCISO and vDPO leadership, managed SOC, dark web monitoring, board advisory, cloud security, and AI security. Which one should I tell you about?",
-      "links": [{ "label": "See all services", "url": "/services/" }],
-      "next": ["grc", "vciso", "soc", "training", "ai"]
+      "links": [
+        {
+          "label": "See all services",
+          "url": "/services/"
+        }
+      ],
+      "next": [
+        "grc",
+        "vciso",
+        "soc",
+        "training",
+        "ai"
+      ]
     },
     {
       "id": "dpdp",
       "label": "DPDP compliance",
-      "keywords": ["dpdp", "data protection", "personal data", "privacy law", "consent", "data principal", "data fiduciary", "privacy act"],
+      "keywords": [
+        "dpdp",
+        "data protection",
+        "personal data",
+        "privacy law",
+        "consent",
+        "data principal",
+        "data fiduciary",
+        "privacy act"
+      ],
       "answer": "India's Digital Personal Data Protection Act, 2023 applies to organisations that process digital personal data in India. The DPDP Rules, 2025 were notified in November 2025, and most obligations apply from May 2027. Our free self-assessment takes about 3 minutes and shows where you stand.",
-      "links": [{ "label": "Start the DPDP self-assessment", "url": "/dpdp-assessment/" }, { "label": "vDPO and privacy leadership", "url": "/services/leadership/" }],
-      "next": ["contact"]
+      "links": [
+        {
+          "label": "Start the DPDP self-assessment",
+          "url": "/dpdp-assessment/"
+        },
+        {
+          "label": "vDPO and privacy leadership",
+          "url": "/services/leadership/"
+        }
+      ],
+      "next": [
+        "contact"
+      ]
     },
     {
       "id": "grc",
       "label": "ISO 27001 & compliance",
-      "keywords": ["iso", "27001", "27701", "soc 2", "soc2", "pci", "audit", "certification", "compliance", "grc", "governance", "risk", "standard"],
+      "keywords": [
+        "iso",
+        "27001",
+        "27701",
+        "soc 2",
+        "soc2",
+        "pci",
+        "audit",
+        "certification",
+        "compliance",
+        "grc",
+        "governance",
+        "risk",
+        "standard"
+      ],
       "answer": "We help teams interpret requirements, assess gaps, define ownership and prepare for independent assessment or certification, for standards including ISO/IEC 27001, ISO/IEC 27701, SOC 2 and PCI DSS.",
-      "links": [{ "label": "GRC & standards", "url": "/grc/" }, { "label": "GRC consultation service", "url": "/services/grc/" }],
-      "next": ["contact"]
+      "links": [
+        {
+          "label": "GRC & standards",
+          "url": "/grc/"
+        },
+        {
+          "label": "GRC consultation service",
+          "url": "/services/grc/"
+        }
+      ],
+      "next": [
+        "contact"
+      ]
     },
     {
       "id": "vciso",
       "label": "vCISO / vDPO",
-      "keywords": ["vciso", "ciso", "vdpo", "dpo", "fractional", "security leader", "leadership", "head of security"],
+      "keywords": [
+        "vciso",
+        "ciso",
+        "vdpo",
+        "dpo",
+        "fractional",
+        "security leader",
+        "leadership",
+        "head of security"
+      ],
       "service": "leadership",
-      "next": ["contact"]
+      "next": [
+        "contact"
+      ]
     },
     {
       "id": "soc",
       "label": "Managed SOC",
-      "keywords": ["soc", "monitoring", "24/7", "siem", "incident", "detection", "response", "mssp"],
+      "keywords": [
+        "soc",
+        "monitoring",
+        "24/7",
+        "siem",
+        "incident",
+        "detection",
+        "response",
+        "mssp"
+      ],
       "service": "soc",
-      "next": ["contact"]
+      "next": [
+        "contact"
+      ]
     },
     {
       "id": "training",
       "label": "Training",
-      "keywords": ["training", "awareness", "workshop", "course", "phishing", "upskill"],
+      "keywords": [
+        "training",
+        "awareness",
+        "workshop",
+        "course",
+        "phishing",
+        "upskill"
+      ],
       "service": "training",
-      "next": ["contact", "colleges"]
+      "next": [
+        "contact",
+        "colleges"
+      ]
     },
     {
       "id": "ai",
       "label": "AI security",
-      "keywords": ["ai", "artificial intelligence", "agentic", "llm", "genai", "machine learning", "automation"],
+      "keywords": [
+        "ai",
+        "artificial intelligence",
+        "agentic",
+        "llm",
+        "genai",
+        "machine learning",
+        "automation"
+      ],
       "answer": "We work on AI from both sides: securing your AI systems across their lifecycle, and designing AI-enabled workflows that reduce repetitive security work while keeping people in control.",
-      "links": [{ "label": "AI security advisory", "url": "/services/ai-advisory/" }, { "label": "Agentic AI automation", "url": "/services/agentic-ai/" }],
-      "next": ["contact"]
+      "links": [
+        {
+          "label": "AI security advisory",
+          "url": "/services/ai-advisory/"
+        },
+        {
+          "label": "Agentic AI automation",
+          "url": "/services/agentic-ai/"
+        }
+      ],
+      "next": [
+        "contact"
+      ]
     },
     {
       "id": "cloud",
       "label": "Cloud security",
-      "keywords": ["cloud", "aws", "azure", "gcp", "on-prem", "infrastructure", "cost"],
+      "keywords": [
+        "cloud",
+        "aws",
+        "azure",
+        "gcp",
+        "on-prem",
+        "infrastructure",
+        "cost"
+      ],
       "service": "cloud",
-      "next": ["contact"]
+      "next": [
+        "contact"
+      ]
     },
     {
       "id": "darkweb",
       "label": "Dark web monitoring",
-      "keywords": ["dark web", "darkweb", "leak", "leaked", "breach data", "credentials", "exposed"],
+      "keywords": [
+        "dark web",
+        "darkweb",
+        "leak",
+        "leaked",
+        "breach data",
+        "credentials",
+        "exposed"
+      ],
       "service": "dark-web",
-      "next": ["contact"]
+      "next": [
+        "contact"
+      ]
     },
     {
       "id": "board",
       "label": "Board advisory",
-      "keywords": ["board", "director", "executive", "ceo", "cfo", "management"],
+      "keywords": [
+        "board",
+        "director",
+        "executive",
+        "ceo",
+        "cfo",
+        "management"
+      ],
       "service": "board",
-      "next": ["contact"]
+      "next": [
+        "contact"
+      ]
     },
     {
       "id": "sectors",
       "label": "Sectors",
-      "keywords": ["bank", "banking", "fintech", "nbfc", "healthcare", "hospital", "manufacturing", "logistics", "life sciences", "pharma", "sector", "industry"],
+      "keywords": [
+        "bank",
+        "banking",
+        "fintech",
+        "nbfc",
+        "healthcare",
+        "hospital",
+        "manufacturing",
+        "logistics",
+        "life sciences",
+        "pharma",
+        "sector",
+        "industry"
+      ],
       "answer": "We support banking and financial services, NBFC and fintech, manufacturing, logistics, healthcare and life sciences, shaping security around each sector's obligations and risks.",
-      "links": [{ "label": "Sectors we support", "url": "/sectors/" }],
-      "next": ["contact"]
+      "links": [
+        {
+          "label": "Sectors we support",
+          "url": "/sectors/"
+        }
+      ],
+      "next": [
+        "contact"
+      ]
     },
     {
       "id": "colleges",
       "label": "For colleges",
-      "keywords": ["college", "university", "student", "academic", "faculty", "professor", "capstone", "campus"],
+      "keywords": [
+        "college",
+        "university",
+        "student",
+        "academic",
+        "faculty",
+        "professor",
+        "capstone",
+        "campus"
+      ],
       "answer": "Avardian helps colleges strengthen faculty capability, give students hands-on industry experience, and connect cybersecurity education with real-world needs: training, Professor of Practice, capstone projects and faculty development.",
-      "links": [{ "label": "Academic partnerships", "url": "/colleges/" }],
-      "next": ["contact"]
+      "links": [
+        {
+          "label": "Academic partnerships",
+          "url": "/colleges/"
+        }
+      ],
+      "next": [
+        "contact"
+      ]
     },
     {
       "id": "pricing",
       "label": "Pricing",
-      "keywords": ["price", "pricing", "cost", "fee", "fees", "quote", "budget", "how much", "charges"],
+      "keywords": [
+        "price",
+        "pricing",
+        "cost",
+        "fee",
+        "fees",
+        "quote",
+        "budget",
+        "how much",
+        "charges"
+      ],
       "answer": "Every engagement is scoped to your organisation, so we don't publish fixed prices. Share a few details and we'll come back with a proposal.",
       "action": "enquiry",
-      "next": ["contact"]
+      "next": [
+        "contact"
+      ]
     },
     {
       "id": "news",
       "label": "News & updates",
-      "keywords": ["news", "update", "updates", "blog", "article", "insight", "announcement"],
+      "keywords": [
+        "news",
+        "update",
+        "updates",
+        "blog",
+        "article",
+        "insight",
+        "announcement"
+      ],
       "answer": "Our latest announcements, articles and resources are on the News & Updates page.",
-      "links": [{ "label": "News & Updates", "url": "/news/" }]
+      "links": [
+        {
+          "label": "News & Updates",
+          "url": "/news/"
+        }
+      ]
+    },
+    {
+      "id": "careers",
+      "label": "Careers",
+      "keywords": [
+        "job",
+        "jobs",
+        "career",
+        "careers",
+        "hiring",
+        "vacancy",
+        "vacancies",
+        "opening",
+        "openings",
+        "intern",
+        "internship",
+        "apply",
+        "position",
+        "work with you",
+        "join"
+      ],
+      "answer": "We're hiring for sales roles: Sales Intern (0–6 months of experience), Sales Manager (5–10 years) and Sales Partner (10+ years), with attractive incentives. You can apply on our Careers page.",
+      "links": [
+        {
+          "label": "See open positions",
+          "url": "/careers/"
+        }
+      ],
+      "next": [
+        "services",
+        "contact"
+      ]
     },
     {
       "id": "contact",
       "label": "Talk to the team",
-      "keywords": ["talk", "call", "contact", "human", "person", "someone", "meeting", "demo", "speak", "email", "phone", "whatsapp", "reach"],
+      "keywords": [
+        "talk",
+        "call",
+        "contact",
+        "human",
+        "person",
+        "someone",
+        "meeting",
+        "demo",
+        "speak",
+        "email",
+        "phone",
+        "whatsapp",
+        "reach"
+      ],
       "answer": "Happy to connect you. Send a short enquiry and we'll reply within one working day, or message us on WhatsApp.",
       "action": "enquiry",
       "whatsapp": true

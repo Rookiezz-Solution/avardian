@@ -43,6 +43,10 @@
   ],
   "nav": [
     {
+      "label": "About us",
+      "url": "/about/"
+    },
+    {
       "label": "Sectors",
       "url": "/sectors/"
     },
@@ -62,6 +66,10 @@
     {
       "label": "News",
       "url": "/news/"
+    },
+    {
+      "label": "Careers",
+      "url": "/careers/"
     }
   ],
   "ctaLabel": "Talk to Avardian",

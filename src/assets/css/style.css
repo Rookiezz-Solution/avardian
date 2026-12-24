@@ -342,7 +342,7 @@ a.c-card:hover{border-color:#BFD3FB;transform:translateX(4px)}
 }
 
 /* responsive */
-@media (max-width:1140px){
+@media (max-width:1240px){
   .burger{display:flex}
   #menu{position:fixed;top:74px;left:0;right:0;bottom:0;flex-direction:column;align-items:stretch;gap:0;padding:1rem 5% 2rem;background:var(--night);overflow-y:auto;opacity:0;transform:translateY(-8px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s;visibility:hidden}
   #menu.open{opacity:1;transform:none;visibility:visible}

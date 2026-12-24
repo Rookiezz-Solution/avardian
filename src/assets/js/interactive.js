@@ -32,8 +32,8 @@
   syncHead();
 
   /* ---------- Talk to Avardian: multi-step enquiry form ---------- */
-  const LABELS = { services: 'Interested in', timeline: 'Timeline', organisation: 'Organisation', role: 'Role', sector: 'Sector', size: 'Size',
-    name: 'Name', email: 'Email', phone: 'Phone', preferred_contact: 'Preferred contact', message: 'Message', assessment: 'DPDP self-assessment' };
+  const LABELS = { position: 'Position', name: 'Name', email: 'Email', phone: 'Phone', organisation: 'Organisation', services: 'Services',
+    experience: 'Experience (years)', linkedin: 'LinkedIn / CV link', message: 'Message', assessment: 'DPDP self-assessment' };
   const collect = f => {
     const fd = new FormData(f), data = {};
     for (const [k, v] of fd) {
@@ -65,15 +65,18 @@
     const valid = (i, focus = true) => {
       const s = steps[i]; let ok = true;
       if (one('[name=services]', s)) ok = !err('services', !all('[name=services]:checked', f).length) && ok;
-      if (one('[name=name]', s)) {
-        ok = !err('name', !f.name.value.trim()) && ok;
-        ok = !err('email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) && ok;
-        ok = !err('consent', !f.consent.checked) && ok;
-      }
+      all('input[required],select[required],textarea[required]', s).forEach(inp => {
+        const v = inp.type === 'checkbox' ? inp.checked : inp.value.trim();
+        let bad = !v;
+        if (!bad && inp.type === 'email') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+        if (!bad && inp.type === 'tel') bad = (v.match(/\d/g) || []).length < 7;
+        ok = !err(inp.name, bad) && ok;
+      });
       if (!ok && focus) one('[aria-invalid=true]', s)?.focus();
       return ok;
     };
-    f.addEventListener('change', e => { if (e.target.name && e.target.getAttribute('aria-invalid')) valid(cur, false); });
+    // errors clear as soon as a field is fixed (while typing), so the layout doesn't jump under the next click
+    ['input', 'change'].forEach(t => f.addEventListener(t, e => { if (e.target.name && e.target.getAttribute('aria-invalid')) valid(cur, false); }));
     next.addEventListener('click', () => { if (valid(cur)) { show(cur + 1, true); track('form_step', { form: f.dataset.source, step: cur + 1 }); } });
     back.addEventListener('click', () => show(cur - 1, true));
     // Enter in a text field moves forward instead of submitting early
@@ -85,16 +88,19 @@
 
     const fallbacks = data => {
       const body = summaryText(data);
-      one('[data-fallback=email]', f).href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Website enquiry from ' + (data.name || 'a visitor'))}&body=${encodeURIComponent(body)}`;
+      one('[data-fallback=email]', f).href = `mailto:${f.dataset.email}?subject=${encodeURIComponent((f.dataset.kind === 'application' ? `Job application: ${data.position || 'General'} from ` : 'Website enquiry from ') + (data.name || 'a visitor'))}&body=${encodeURIComponent(body)}`;
       one('[data-fallback=whatsapp]', f).href = `https://wa.me/${f.dataset.whatsapp}?text=${encodeURIComponent('Hello Avardian,\n' + body)}`;
     };
     f.addEventListener('submit', async e => {
       e.preventDefault();
       for (let i = 0; i < steps.length; i++) if (!valid(i)) { show(i); valid(i); return; }
       const data = collect(f);
+      if (data.first_name) data.name = [data.first_name, data.last_name].filter(Boolean).join(' ');
       one('.enq-fail', f).hidden = true;
       if (f._honey?.value) return; // bots fill the hidden field
-      data._subject = `Website enquiry: ${data.name}${data.organisation ? ' (' + data.organisation + ')' : ''}`;
+      data._subject = f.dataset.kind === 'application'
+        ? `Job application: ${data.position || 'General'} from ${data.name}`
+        : `Website enquiry: ${data.name}${data.organisation ? ' (' + data.organisation + ')' : ''}`;
       data.page = location.href;
       const endpoint = f.dataset.endpoint;
       fallbacks(data);
@@ -107,7 +113,7 @@
         one('.enq-summary', f).innerHTML = Object.keys(LABELS).filter(k => data[k] && k !== 'assessment').map(k => `<dt>${LABELS[k]}</dt><dd>${esc(data[k])}</dd>`).join('');
         f.classList.add('sent'); one('.enq-done', f).hidden = false;
         one('.enq-done', f).focus();
-        track('generate_lead', { form: f.dataset.source, services: data.services, sector: data.sector });
+        track(f.dataset.kind === 'application' ? 'job_application' : 'generate_lead', { form: f.dataset.source, services: data.services, sector: data.sector, position: data.position });
       } catch (x) {
         one('.enq-fail', f).hidden = false; one('.enq-fail', f).focus();
         track('form_error', { form: f.dataset.source });
@@ -121,11 +127,24 @@
     if (!f) return;
     if (service) all('[name=services]', f).forEach(c => { if (c.value.toLowerCase() === String(service).toLowerCase()) c.checked = true; });
     if (assessment) f.assessment.value = assessment;
-    if (message && !f.message.value) f.message.value = message;
+    if (message && f.message && !f.message.value) f.message.value = message;
   };
   const q = new URLSearchParams(location.search);
   if (q.get('service')) all('form.enquiry').forEach(f => prefill(f, { service: q.get('service') }));
   window.avPrefillEnquiry = prefill;
+
+  /* ---------- Careers: "Apply" on a role picks it in the application form ---------- */
+  const applyForm = one('#enquiry-careers');
+  if (applyForm) {
+    const pick = title => { const o = [...applyForm.position.options].find(o => o.value.toLowerCase() === String(title).toLowerCase()); if (o) applyForm.position.value = o.value; };
+    if (q.get('role')) pick(q.get('role'));
+    all('[data-apply]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); pick(a.dataset.apply);
+      one('#apply').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(() => applyForm.name.focus({ preventScroll: true }), reduce ? 0 : 600);
+      track('apply_click', { position: a.dataset.apply });
+    }));
+  }
 
   /* ---------- Dialog: every [data-open-enquiry] link opens the form in place ---------- */
   const dlg = one('#enquiry-dialog');

@@ -18,7 +18,7 @@
   // On mobile, the first tap on "Services" expands the list instead of navigating
   const dd = one('.dd'), ddTop = one('.dd-top');
   ddTop?.addEventListener('click', e => {
-    if (matchMedia('(max-width:1140px)').matches && !dd.classList.contains('open')) { e.preventDefault(); dd.classList.add('open'); }
+    if (matchMedia('(max-width:1240px)').matches && !dd.classList.contains('open')) { e.preventDefault(); dd.classList.add('open'); }
   });
     one('#yr').textContent = new Date().getFullYear();
 

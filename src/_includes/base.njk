@@ -94,7 +94,7 @@
     <div><h2 class="foot-h">Services</h2>{% for s in services.items %}{% if s.comingSoon %}<span class="foot-soon">{{ s.title }} <em class="soon-tag">Coming soon</em></span>{% else %}<a href="/services/{{ s.id }}/">{{ s.title }}</a>{% endif %}{% endfor %}</div>
     <div><h2 class="foot-h">Company</h2>
       <a href="/how-we-work/">How we work</a>
-      {% for item in settings.nav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}
+      {% for item in settings.nav %}<a href="{{ item.url }}">{{ item.label }}{% if item.url == "/careers/" %} <em class="soon-tag hiring-tag">Hiring</em>{% endif %}</a>{% endfor %}
       <a href="/contact/">Contact</a>
     </div>
     <div><h2 class="foot-h">Legal</h2>

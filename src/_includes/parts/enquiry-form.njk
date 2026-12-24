@@ -8,64 +8,33 @@
   <input type="hidden" name="assessment" value="">
   <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
 
-  <ol class="enq-progress" aria-hidden="true">
-    <li class="on"><span>1</span>Your needs</li>
-    <li><span>2</span>Organisation</li>
-    <li><span>3</span>Contact details</li>
-  </ol>
   <p class="sr-only enq-status" aria-live="polite"></p>
+  <input type="hidden" name="message" value="">
 
   <fieldset class="enq-step" data-step="1">
-    <legend>What can we help with? <small>Choose one or more</small></legend>
-    <div class="opts" role="group" aria-label="Services">
-      {%- for s in services.items | liveOnly %}
-      <label class="opt"><input type="checkbox" name="services" value="{{ s.title }}"><span>{{ s.title }}</span></label>
-      {%- endfor %}
-      <label class="opt"><input type="checkbox" name="services" value="DPDP compliance"><span>DPDP compliance</span></label>
-      <label class="opt"><input type="checkbox" name="services" value="Academic partnership"><span>Academic partnership</span></label>
-      <label class="opt"><input type="checkbox" name="services" value="Not sure yet"><span>Not sure yet</span></label>
+    <legend class="sr-only">Your details</legend>
+    <div class="row">
+      <div class="fld"><label for="{{ fid }}-first"><span class="lbl">First name <span class="req">*</span></span><input id="{{ fid }}-first" name="first_name" required autocomplete="given-name"></label><p class="field-error" data-error-for="first_name" hidden>Please enter your first name.</p></div>
+      <div class="fld"><label for="{{ fid }}-last"><span class="lbl">Last name <span class="req">*</span></span><input id="{{ fid }}-last" name="last_name" required autocomplete="family-name"></label><p class="field-error" data-error-for="last_name" hidden>Please enter your last name.</p></div>
     </div>
-    <p class="field-error" data-error-for="services" hidden>Please choose at least one option.</p>
+    <div class="row">
+      <div class="fld"><label for="{{ fid }}-phone"><span class="lbl">Phone <span class="req">*</span></span><input id="{{ fid }}-phone" type="tel" name="phone" required autocomplete="tel" placeholder="+91"></label><p class="field-error" data-error-for="phone" hidden>Please enter a valid phone number.</p></div>
+      <div class="fld"><label for="{{ fid }}-email"><span class="lbl">Email <span class="req">*</span></span><input id="{{ fid }}-email" type="email" name="email" required autocomplete="email"></label><p class="field-error" data-error-for="email" hidden>Please enter a valid email address.</p></div>
+    </div>
+    <label for="{{ fid }}-org"><span class="lbl">Organisation <span class="req">*</span></span><input id="{{ fid }}-org" name="organisation" required autocomplete="organization"></label>
+    <p class="field-error" data-error-for="organisation" hidden>Please enter your organisation's name.</p>
     <div class="q">
-      <p class="q-label" id="{{ fid }}-tl">When do you want to start?</p>
-      <div class="opts opts-radio" role="radiogroup" aria-labelledby="{{ fid }}-tl">
-        {%- for t in ["Immediately", "Within 3 months", "3 to 6 months", "Just exploring"] %}
-        <label class="opt"><input type="radio" name="timeline" value="{{ t }}"><span>{{ t }}</span></label>
+      <p class="q-label" id="{{ fid }}-svc">Services <span class="req">*</span> <small>Choose one or more</small></p>
+      <div class="opts" role="group" aria-labelledby="{{ fid }}-svc">
+        {%- for s in services.items | liveOnly %}
+        <label class="opt"><input type="checkbox" name="services" value="{{ s.title }}"><span>{{ s.title }}</span></label>
         {%- endfor %}
+        <label class="opt"><input type="checkbox" name="services" value="DPDP compliance"><span>DPDP compliance</span></label>
+        <label class="opt"><input type="checkbox" name="services" value="Academic partnership"><span>Academic partnership</span></label>
+        <label class="opt"><input type="checkbox" name="services" value="Not sure yet"><span>Not sure yet</span></label>
       </div>
+      <p class="field-error" data-error-for="services" hidden>Please choose at least one service.</p>
     </div>
-  </fieldset>
-
-  <fieldset class="enq-step" data-step="2">
-    <legend>About your organisation</legend>
-    <div class="row">
-      <label for="{{ fid }}-org">Organisation name<input id="{{ fid }}-org" name="organisation" autocomplete="organization"></label>
-      <label for="{{ fid }}-role">Your role<input id="{{ fid }}-role" name="role" autocomplete="organization-title" placeholder="e.g. CIO, Compliance lead"></label>
-    </div>
-    <label for="{{ fid }}-sector">Sector<select id="{{ fid }}-sector" name="sector"><option value="">Select your sector</option>{% for s in home.sectors.items %}<option>{{ s.name }}</option>{% endfor %}<option>College / University</option><option>Government / Public sector</option><option>Other</option></select></label>
-    <div class="q">
-      <p class="q-label" id="{{ fid }}-sz">Organisation size</p>
-      <div class="opts opts-radio" role="radiogroup" aria-labelledby="{{ fid }}-sz">
-        {%- for t in ["1–50", "51–200", "201–1,000", "1,000+"] %}
-        <label class="opt"><input type="radio" name="size" value="{{ t }} people"><span>{{ t }}</span></label>
-        {%- endfor %}
-      </div>
-    </div>
-  </fieldset>
-
-  <fieldset class="enq-step" data-step="3">
-    <legend>How can we reach you?</legend>
-    <div class="row">
-      <label for="{{ fid }}-name">Full name <span class="req">*</span><input id="{{ fid }}-name" name="name" required autocomplete="name"></label>
-      <label for="{{ fid }}-email">Work email <span class="req">*</span><input id="{{ fid }}-email" type="email" name="email" required autocomplete="email"></label>
-    </div>
-    <p class="field-error" data-error-for="name" hidden>Please enter your name.</p>
-    <p class="field-error" data-error-for="email" hidden>Please enter a valid email address.</p>
-    <div class="row">
-      <label for="{{ fid }}-phone">Phone <small>(optional)</small><input id="{{ fid }}-phone" type="tel" name="phone" autocomplete="tel" placeholder="+91"></label>
-      <label for="{{ fid }}-pref">Preferred contact<select id="{{ fid }}-pref" name="preferred_contact"><option>Email</option><option>Phone call</option><option>WhatsApp</option></select></label>
-    </div>
-    <label for="{{ fid }}-msg">Anything else we should know? <small>(optional)</small><textarea id="{{ fid }}-msg" name="message" rows="3" placeholder="Your goals, deadlines, audits coming up…"></textarea></label>
     <label class="consent-check" for="{{ fid }}-consent"><input id="{{ fid }}-consent" type="checkbox" name="consent" value="Yes" required><span>I agree that Avardian may use these details to respond to my enquiry, as described in the <a href="/privacy-policy/" target="_blank">Privacy Policy</a>. <span class="req">*</span></span></label>
     <p class="field-error" data-error-for="consent" hidden>Please tick the box so we can reply to you.</p>
   </fieldset>
@@ -73,7 +42,7 @@
   <div class="enq-nav">
     <button type="button" class="btn btn-outline enq-back" hidden>{{ icon("back") }} Back</button>
     <button type="button" class="btn btn-primary enq-next" hidden>Continue {{ icon("arrow") }}</button>
-    <button type="submit" class="btn btn-primary enq-submit">Send enquiry {{ icon("send") }}</button>
+    <button type="submit" class="btn btn-primary enq-submit">Submit {{ icon("send") }}</button>
   </div>
   <p class="enq-note">We reply within one working day. Prefer to chat? <a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" data-track="contact_click" data-label="whatsapp_form">WhatsApp us</a>.</p>
 

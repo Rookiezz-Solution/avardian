@@ -1,0 +1,18 @@
+{
+  "eyebrow": "About us",
+  "title": "Built for what comes next.",
+  "lead": "Avardian helps organizations turn cyber security, privacy and resilience into practical business priorities, from boardroom direction to day-to-day execution.",
+  "storyTitle": "Who we are",
+  "story": [
+    "Avardian is a cyber security and privacy consulting firm. We bring governance, privacy, operational resilience and technical security together around the way your organization works.",
+    "We support teams across regulated and operationally critical environments, tailoring priorities to their obligations, risk profile and available resources. Our work spans security leadership, GRC and certification readiness, training, managed services and infrastructure security."
+  ],
+  "valuesTitle": "What guides our work",
+  "values": [
+    { "icon": "target", "title": "Start with the business need", "text": "Security priorities follow your goals, obligations and risk exposure, not a generic checklist." },
+    { "icon": "users", "title": "Build plans teams can own", "text": "We agree priorities, owners and milestones your people can carry forward after we step back." },
+    { "icon": "trend", "title": "Track outcomes that matter", "text": "Progress is measured in stronger controls, prepared teams and clearer decisions." }
+  ],
+  "joinTitle": "Want to work with us?",
+  "joinText": "We're growing our team. See the open positions and apply online."
+}
