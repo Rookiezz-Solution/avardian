@@ -972,3 +972,71 @@ mark.tbc{background:#FEF3C7;color:#92400E;padding:0 .25rem;border-radius:4px}
 @media (min-width:1241px) and (max-width:1340px){
   .site-head .nav-in.wrap{width:calc(100% - 2.5rem)}
 }
+
+/* ---------- Consent-gated submit ---------- */
+.enquiry .enq-submit:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
+.consent-hint{margin:-.4rem 0 0;font-size:.85rem;color:var(--muted)}
+.consent-hint[hidden]{display:none}
+
+/* ---------- Floating cookie settings button (hidden while the banner is open) ---------- */
+.cookie-fab{position:fixed;left:18px;bottom:18px;z-index:70;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(148,170,255,.35);background:#111451;color:#CFE0FF;box-shadow:0 10px 26px -10px rgba(10,13,46,.7);cursor:pointer;transition:transform .2s,background .2s}
+.cookie-fab:hover{background:#191970;transform:translateY(-2px)}
+.cookie-fab:focus-visible{outline:3px solid #7DD3FC;outline-offset:3px}
+.cookie-fab svg{width:22px;height:22px}
+.consent:not([hidden]) + .cookie-fab{display:none}
+@media print{.cookie-fab{display:none}}
+
+/* ---------- Blog: document cards, preview and request ---------- */
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.4rem}
+.doc.is-filtered-out{display:none}
+.doc-in{display:flex;flex-direction:column;height:100%;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #E2E8F5;box-shadow:0 12px 30px -22px rgba(15,19,56,.4);color:inherit;text-decoration:none;transition:translate .3s var(--ease),box-shadow .3s,border-color .3s}
+.doc-in:hover{translate:0 -4px;border-color:#BFD3FF;box-shadow:0 24px 44px -26px rgba(37,99,235,.5)}
+.doc-cover{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(160deg,#EEF3FF,#DCE6FB);display:grid;place-items:center}
+.doc-cover img{width:78%;margin-top:12%;align-self:start;border-radius:6px 6px 0 0;box-shadow:0 14px 30px -12px rgba(15,19,56,.45);transition:transform .4s var(--ease)}
+.doc-in:hover .doc-cover img{transform:translateY(-6px)}
+.doc-ph svg{width:48px;height:48px;color:var(--cobalt)}
+.doc-type{position:absolute;top:.8rem;left:.8rem;font:600 .68rem var(--mono);letter-spacing:.08em;padding:.25rem .55rem;border-radius:99px;background:#B91C1C;color:#fff}
+.doc-body{display:flex;flex-direction:column;gap:.45rem;padding:1.2rem 1.3rem 1.4rem;flex:1}
+.doc-body h3{font-size:1.12rem;margin:0}
+.doc-body p{margin:0;font-size:.94rem;color:var(--muted)}
+.doc-body .link-arrow{margin-top:auto;padding-top:.4rem}
+.doc-body .news-meta{display:flex;gap:.7rem;align-items:center;font-size:.82rem}
+.doc-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:3rem;align-items:start}
+.doc-preview-h{display:flex;align-items:center;gap:.45rem;font-weight:600;color:var(--text);margin:0 0 1rem}
+.doc-preview-h svg{width:18px;height:18px;color:var(--cobalt)}
+.doc-pages{list-style:none;margin:0;padding:0;display:grid;gap:1.2rem}
+.doc-page{position:relative;border-radius:10px;overflow:hidden;background:#fff;border:1px solid #DCE5F7;box-shadow:0 20px 44px -28px rgba(15,19,56,.5)}
+.doc-page img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.doc-page.is-last img{mask-image:linear-gradient(180deg,#000 38%,transparent 78%);-webkit-mask-image:linear-gradient(180deg,#000 38%,transparent 78%)}
+.doc-veil{position:absolute;left:0;right:0;bottom:0;height:52%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.8rem;padding:1.6rem;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(244,247,253,.92) 45%,#F4F7FD)}
+.doc-veil p{display:flex;align-items:center;gap:.4rem;margin:0;font-weight:600;color:var(--text)}
+.doc-veil svg{width:18px;height:18px;color:var(--cobalt)}
+.doc-page-empty{display:grid;place-items:center;gap:.5rem;padding:4rem 1rem;color:var(--muted)}
+.doc-side{display:grid;gap:1.6rem;position:sticky;top:100px}
+.doc-side .form-card{scroll-margin-top:100px}
+@media (max-width:980px){.doc-layout{grid-template-columns:1fr}.doc-side{position:static}}
+
+/* ---------- Subscribe box (blog band and footer) ---------- */
+.sub-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.sub-band h2{margin:.2rem 0 .5rem}
+.subscribe-form{gap:.7rem}
+.subscribe-form .enq-step{gap:.6rem}
+.subscribe-form .sub-h{font-weight:700;font-size:1rem;color:var(--text);margin-bottom:.2rem}
+.sub-row{display:flex;gap:.6rem;align-items:stretch}
+.sub-row>label{flex:1;min-width:0}
+.sub-row .enq-nav{margin:0}
+.subscribe-form .consent-check span{font-size:.82rem}
+.subscribe-form .enq-done p,.subscribe-form .enq-fail p{margin:0}
+.subscribe-form.on-dark{margin-top:1.4rem;max-width:380px}
+.subscribe-form.on-dark .sub-h{color:#fff;font-size:.95rem}
+.subscribe-form.on-dark input[type=email]{background:rgba(255,255,255,.06);border-color:rgba(148,170,255,.3);color:#fff}
+.subscribe-form.on-dark input[type=email]::placeholder{color:#8E9BC9}
+.subscribe-form.on-dark .consent-check span,.subscribe-form.on-dark .consent-hint,.subscribe-form.on-dark .enq-done p,.subscribe-form.on-dark .enq-fail p{color:#A9B6E0}
+.subscribe-form.on-dark a{color:#7DD3FC}
+.subscribe-form.on-dark .field-error{color:#FCA5A5}
+@media (max-width:860px){.sub-band{grid-template-columns:1fr;gap:1.2rem}}
+.unsub-wrap{max-width:720px}
+.enquiry.js.sent .enq-step.on,.enquiry.sent .consent-hint{display:none}
+.subscribe-form.on-dark .enq-done{background:rgba(34,197,94,.12);border-color:rgba(74,222,128,.35)}
+.subscribe-form.on-dark .enq-done p{color:#D1FAE5}
+.subscribe-form.on-dark .enq-done strong{color:#fff}

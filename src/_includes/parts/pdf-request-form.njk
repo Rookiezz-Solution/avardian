@@ -1,0 +1,31 @@
+{#- Request a PDF by email. Set resource (the document's title) before including. -#}
+{%- from "icons.njk" import icon -%}
+<form class="enquiry pdf-form" id="enquiry-pdf" method="POST" action="{{ settings.formEndpoint | replace('/ajax/', '/') }}" data-endpoint="{{ settings.formEndpoint }}" data-email="{{ settings.email }}" data-whatsapp="{{ settings.whatsapp }}" data-source="blog" data-kind="pdf" data-store="pdf_requests" novalidate>
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="resource" value="{{ resource }}">
+  <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
+  <p class="sr-only enq-status" aria-live="polite"></p>
+  <fieldset class="enq-step" data-step="1">
+    <legend class="sr-only">Request the full PDF</legend>
+    <div class="fld"><label for="pr-name"><span class="lbl">Full name <span class="req">*</span></span><input id="pr-name" name="name" required autocomplete="name"></label><p class="field-error" data-error-for="name" hidden>Please enter your name.</p></div>
+    <div class="fld"><label for="pr-email"><span class="lbl">Email <span class="req">*</span></span><input id="pr-email" type="email" name="email" required autocomplete="email"></label><p class="field-error" data-error-for="email" hidden>Please enter a valid email address.</p></div>
+    <div class="fld"><label for="pr-org"><span class="lbl">Organisation <span class="req">*</span></span><input id="pr-org" name="organisation" required autocomplete="organization"></label><p class="field-error" data-error-for="organisation" hidden>Please enter your organisation's name.</p></div>
+    <label for="pr-phone"><span class="lbl">Phone <small>(optional)</small></span><input id="pr-phone" type="tel" name="phone" autocomplete="tel" placeholder="+91"></label>
+    <label class="consent-check" for="pr-sub"><input id="pr-sub" type="checkbox" name="subscribe" value="Yes"><span>Also send me Avardian news and updates by email <small>(optional, unsubscribe anytime)</small></span></label>
+    <label class="consent-check" for="pr-consent"><input id="pr-consent" type="checkbox" name="consent" value="Yes" required><span>I agree that Avardian may use these details to send me this document and respond to my request, as described in the <a href="/privacy-policy/" target="_blank">Privacy Policy</a>. <span class="req">*</span></span></label>
+  </fieldset>
+  <p class="consent-hint">Tick "I agree" above to submit.</p>
+  <div class="enq-nav"><button type="submit" class="btn btn-primary enq-submit">Request the PDF {{ icon("send") }}</button></div>
+  <div class="enq-done" hidden tabindex="-1">
+    <span class="done-ico">{{ icon("check") }}</span>
+    <h3>Thank you, request received</h3>
+    <p>Our team will email the full PDF to you shortly.</p>
+    <dl class="enq-summary"></dl>
+  </div>
+  <div class="enq-fail" hidden tabindex="-1">
+    <h3>We couldn't send that just now</h3>
+    <p>Please try again, or email us to request the document:</p>
+    <p class="enq-fail-actions"><a class="btn btn-primary btn-sm" data-fallback="email" href="mailto:{{ settings.email }}">{{ icon("mail") }} Email instead</a></p>
+  </div>
+</form>

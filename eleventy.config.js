@@ -26,6 +26,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("news", (api) =>
     api.getFilteredByGlob("src/news/*.md").filter((p) => !p.data.draft).sort((a, b) => b.date - a.date)
   );
+  // Blog: documents with a preview; the full PDF is emailed on request
+  eleventyConfig.addCollection("blog", (api) =>
+    api.getFilteredByGlob("src/blog/*.md").filter((p) => !p.data.draft).sort((a, b) => b.date - a.date)
+  );
   eleventyConfig.addFilter("newsCategories", (posts) => [...new Set((posts || []).map((p) => p.data.category || "News"))]);
   eleventyConfig.addFilter("fileExt", (f) => (String(f || "").split("?")[0].match(/\.([a-z0-9]+)$/i) || [, "file"])[1].toLowerCase());
   eleventyConfig.addFilter("readingTime", (html) => Math.max(1, Math.round(String(html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 200)));

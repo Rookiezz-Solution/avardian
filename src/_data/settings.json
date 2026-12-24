@@ -68,6 +68,10 @@
       "url": "/news/"
     },
     {
+      "label": "Blog",
+      "url": "/blog/"
+    },
+    {
       "label": "Careers",
       "url": "/careers/"
     }
@@ -82,5 +86,7 @@
     "greeting": "Hi, I'm Avi! Tap my board for the latest news.",
     "boardLabel": "News board",
     "items": 5
-  }
+  },
+  "supabaseUrl": "",
+  "supabaseAnonKey": ""
 }

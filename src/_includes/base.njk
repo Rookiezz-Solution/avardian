@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title and page.url != "/" %}{{ title }} | {% endif %}{{ settings.siteName }} {{ settings.tagline }}</title>
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
 <meta name="description" content="{{ description or settings.metaDescription }}">
 <link rel="canonical" href="{{ settings.siteUrl }}{{ page.url }}">
 <link rel="home" href="/">
@@ -90,6 +91,7 @@
         <a href="tel:{{ settings.phone | replace(' ', '') }}" data-track="contact_click" data-label="phone">{{ icon("phone") }}{{ settings.phone }}</a>
         {% if settings.address %}<p class="foot-address">{{ icon("compass") }}{{ settings.address }}</p>{% endif %}
       </div>
+      {% set sid = "foot-sub" %}{% set subSource = "footer" %}{% set subDark = true %}{% include "parts/subscribe-form.njk" %}{% set subDark = false %}
     </div>
     <div><h2 class="foot-h">Services</h2>{% for s in services.items %}{% if s.comingSoon %}<span class="foot-soon">{{ s.title }} <em class="soon-tag">Coming soon</em></span>{% else %}<a href="/services/{{ s.id }}/">{{ s.title }}</a>{% endif %}{% endfor %}</div>
     <div><h2 class="foot-h">Company</h2>
@@ -147,6 +149,8 @@
   </div>
   <div class="cs-btns"><button type="button" class="btn btn-sm btn-outline" data-consent="denied">Reject all</button><button type="button" class="btn btn-sm btn-outline" data-consent-choose aria-expanded="false">Choose</button><button type="button" class="btn btn-sm btn-primary" data-consent="granted">Accept all</button></div>
 </div>
+<button type="button" class="cookie-fab" data-cookie-settings aria-label="Cookie settings" title="Cookie settings">{{ icon("cookie") }}</button>
+<script>window.AV_BACKEND = { supabaseUrl: {{ (settings.supabaseUrl or "") | dump | safe }}, supabaseAnonKey: {{ (settings.supabaseAnonKey or "") | dump | safe }} };</script>
 <script src="/assets/js/main.js" defer></script>
 <script src="/assets/js/interactive.js" defer></script>
 <script src="/assets/js/motion.js" defer></script>

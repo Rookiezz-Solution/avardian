@@ -73,6 +73,31 @@ collections:
       - { label: Hide from site (draft), name: draft, widget: boolean, default: false, required: false }
 
   # ---------- PAGES ----------
+  - name: blog
+    label: "Blog (PDF previews)"
+    label_singular: "Document"
+    description: "Guides, checklists and reports on /blog/. Visitors see the preview pages; the full PDF is emailed by the team when someone fills in the request form."
+    folder: src/blog
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "blog/{{slug}}/"
+    sortable_fields: [date, title, category]
+    summary: "{{date | date('YYYY-MM-DD')}} · {{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publish date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Category, name: category, widget: select, options: [Guide, Checklist, Report, Whitepaper, Case study, Template, Article], default: Guide }
+      - { label: Summary (shown on cards and in Google), name: summary, widget: text }
+      - { label: Number of pages in the full PDF, name: pageCount, widget: number, value_type: int, required: false }
+      - label: "Preview pages (images of the first pages only; the last one fades out). Don't upload the full PDF here: files uploaded to the site are public."
+        name: preview
+        widget: list
+        required: false
+        field: { label: Page image, name: image, widget: image }
+      - { label: "Card image (optional; the first preview page is used if empty)", name: cover, widget: image, required: false }
+      - { label: Description, name: body, widget: markdown }
+      - { label: Hide (draft), name: draft, widget: boolean, default: false, required: false }
+
   - name: pages
     label: "Website Pages"
     editor: { preview: false }

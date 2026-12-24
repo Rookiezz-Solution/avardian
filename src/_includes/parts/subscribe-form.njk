@@ -1,0 +1,22 @@
+{#- News updates sign-up. Set sid (unique per page) and optionally subSource before including. -#}
+{%- from "icons.njk" import icon -%}
+{%- set sid = sid or "sub" -%}
+<form class="enquiry subscribe-form{% if subDark %} on-dark{% endif %}" id="enquiry-{{ sid }}" method="POST" action="{{ settings.formEndpoint | replace('/ajax/', '/') }}" data-endpoint="{{ settings.formEndpoint }}" data-email="{{ settings.email }}" data-whatsapp="{{ settings.whatsapp }}" data-source="{{ sid }}" data-kind="subscribe" data-store="newsletter_signups" novalidate>
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="source" value="{{ subSource or sid }}">
+  <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
+  <p class="sr-only enq-status" aria-live="polite"></p>
+  <fieldset class="enq-step" data-step="1">
+    <legend class="sub-h">Get news updates by email</legend>
+    <div class="sub-row">
+      <label for="{{ sid }}-email" class="sr-only-label"><span class="lbl sr-only">Email address</span><input id="{{ sid }}-email" type="email" name="email" required autocomplete="email" placeholder="Your email address"></label>
+      <div class="enq-nav"><button type="submit" class="btn btn-primary btn-sm enq-submit">Subscribe</button></div>
+    </div>
+    <p class="field-error" data-error-for="email" hidden>Please enter a valid email address.</p>
+    <label class="consent-check" for="{{ sid }}-consent"><input id="{{ sid }}-consent" type="checkbox" name="consent" value="Yes" required><span>I agree to receive news and updates from Avardian by email, as described in the <a href="/privacy-policy/" target="_blank">Privacy Policy</a>. I can unsubscribe anytime from the link in each email.</span></label>
+  </fieldset>
+  <p class="consent-hint">Tick "I agree" to subscribe.</p>
+  <div class="enq-done" hidden tabindex="-1"><p><strong>You're subscribed.</strong> Thanks! We'll send you Avardian news and updates.</p></div>
+  <div class="enq-fail" hidden tabindex="-1"><p>We couldn't subscribe you just now. Please try again or <a data-fallback="email" href="mailto:{{ settings.email }}">email us</a>.</p></div>
+</form>

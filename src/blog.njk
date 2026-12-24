@@ -1,0 +1,49 @@
+---
+layout: base.njk
+title: Blog
+permalink: /blog/
+description: Guides, checklists and reports from Avardian on cyber security, GRC, DPDP and AI security. Preview any document and request the full PDF by email.
+---
+{% from "icons.njk" import icon %}
+{% set crumbs = [{label:"Blog"}] %}{% set eyebrow = "Blog & resources" %}{% set heroTitle = "Guides, checklists and reports" %}{% set heroText = "Preview any document below. To get the full PDF, fill in a short form and our team will email it to you." %}
+{% set heroBg = "/assets/img/stock/bg-insights.webp" %}{% include "parts/page-hero.njk" %}
+{% set posts = collections.blog %}
+<section class="sec">
+  <div class="wrap">
+    {% if posts.length %}
+    <h2 class="sr-only">All documents</h2>
+    <div class="news-tools">
+      <div class="filters" data-filters="#blog-grid" role="group" aria-label="Filter by category">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {%- for c in posts | newsCategories %}<button type="button" data-filter="{{ c }}" aria-pressed="false">{{ c }}</button>{% endfor %}
+      </div>
+      <label class="news-search">{{ icon("search") }}<span class="sr-only">Search documents</span><input type="search" placeholder="Search documents" data-search-for="#blog-grid"></label>
+    </div>
+    <p class="filter-count" aria-live="polite"></p>
+    <div class="docs" id="blog-grid">
+      {% for post in posts %}
+      <article class="doc reveal" data-tags="{{ post.data.category or 'Resource' }}" style="--d:{{ (loop.index0 if loop.index0 < 6 else 6) * 0.06 }}s">
+        <a class="doc-in" href="{{ post.url }}">
+          <div class="doc-cover">{% set cover = post.data.cover or (post.data.preview and post.data.preview[0]) %}{% if cover %}<img src="{{ cover }}" alt="" loading="lazy">{% else %}<span class="doc-ph">{{ icon("file") }}</span>{% endif %}<span class="doc-type">PDF{% if post.data.pageCount %} · {{ post.data.pageCount }} page{% if post.data.pageCount != 1 %}s{% endif %}{% endif %}</span></div>
+          <div class="doc-body">
+            <p class="news-meta"><span class="cat">{{ post.data.category or "Resource" }}</span><time datetime="{{ post.date | isoDate }}">{{ post.date | date }}</time></p>
+            <h3>{{ post.data.title }}</h3>
+            <p>{{ post.data.summary }}</p>
+            <span class="link-arrow">Preview {{ icon("arrow") }}</span>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="no-results" hidden>No documents match that search. Try another word or category.</p>
+    {% else %}
+    <p class="no-results">No documents yet. Check back soon.</p>
+    {% endif %}
+  </div>
+</section>
+<section class="sec sec-white" aria-label="News updates">
+  <div class="wrap sub-band reveal">
+    <div><p class="eyebrow">Stay informed</p><h2>New guides and Avardian news in your inbox</h2><p>We'll email you when we publish new documents and updates. Unsubscribe anytime.</p></div>
+    {% set sid = "blog-sub" %}{% set subSource = "blog" %}{% include "parts/subscribe-form.njk" %}
+  </div>
+</section>

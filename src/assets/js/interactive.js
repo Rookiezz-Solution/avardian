@@ -32,8 +32,34 @@
   syncHead();
 
   /* ---------- Talk to Avardian: multi-step enquiry form ---------- */
-  const LABELS = { position: 'Position', name: 'Name', email: 'Email', phone: 'Phone', organisation: 'Organisation', services: 'Services',
-    experience: 'Experience (years)', linkedin: 'LinkedIn / CV link', message: 'Message', assessment: 'DPDP self-assessment' };
+  const LABELS = { resource: 'Resource', position: 'Position', name: 'Name', email: 'Email', phone: 'Phone', organisation: 'Organisation', services: 'Services',
+    experience: 'Experience (years)', linkedin: 'LinkedIn / CV link', message: 'Message', reason: 'Reason', details: 'Details', subscribe: 'News updates', assessment: 'DPDP self-assessment' };
+
+  /* Where forms go. Today every form is emailed to Avardian through FormSubmit.
+     Once window.AV_BACKEND has a Supabase URL and public key (settings.json), forms with data-store
+     also save a row in that table: see supabase/schema.sql and docs/SUBSCRIBERS-FLOW.md.
+     data-notify="fallback" means "email only while Supabase isn't set up" (used by unsubscribe). */
+  const BACKEND = window.AV_BACKEND || {};
+  const COLUMNS = {
+    pdf_requests: ['resource', 'name', 'email', 'organisation', 'phone', 'subscribe', 'consent', 'page'],
+    newsletter_signups: ['name', 'email', 'source', 'consent', 'page'],
+    unsubscribes: ['email', 'reason', 'details', 'page']
+  };
+  const saveRow = async (table, data) => {
+    const row = Object.fromEntries((COLUMNS[table] || []).filter(k => data[k] != null).map(k => [k, k === 'subscribe' || k === 'consent' ? /^(yes|on|true)$/i.test(data[k]) : data[k]]));
+    const res = await fetch(`${BACKEND.supabaseUrl.replace(/\/$/, '')}/rest/v1/${table}`, {
+      method: 'POST',
+      headers: { apikey: BACKEND.supabaseAnonKey, Authorization: `Bearer ${BACKEND.supabaseAnonKey}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(row)
+    });
+    if (!res.ok) throw new Error('db ' + res.status);
+  };
+  const subjectFor = (f, d) => ({
+    application: `Job application: ${d.position || 'General'} from ${d.name}`,
+    pdf: `PDF request: ${d.resource} from ${d.name}`,
+    subscribe: `New news subscriber: ${d.email}`,
+    unsubscribe: `Unsubscribe request: ${d.email}`
+  })[f.dataset.kind] || `Website enquiry: ${d.name}${d.organisation ? ' (' + d.organisation + ')' : ''}`;
   const collect = f => {
     const fd = new FormData(f), data = {};
     for (const [k, v] of fd) {
@@ -53,8 +79,10 @@
       cur = i;
       steps.forEach((s, n) => s.classList.toggle('on', n === i));
       dots.forEach((d, n) => { d.classList.toggle('on', n === i); d.classList.toggle('done', n < i); });
-      back.hidden = i === 0; next.hidden = i === steps.length - 1; submit.hidden = i !== steps.length - 1;
-      status.textContent = `Step ${i + 1} of ${steps.length}: ${one('legend', steps[i]).firstChild.textContent.trim()}`;
+      if (back) back.hidden = i === 0;
+      if (next) next.hidden = i === steps.length - 1;
+      submit.hidden = i !== steps.length - 1;
+      if (status && steps.length > 1) status.textContent = `Step ${i + 1} of ${steps.length}: ${one('legend', steps[i]).firstChild.textContent.trim()}`;
       if (focus) one('input:not([type=hidden]),select,textarea', steps[i])?.focus({ preventScroll: true });
     };
     const err = (name, bad) => {
@@ -66,7 +94,7 @@
       const s = steps[i]; let ok = true;
       if (one('[name=services]', s)) ok = !err('services', !all('[name=services]:checked', f).length) && ok;
       all('input[required],select[required],textarea[required]', s).forEach(inp => {
-        const v = inp.type === 'checkbox' ? inp.checked : inp.value.trim();
+        const v = inp.type === 'checkbox' ? inp.checked : inp.type === 'radio' ? !!one(`[name="${inp.name}"]:checked`, f) : inp.value.trim();
         let bad = !v;
         if (!bad && inp.type === 'email') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
         if (!bad && inp.type === 'tel') bad = (v.match(/\d/g) || []).length < 7;
@@ -77,19 +105,24 @@
     };
     // errors clear as soon as a field is fixed (while typing), so the layout doesn't jump under the next click
     ['input', 'change'].forEach(t => f.addEventListener(t, e => { if (e.target.name && e.target.getAttribute('aria-invalid')) valid(cur, false); }));
-    next.addEventListener('click', () => { if (valid(cur)) { show(cur + 1, true); track('form_step', { form: f.dataset.source, step: cur + 1 }); } });
-    back.addEventListener('click', () => show(cur - 1, true));
+    next?.addEventListener('click', () => { if (valid(cur)) { show(cur + 1, true); track('form_step', { form: f.dataset.source, step: cur + 1 }); } });
+    back?.addEventListener('click', () => show(cur - 1, true));
+    // Submit works only once "I agree" is ticked
+    const agree = one('input[name=consent]', f), hint = one('.consent-hint', f);
+    const syncAgree = () => { if (!agree) return; submit.disabled = !agree.checked; submit.setAttribute('aria-disabled', String(!agree.checked)); if (hint) hint.hidden = agree.checked; };
+    agree?.addEventListener('change', syncAgree);
     // Enter in a text field moves forward instead of submitting early
     f.addEventListener('keydown', e => {
       if (e.key === 'Enter' && e.target.tagName === 'INPUT' && cur < steps.length - 1) { e.preventDefault(); next.click(); }
     });
-    show(0);
-    f.avReset = () => { f.reset(); f.classList.remove('sent'); one('.enq-done', f).hidden = true; one('.enq-fail', f).hidden = true; all('[aria-invalid]', f).forEach(i => i.removeAttribute('aria-invalid')); all('.field-error', f).forEach(p => p.hidden = true); show(0); };
+    show(0); syncAgree();
+    f.avReset = () => { f.reset(); f.classList.remove('sent'); one('.enq-done', f).hidden = true; one('.enq-fail', f).hidden = true; all('[aria-invalid]', f).forEach(i => i.removeAttribute('aria-invalid')); all('.field-error', f).forEach(p => p.hidden = true); show(0); syncAgree(); };
 
     const fallbacks = data => {
       const body = summaryText(data);
-      one('[data-fallback=email]', f).href = `mailto:${f.dataset.email}?subject=${encodeURIComponent((f.dataset.kind === 'application' ? `Job application: ${data.position || 'General'} from ` : 'Website enquiry from ') + (data.name || 'a visitor'))}&body=${encodeURIComponent(body)}`;
-      one('[data-fallback=whatsapp]', f).href = `https://wa.me/${f.dataset.whatsapp}?text=${encodeURIComponent('Hello Avardian,\n' + body)}`;
+      const mail = one('[data-fallback=email]', f), wa = one('[data-fallback=whatsapp]', f);
+      if (mail) mail.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent(subjectFor(f, data))}&body=${encodeURIComponent(body)}`;
+      if (wa) wa.href = `https://wa.me/${f.dataset.whatsapp}?text=${encodeURIComponent('Hello Avardian,\n' + body)}`;
     };
     f.addEventListener('submit', async e => {
       e.preventDefault();
@@ -98,26 +131,32 @@
       if (data.first_name) data.name = [data.first_name, data.last_name].filter(Boolean).join(' ');
       one('.enq-fail', f).hidden = true;
       if (f._honey?.value) return; // bots fill the hidden field
-      data._subject = f.dataset.kind === 'application'
-        ? `Job application: ${data.position || 'General'} from ${data.name}`
-        : `Website enquiry: ${data.name}${data.organisation ? ' (' + data.organisation + ')' : ''}`;
+      data._subject = subjectFor(f, data);
       data.page = location.href;
       const endpoint = f.dataset.endpoint;
+      const useDb = !!(f.dataset.store && BACKEND.supabaseUrl && BACKEND.supabaseAnonKey);
+      const useEmail = !useDb || f.dataset.notify !== 'fallback';
       fallbacks(data);
-      if (!endpoint) { location.href = one('[data-fallback=email]', f).href; return; }
+      if (useEmail && !endpoint && !useDb) { location.href = one('[data-fallback=email]', f).href; return; }
       submit.disabled = true; const label = submit.innerHTML; submit.textContent = 'Sending…';
       try {
-        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        const out = await res.json().catch(() => ({}));
-        if (!res.ok || String(out.success) === 'false') throw new Error(out.message || res.status);
-        one('.enq-summary', f).innerHTML = Object.keys(LABELS).filter(k => data[k] && k !== 'assessment').map(k => `<dt>${LABELS[k]}</dt><dd>${esc(data[k])}</dd>`).join('');
+        const jobs = [];
+        if (useDb) jobs.push(saveRow(f.dataset.store, data));
+        if (useEmail && endpoint) jobs.push((async () => {
+          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || String(out.success) === 'false') throw new Error(out.message || res.status);
+        })());
+        await Promise.all(jobs);
+        const sum = one('.enq-summary', f);
+        if (sum) sum.innerHTML = Object.keys(LABELS).filter(k => data[k] && k !== 'assessment').map(k => `<dt>${LABELS[k]}</dt><dd>${esc(data[k])}</dd>`).join('');
         f.classList.add('sent'); one('.enq-done', f).hidden = false;
         one('.enq-done', f).focus();
-        track(f.dataset.kind === 'application' ? 'job_application' : 'generate_lead', { form: f.dataset.source, services: data.services, sector: data.sector, position: data.position });
+        track({ application: 'job_application', pdf: 'pdf_request', subscribe: 'sign_up', unsubscribe: 'unsubscribe' }[f.dataset.kind] || 'generate_lead', { form: f.dataset.source, services: data.services, sector: data.sector, position: data.position });
       } catch (x) {
         one('.enq-fail', f).hidden = false; one('.enq-fail', f).focus();
         track('form_error', { form: f.dataset.source });
-      } finally { submit.disabled = false; submit.innerHTML = label; }
+      } finally { submit.innerHTML = label; submit.disabled = false; syncAgree(); }
     });
   }
   all('form.enquiry').forEach(initEnquiry);

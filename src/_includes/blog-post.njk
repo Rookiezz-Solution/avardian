@@ -1,0 +1,39 @@
+---
+layout: base.njk
+---
+{% from "icons.njk" import icon %}
+{% set crumbs = [{label:"Blog", url:"/blog/"}, {label: title}] %}{% set eyebrow = category or "Resource" %}{% set heroTitle = title %}{% set heroText = summary %}
+{% include "parts/page-hero.njk" %}
+<section class="sec">
+  <div class="wrap doc-layout">
+    <div class="doc-preview reveal" aria-label="Document preview">
+      <p class="doc-preview-h">{{ icon("eye") }} Preview{% if pageCount %} · {{ pageCount }} page{% if pageCount != 1 %}s{% endif %} in the full PDF{% endif %}</p>
+      <ol class="doc-pages">
+        {% for img in preview %}
+        <li class="doc-page{% if loop.last %} is-last{% endif %}"><img src="{{ img }}" alt="Preview of page {{ loop.index }} of {{ title }}" loading="{{ 'eager' if loop.first else 'lazy' }}">
+          {% if loop.last %}<div class="doc-veil"><p>{{ icon("lock") }} The full document is sent by email</p><a class="btn btn-primary btn-sm" href="#get-pdf">Get the full PDF {{ icon("arrow") }}</a></div>{% endif %}
+        </li>
+        {% else %}
+        <li class="doc-page doc-page-empty"><span class="doc-ph">{{ icon("file") }}</span><p>Preview coming soon.</p></li>
+        {% endfor %}
+      </ol>
+    </div>
+    <aside class="doc-side">
+      <div class="prose reveal">{{ content | safe }}</div>
+      <div class="form-card reveal" id="get-pdf">
+        <h2>Get the full PDF</h2>
+        <p>Fill in your details and our team will email the document to you.</p>
+        {% set resource = title %}{% include "parts/pdf-request-form.njk" %}
+      </div>
+    </aside>
+  </div>
+</section>
+{% set more = collections.blog | exceptUrl(page.url) | limit(3) %}
+{% if more.length %}
+<section class="sec sec-white" aria-labelledby="more-h">
+  <div class="wrap">
+    <header class="sec-head reveal"><h2 id="more-h">More documents</h2></header>
+    <div class="docs">{% for post in more %}<article class="doc reveal"><a class="doc-in" href="{{ post.url }}"><div class="doc-cover">{% set cover = post.data.cover or (post.data.preview and post.data.preview[0]) %}{% if cover %}<img src="{{ cover }}" alt="" loading="lazy">{% endif %}</div><div class="doc-body"><h3>{{ post.data.title }}</h3><span class="link-arrow">Preview {{ icon("arrow") }}</span></div></a></article>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}

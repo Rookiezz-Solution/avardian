@@ -1,0 +1,52 @@
+---
+layout: base.njk
+title: Unsubscribe
+description: Unsubscribe from Avardian news emails.
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{% from "icons.njk" import icon %}
+{% set crumbs = [{label:"Unsubscribe"}] %}{% set eyebrow = "Email preferences" %}{% set heroTitle = "Unsubscribe from news emails" %}{% set heroText = "We're sorry to see you go. Confirm your email address below and, if you like, tell us why." %}
+{% include "parts/page-hero.njk" %}
+<section class="sec">
+  <div class="wrap unsub-wrap">
+    <div class="form-card reveal">
+      <form class="enquiry unsub-form" id="enquiry-unsub" method="POST" action="{{ settings.formEndpoint | replace('/ajax/', '/') }}" data-endpoint="{{ settings.formEndpoint }}" data-email="{{ settings.email }}" data-whatsapp="{{ settings.whatsapp }}" data-source="unsubscribe" data-kind="unsubscribe" data-store="unsubscribes" data-notify="fallback" novalidate>
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
+        <p class="sr-only enq-status" aria-live="polite"></p>
+        <fieldset class="enq-step" data-step="1">
+          <legend class="sr-only">Unsubscribe</legend>
+          <div class="fld"><label for="un-email"><span class="lbl">Email address <span class="req">*</span></span><input id="un-email" type="email" name="email" required autocomplete="email"></label><p class="field-error" data-error-for="email" hidden>Please enter the email address you want to unsubscribe.</p></div>
+          <div class="q">
+            <p class="q-label" id="un-r">Why are you unsubscribing? <span class="req">*</span></p>
+            <div class="opts opts-radio unsub-reasons" role="radiogroup" aria-labelledby="un-r">
+              {%- for r in ["I get too many emails", "The content isn't relevant to me", "I never signed up for these emails", "I'm moving to a different email address", "Other"] %}
+              <label class="opt"><input type="radio" name="reason" value="{{ r }}" required><span>{{ r }}</span></label>
+              {%- endfor %}
+            </div>
+            <p class="field-error" data-error-for="reason" hidden>Please choose a reason.</p>
+          </div>
+          <label for="un-details"><span class="lbl">Anything else? <small>(optional)</small></span><textarea id="un-details" name="details" rows="3" placeholder="Tell us how we could do better"></textarea></label>
+        </fieldset>
+        <div class="enq-nav"><button type="submit" class="btn btn-primary enq-submit">Unsubscribe</button></div>
+        <div class="enq-done" hidden tabindex="-1">
+          <span class="done-ico">{{ icon("check") }}</span>
+          <h3>You've been unsubscribed</h3>
+          <p>You won't receive any more Avardian news emails at this address. Thank you for your feedback.</p>
+          <p><a class="link-arrow" href="/">Back to the website {{ icon("arrow") }}</a></p>
+        </div>
+        <div class="enq-fail" hidden tabindex="-1">
+          <h3>We couldn't process that just now</h3>
+          <p>Please try again, or email us and we'll remove you right away:</p>
+          <p class="enq-fail-actions"><a class="btn btn-primary btn-sm" data-fallback="email" href="mailto:{{ settings.email }}">{{ icon("mail") }} Email us</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+  // The unsubscribe link in news emails carries the address: /unsubscribe/?email=name@example.com
+  (() => { const e = new URLSearchParams(location.search).get('email'); const i = document.getElementById('un-email'); if (e && i) i.value = e; })();
+</script>
