@@ -1,4 +1,4 @@
--- Avardian website: news subscribers, PDF requests and unsubscribes  (DRAFT, not yet run anywhere)
+-- Avardian website: news subscribers, PDF requests, unsubscribes and cookie choices  (DRAFT, not yet run anywhere)
 -- Run once in the Supabase dashboard: SQL Editor -> New query -> paste -> Run.
 -- The website only ever INSERTS rows with the public (anon) key. Nothing can be read
 -- without signing in as an admin. See docs/SUBSCRIBERS-FLOW.md.
@@ -120,3 +120,33 @@ create policy "admins read signups"        on public.newsletter_signups for sele
 create policy "admins manage requests"     on public.pdf_requests       for all    to authenticated using (public.is_admin()) with check (public.is_admin());
 create policy "admins manage unsubscribes" on public.unsubscribes       for all    to authenticated using (public.is_admin()) with check (public.is_admin());
 create policy "admins see admins"          on public.admins             for select to authenticated using (user_id = auth.uid());
+
+-- Cookie choices from the Consenti banner: one row each time a visitor saves a choice.
+-- Anonymous: a random visitor id made by the banner, never a name, email or IP address.
+-- Kept as proof of consent (DPDP / GDPR). See docs/COOKIE-CONSENTS.md.
+create table if not exists public.cookie_consents (
+  id          bigint generated always as identity primary key,
+  created_at  timestamptz not null default now(),
+  visitor_id  text not null check (visitor_id ~ '^[A-Za-z0-9_-]{8,64}$'),
+  consent_id  text check (consent_id ~ '^[A-Za-z0-9_-]{8,64}$'),
+  action      text not null check (action in ('accept_all', 'reject_all', 'custom', 'update')),
+  functional  boolean not null,
+  analytics   boolean not null,
+  gpc         boolean not null default false,          -- the browser sent a Global Privacy Control signal
+  page        text check (char_length(page) <= 500)
+);
+create index if not exists cookie_consents_created_at on public.cookie_consents (created_at desc);
+create index if not exists cookie_consents_visitor on public.cookie_consents (visitor_id, created_at desc);
+
+alter table public.cookie_consents enable row level security;
+drop policy if exists "website adds cookie choices" on public.cookie_consents;
+drop policy if exists "admins read cookie choices"  on public.cookie_consents;
+create policy "website adds cookie choices" on public.cookie_consents for insert to anon, authenticated with check (true);
+create policy "admins read cookie choices"  on public.cookie_consents for select to authenticated using (public.is_admin());
+
+-- Each visitor's latest choice (what the admin totals are based on). security_invoker keeps the
+-- admin-only rule of the table above.
+create or replace view public.cookie_consents_latest with (security_invoker = true) as
+  select distinct on (visitor_id) *
+    from public.cookie_consents
+   order by visitor_id, created_at desc;

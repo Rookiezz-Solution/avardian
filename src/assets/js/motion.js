@@ -86,43 +86,6 @@
     place();
   });
 
-  /* ---------- Banner particles: drifting nodes that link up when close ---------- */
-  all('.page-hero').forEach(host => {
-    const cv = document.createElement('canvas');
-    cv.className = 'particles'; cv.setAttribute('aria-hidden', 'true');
-    host.prepend(cv);
-    const ctx = cv.getContext('2d');
-    let w = 0, h = 0, pts = [], running = false, raf = 0;
-    const size = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      w = host.clientWidth; h = host.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(56, w * h / 16000));
-      pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .6 }));
-    };
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h);
-      for (const p of pts) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-      }
-      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-        const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 130) { ctx.strokeStyle = `rgba(127,203,243,${(1 - d / 130) * .28})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-      }
-      for (const p of pts) { ctx.fillStyle = 'rgba(127,203,243,.75)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
-      if (running) raf = requestAnimationFrame(draw);
-    };
-    size();
-    new ResizeObserver(size).observe(host);
-    new IntersectionObserver(([e]) => {
-      running = e.isIntersecting && !document.hidden;
-      cancelAnimationFrame(raf);
-      if (running) raf = requestAnimationFrame(draw);
-    }).observe(host);
-  });
-
   /* ---------- Auto-stagger: any list gets an index, so items added in the CMS join the sequence ---------- */
   all('.stagger, .hsteps, .principles, .mp-list, [data-stagger]').forEach(list =>
     [...list.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 12))));
@@ -182,28 +145,36 @@
     return total > 0 ? clamp(-sec.getBoundingClientRect().top / total, 0, 1) : 0;
   };
   let raf = 0;
+  const head = sec.querySelector('.tunnel-head'), list = sec.querySelector('.tunnel-list');
+  // cards fade out just below the heading, so they never pass over its words
+  const clip = () => list.style.setProperty('--clip', Math.round(head.offsetTop + head.offsetHeight + 8) + 'px');
   const draw = () => {
     raf = 0;
-    const u = toU(progress()), w = innerWidth, phone = w < 641;
+    const p = progress();
+    sec.classList.toggle('is-done', p > .97);  // "Explore all services" shows once every card has come through
+    const u = toU(p), w = innerWidth, phone = w < 641;
     const k = phone ? .28 : Math.min(1, w / 1240);
     cards.forEach((c, i) => {
       const t = u - i, side = c.dataset.side === 'l' ? -1 : 1;
       const fade = phone ? 0.8 : 0.95, out = phone ? 0.3 : 0.55;
-      const op = t < -5 || t > fade + out ? 0 : t < -4 ? t + 5 : t > fade ? 1 - (t - fade) / out : 1;
+      // only the front card and the next two are shown; further ones wait out of sight, so every visible card stays readable
+      const op = t < -3 || t > fade + out ? 0 : t < -2 ? t + 3 : t > fade ? 1 - (t - fade) / out : 1;
       const s = c.style;
-      s.setProperty('--z', ((t - 0.75) * 900).toFixed(0) + 'px');
-      s.setProperty('--x', (side * (40 + (t + 5) * 72) * k).toFixed(0) + 'px');
-      s.setProperty('--y', ((((i % 3) - 1) * 22) - (phone ? 0 : t * 14)).toFixed(0) + 'px');
-      s.setProperty('--ry', (-side * 12).toFixed(1) + 'deg');
+      s.setProperty('--z', ((t - 0.75) * (phone ? 520 : 480)).toFixed(0) + 'px');
+      s.setProperty('--x', (side * (60 + (t + 3) * 70) * k).toFixed(0) + 'px');
+      s.setProperty('--y', ((((i % 3) - 1) * 14) - (phone ? 0 : t * 10)).toFixed(0) + 'px');
+      s.setProperty('--ry', (-side * 8).toFixed(1) + 'deg');
       s.opacity = clamp(op, 0, 1).toFixed(3);
       s.zIndex = Math.round((t + 6) * 100);
+      c.classList.toggle('is-front', t > -0.5);
       c.classList.toggle('is-gone', op < .15);
     });
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
   addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', ask);
-  draw();
+  addEventListener('resize', () => { clip(); ask(); });
+  clip(); draw();
+  document.fonts && document.fonts.ready.then(clip);
   // keyboard users: bring a focused card to the front
   sec.addEventListener('focusin', e => {
     const c = e.target.closest('.tunnel-card'); if (!c) return;

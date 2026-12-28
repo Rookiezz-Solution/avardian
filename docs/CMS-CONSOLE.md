@@ -21,7 +21,8 @@ republishes the site in about a minute.
 | Section | What it changes |
 | --- | --- |
 | News & Updates | Announcements, articles, events and downloads on /news/, and the mascot's news board |
-| Pages | Home page text, services, colleges, inner pages, DPDP self-assessment questions, chat assistant answers, partners carousel |
+| Pages | Home page text, services, colleges, inner pages, DPDP self-assessment questions, partners carousel |
+| Chat assistant | Greeting, buttons shown when the chat opens, every answer (topics with keywords, links and follow-up buttons), the hint in the typing box |
 | Settings | Contact details, legal entity name, navigation, Google Analytics ID, form endpoint, mascot settings |
 
 Services marked **Coming soon** appear in menus and lists with a badge but get no page, form option or chat answer

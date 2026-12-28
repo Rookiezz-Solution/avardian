@@ -1,0 +1,49 @@
+{#- Animated illustration on the right of each page hero. Decorative only (aria-hidden); it overlays the hero, so it adds no height.
+    Included by page-hero.njk with `kind` set to one of: about, services, sectors, grc, dpdp, colleges, news, blog, careers, contact, process, legal, thanks, unsub, notfound. -#}
+{%- from "icons.njk" import icon -%}
+<div class="hero-art ha-{{ kind }}" aria-hidden="true">
+{%- if kind == "about" %}
+  <div class="ha-emblem"><span class="ha-ring r1"></span><span class="ha-ring r2"></span><span class="ha-ring r3"></span><span class="ha-core">{{ icon("shield") }}</span></div>
+  {%- for c in [["lock","Security"],["eye","Privacy"],["refresh","Resilience"]] %}<span class="ha-chip c{{ loop.index }}">{{ icon(c[0]) }}{{ c[1] }}</span>{% endfor %}
+{%- elif kind == "services" %}
+  <div class="ha-tiles">{% for s in services.items %}{% if loop.index <= 9 %}<span class="ha-tile" style="--i:{{ loop.index0 }}">{{ icon(s.icon) }}</span>{% endif %}{% endfor %}</div>
+{%- elif kind == "sectors" %}
+  <div class="ha-hub"><span class="ha-core">{{ icon("shield") }}</span>
+  {%- for s in home.sectors.items %}<span class="ha-spoke" style="--a:{{ loop.index0 * 60 - 90 }}deg;--i:{{ loop.index0 }}"><i></i><b style="rotate:{{ 90 - loop.index0 * 60 }}deg">{{ icon(s.icon) }}</b></span>{% endfor %}</div>
+{%- elif kind == "grc" %}
+  <div class="ha-card ha-check"><p class="ha-title">{{ icon("check") }} Readiness checklist</p>
+  {%- for f in home.grc.frameworks %}{% if loop.index <= 5 %}<p class="ha-row" style="--i:{{ loop.index0 }}"><span class="ha-box">{{ icon("check") }}</span>{{ f }}</p>{% endif %}{% endfor %}
+  <div class="ha-bar"><i></i></div></div>
+  <span class="ha-seal">{{ icon("shield") }}Audit ready</span>
+{%- elif kind == "dpdp" %}
+  <div class="ha-card ha-gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="trk"/><circle cx="60" cy="60" r="50" class="val" pathLength="100"/></svg>
+  <p class="ha-score"><b>DPDP</b><small>readiness score</small></p></div>
+  {%- for m in dpdp.meta %}<span class="ha-chip c{{ loop.index }}">{{ icon(["file","clock","lock"][loop.index0]) }}{{ m }}</span>{% endfor %}
+{%- elif kind == "colleges" %}
+  <div class="ha-card ha-term"><p class="ha-dots"><i></i><i></i><i></i><span>cyber-lab</span></p>
+  {%- for l in ["$ start lab --topic phishing","> analysing email headers…","> suspicious link found","$ report --to faculty"] %}<p class="ha-line" style="--i:{{ loop.index0 }}">{{ l }}</p>{% endfor %}</div>
+  <span class="ha-float">{{ icon("grad") }}</span>
+{%- elif kind == "news" %}
+  <div class="ha-feed">{% for t in ["Announcement","Guide","Event","Resource","Announcement","Guide","Event","Resource"] %}<div class="ha-card ha-post" style="--i:{{ loop.index0 }}"><span class="ha-tag">{{ t }}</span><i></i><i class="s"></i></div>{% endfor %}</div>
+{%- elif kind == "blog" %}
+  <div class="ha-doc ha-card"><span class="ha-pdf">PDF</span>{% for i in range(6) %}<i{% if i == 0 %} class="h"{% endif %}></i>{% endfor %}<span class="ha-lock">{{ icon("lock") }}</span></div>
+  <span class="ha-mail">{{ icon("mail") }}</span>
+{%- elif kind == "careers" %}
+  {%- for r in careers.roles %}<div class="ha-card ha-role" style="--i:{{ loop.index0 }}"><span class="ha-av">{{ icon("users") }}</span><p><b>{{ r.title }}</b><small>{{ r.team or "Sales" }}</small></p></div>{% endfor %}
+  <span class="ha-seal">{{ icon("sparkle") }}We are hiring</span>
+{%- elif kind == "contact" %}
+  <div class="ha-chat"><p class="ha-msg in" style="--i:0"><i></i><i class="s"></i></p><p class="ha-msg out" style="--i:1"><i></i></p><p class="ha-msg in ha-typing" style="--i:2"><b></b><b></b><b></b></p></div>
+  <span class="ha-float">{{ icon("mail") }}</span>
+{%- elif kind == "process" %}
+  <div class="ha-steps">{% for s in home.process.steps %}<div class="ha-step" style="--i:{{ loop.index0 }}"><span>{{ icon(s.icon) }}</span><b>{{ s.tag }}</b></div>{% endfor %}<i class="ha-line-v"></i></div>
+{%- elif kind == "legal" %}
+  <div class="ha-doc ha-card">{% for i in range(7) %}<i{% if i == 0 %} class="h"{% endif %}></i>{% endfor %}<span class="ha-scan"></span></div>
+  <span class="ha-float">{{ icon(artIcon or "scale") }}</span>
+{%- elif kind == "thanks" %}
+  <div class="ha-done"><span class="ha-ring r1"></span><span class="ha-ring r2"></span><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+{%- elif kind == "unsub" %}
+  <div class="ha-env">{{ icon("mail") }}<span class="ha-minus"></span></div>
+{%- elif kind == "notfound" %}
+  <p class="ha-404" data-t="404">404</p><span class="ha-float">{{ icon("link") }}</span>
+{%- endif %}
+</div>

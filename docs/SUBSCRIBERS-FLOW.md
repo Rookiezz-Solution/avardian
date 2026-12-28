@@ -72,6 +72,8 @@ A small page at `/admin/subscribers/`, separate from the content console, signin
 
 Optional: a Supabase Database Webhook on `unsubscribes` / `pdf_requests` can also email the team.
 
+Cookie banner choices use the same Supabase project: see `docs/COOKIE-CONSENTS.md`.
+
 ## 4. Before going live
 - Privacy Policy: mention news emails, PDF requests and how to unsubscribe (legal review).
 - Keep proof of consent: the forms store `consent` and the time.

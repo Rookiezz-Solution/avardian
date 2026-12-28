@@ -31,7 +31,7 @@
   const goHide = () => {
     clearTimeout(idle);
     close(false);
-    root.classList.remove('is-out', 'greet');
+    root.classList.remove('is-out', 'greet', 'avi-talk');
     bubble.classList.remove('show');
   };
   const restartIdle = () => {
@@ -43,6 +43,8 @@
   const jumpOut = () => {
     if (isOut()) return;
     root.classList.add('is-out');
+    root.classList.remove('avi-talk');
+    if (root.dataset.board) bubble.textContent = root.dataset.board;
     restartIdle();
     let greeted = greetedHere; greetedHere = true;
     try { greeted = greeted || sessionStorage.getItem('av-mascot-greeted') === '1'; if (localStorage.getItem('av-functional') === 'granted') sessionStorage.setItem('av-mascot-greeted', '1'); } catch {}
@@ -91,7 +93,21 @@
   root.hidden = false;
   // Peek in from the edge once the page settles; on the home page after a little scrolling, so the hero stays clear
   const hero = document.querySelector('.hero');
-  const arrive = () => root.classList.add('is-up');
+  const lines = [root.dataset.hello, root.dataset.tip].filter(Boolean);
+  let talked = false;
+  const sayHello = () => {
+    if (talked || !lines.length) return;
+    talked = true;
+    try { if (sessionStorage.getItem('av-mascot-hello') === '1') return; if (localStorage.getItem('av-functional') === 'granted') sessionStorage.setItem('av-mascot-hello', '1'); } catch {}
+    let k = 0;
+    const next = () => {
+      if (isOut() || k >= lines.length) { root.classList.remove('avi-talk'); if (!isOut()) bubble.classList.remove('show'); return; }
+      bubble.textContent = lines[k++]; root.classList.add('avi-talk'); bubble.classList.add('show');
+      setTimeout(next, 3800);
+    };
+    setTimeout(next, 900);
+  };
+  const arrive = () => { root.classList.add('is-up'); sayHello(); };
   let lastY = scrollY;
   addEventListener('scroll', () => {
     if (!root.classList.contains('is-up') && (!hero || scrollY > hero.offsetHeight * .35)) arrive();

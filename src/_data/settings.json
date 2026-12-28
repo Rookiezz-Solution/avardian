@@ -83,7 +83,9 @@
   "mascot": {
     "enabled": true,
     "name": "Avi",
-    "greeting": "Hi, I'm Avi! Tap my board for the latest news.",
+    "hello": "Hi, I'm Avi! 👋",
+    "tip": "I keep an eye on Avardian's news. Tap me to see what's new.",
+    "greeting": "Here's the latest from Avardian. Tap my board to read more.",
     "boardLabel": "News board",
     "items": 5
   },

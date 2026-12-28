@@ -2,6 +2,7 @@
   "name": "Avardian Assistant",
   "status": "Automated assistant · our team replies within one working day",
   "greeting": "Hi, I'm the Avardian assistant. I can point you to the right service, help you check your DPDP readiness, or put you in touch with our team. What would you like to do?",
+  "placeholder": "Ask about services, DPDP, ISO 27001…",
   "fallback": "I'm not sure I understood that. I can tell you about our services, DPDP compliance, standards such as ISO 27001, or connect you with the team.",
   "quickReplies": [
     "services",
@@ -340,7 +341,7 @@
         "work with you",
         "join"
       ],
-      "answer": "We're hiring for sales roles: Sales Intern (0–6 months of experience), Sales Manager (5–10 years) and Sales Partner (10+ years), with attractive incentives. You can apply on our Careers page.",
+      "answer": "We're hiring for sales roles: Sales Intern (0 to 6 months of experience), Sales Manager (5 to 10 years) and Sales Partner (10+ years), with attractive incentives. You can apply on our Careers page.",
       "links": [
         {
           "label": "See open positions",

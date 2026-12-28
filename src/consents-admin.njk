@@ -1,0 +1,223 @@
+---
+permalink: /admin/consents/index.html
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cookie consents · Avardian admin</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root{--ink:#0F1338;--night:#191970;--cobalt:#2563EB;--cyan:#0EA5E9;--muted:#4A5578;--line:#DCE3F5;--bg:#F4F6FC;--ok:#047857;--no:#B91C1C}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--night);color:#fff}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+  .bar img{height:26px;display:block}
+  .bar h1{font-size:1rem;margin:0;font-weight:600;color:#C9D3F2}
+  .bar .who{display:flex;gap:.75rem;align-items:center;font-size:.85rem;color:#C9D3F2}
+  main.wrap{padding-top:2rem;padding-bottom:4rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem}
+  .note{border-left:4px solid var(--cyan);background:#EFF8FE;padding:1rem 1.2rem;border-radius:10px;margin-bottom:1.5rem}
+  .note h2{margin:0 0 .3rem;font-size:1rem}
+  .note p{margin:.25rem 0}
+  code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85em;background:#EEF1FA;padding:.1rem .35rem;border-radius:5px}
+  form.login{max-width:380px;margin:3rem auto;display:grid;gap:.9rem}
+  form.login h2{margin:0;font-size:1.25rem}
+  label{display:grid;gap:.3rem;font-weight:600;font-size:.88rem}
+  input,select{font:inherit;padding:.6rem .75rem;border:1px solid #C7D2FE;border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #7DD3FC;outline-offset:2px}
+  button{white-space:nowrap;font:inherit;font-weight:600;border-radius:999px;padding:.55rem 1.1rem;border:1px solid var(--cobalt);background:var(--cobalt);color:#fff;cursor:pointer}
+  button.ghost{background:#fff;color:var(--night);border-color:#C7D2FE}
+  header button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+  button:disabled{opacity:.6;cursor:default}
+  .err{color:var(--no);font-size:.88rem;min-height:1.2em;margin:0}
+  .tools{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;justify-content:space-between;margin-bottom:1.25rem}
+  .tools .filters{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-bottom:1.5rem}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+  .stat b{display:block;font-size:1.7rem;line-height:1.15;color:var(--night)}
+  .stat span{font-size:.85rem;color:var(--muted)}
+  .meter{height:6px;border-radius:6px;background:#E5E9F6;margin-top:.55rem;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--cobalt)}
+  h2.sec{font-size:1.05rem;margin:0 0 .75rem}
+  .table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{text-align:left;padding:.65rem .85rem;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:#F8F9FE;font-weight:600;color:var(--muted);position:sticky;top:0}
+  tr:last-child td{border-bottom:0}
+  .yes{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+  .pill{display:inline-block;padding:.1rem .55rem;border-radius:999px;font-size:.78rem;font-weight:600;background:#EEF1FA;color:var(--night)}
+  .pill.accept_all{background:#DCFCE7;color:#065F46}.pill.reject_all{background:#FEE2E2;color:#991B1B}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.8rem;color:var(--muted)}
+  .empty{padding:2rem;text-align:center;color:var(--muted)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:640px){
+    .bar img{height:20px;width:auto}.bar h1{font-size:.9rem}
+    #who-email{display:none}
+    .stats{grid-template-columns:1fr 1fr;gap:.6rem}.stat b{font-size:1.35rem}
+    .tools,.tools .filters{width:100%}.tools .filters label{flex:1 1 140px}#csv{width:100%}
+  }
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div style="display:flex;align-items:center;gap:1rem"><img src="/assets/img/brand/avardian-wordmark-light.svg" alt="Avardian" width="156" height="26"><h1>Cookie consents</h1></div>
+    <div class="who" id="who" hidden><span id="who-email"></span><button type="button" class="ghost" id="signout">Sign out</button></div>
+  </div>
+</header>
+<main class="wrap">
+
+  <div class="note" id="not-set" hidden>
+    <h2>Supabase isn't connected yet</h2>
+    <p>This page shows the cookie choices visitors make on the website. It starts working once the Supabase project is set up: run <code>supabase/schema.sql</code>, then add the project URL and public key to <code>src/_data/settings.json</code>. Steps: <code>docs/COOKIE-CONSENTS.md</code>.</p>
+    <p>Until then, each visitor's choice stays only in their own browser.</p>
+  </div>
+
+  <form class="card login" id="login" hidden>
+    <h2>Sign in</h2>
+    <p style="margin:0;color:var(--muted);font-size:.9rem">Use your Avardian admin account (Supabase).</p>
+    <label>Email <input type="email" name="email" autocomplete="username" required></label>
+    <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+    <p class="err" id="login-err" role="alert"></p>
+    <button type="submit">Sign in</button>
+  </form>
+
+  <section id="app" hidden aria-labelledby="sum-h">
+    <div class="tools">
+      <div class="filters">
+        <label>Period
+          <select id="range">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="365">Last 12 months</option>
+            <option value="">All time</option>
+          </select>
+        </label>
+        <label>Choice
+          <select id="action">
+            <option value="">All choices</option>
+            <option value="accept_all">Accepted all</option>
+            <option value="reject_all">Rejected all</option>
+            <option value="custom">Chose categories</option>
+          </select>
+        </label>
+        <button type="button" class="ghost" id="reload">Refresh</button>
+      </div>
+      <button type="button" id="csv">Download CSV</button>
+    </div>
+
+    <h2 class="sec" id="sum-h">Each visitor's latest choice</h2>
+    <div class="stats" id="stats" aria-live="polite"></div>
+
+    <h2 class="sec">All choices, newest first</h2>
+    <p class="err" id="load-err" role="alert"></p>
+    <div class="table-wrap" tabindex="0" aria-label="Cookie choices">
+      <table>
+        <thead><tr><th scope="col">Date and time</th><th scope="col">Choice</th><th scope="col">Functional</th><th scope="col">Analytics</th><th scope="col">Privacy signal</th><th scope="col">Page</th><th scope="col">Visitor ID</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="mono" id="count" style="margin-top:.6rem"></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const URL_ = {{ (settings.supabaseUrl or "") | dump | safe }}.replace(/\/$/, '');
+  const KEY = {{ (settings.supabaseAnonKey or "") | dump | safe }};
+  const LIMIT = 5000;
+  const $ = id => document.getElementById(id);
+  const LABEL = { accept_all: 'Accepted all', reject_all: 'Rejected all', custom: 'Chose categories', update: 'Changed choice' };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  let session = null, rows = [];
+
+  if (!URL_ || !KEY) { $('not-set').hidden = false; return; }
+
+  try { session = JSON.parse(sessionStorage.getItem('av-admin-session') || 'null'); } catch { session = null; }
+  if (session && session.expires_at * 1000 < Date.now()) session = null;
+
+  const api = async (path, opts = {}) => {
+    const res = await fetch(URL_ + path, { ...opts, headers: { apikey: KEY, 'Content-Type': 'application/json', ...(session ? { Authorization: 'Bearer ' + session.access_token } : {}), ...(opts.headers || {}) } });
+    if (res.status === 401) { signOut(); throw new Error('Your session ended. Please sign in again.'); }
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || ('Error ' + res.status));
+    return res.status === 204 ? null : res.json();
+  };
+
+  const showLogin = () => { $('login').hidden = false; $('app').hidden = true; $('who').hidden = true; };
+  const showApp = () => { $('login').hidden = true; $('app').hidden = false; $('who').hidden = false; $('who-email').textContent = session.user?.email || ''; load(); };
+  function signOut() { session = null; sessionStorage.removeItem('av-admin-session'); showLogin(); }
+
+  $('login').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, btn = f.querySelector('button'); $('login-err').textContent = ''; btn.disabled = true;
+    try {
+      session = await api('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email: f.email.value.trim(), password: f.password.value }) });
+      if (!session.expires_at) session.expires_at = Math.floor(Date.now() / 1000) + (session.expires_in || 3600);
+      sessionStorage.setItem('av-admin-session', JSON.stringify(session)); f.reset(); showApp();
+    } catch (err) { session = null; $('login-err').textContent = /invalid/i.test(err.message) ? 'Wrong email or password.' : err.message; }
+    btn.disabled = false;
+  });
+  $('signout').addEventListener('click', signOut);
+
+  const since = () => { const d = $('range').value; return d ? new Date(Date.now() - d * 864e5).toISOString() : ''; };
+  async function load() {
+    $('load-err').textContent = ''; $('rows').innerHTML = '<tr><td colspan="7" class="empty">Loading…</td></tr>';
+    const q = ['select=created_at,visitor_id,consent_id,action,functional,analytics,gpc,page', 'order=created_at.desc', 'limit=' + LIMIT];
+    if (since()) q.push('created_at=gte.' + encodeURIComponent(since()));
+    if ($('action').value) q.push('action=eq.' + $('action').value);
+    try {
+      rows = await api('/rest/v1/cookie_consents?' + q.join('&'));
+      render();
+    } catch (err) {
+      $('rows').innerHTML = '<tr><td colspan="7" class="empty">Could not load the choices.</td></tr>';
+      $('load-err').textContent = /permission|policy/i.test(err.message) ? 'This account is not an admin. Ask for it to be added to the admins table.' : err.message;
+    }
+  }
+
+  function render() {
+    // Totals use each visitor's most recent choice in the period (rows are newest first)
+    const latest = new Map(); rows.forEach(r => { if (!latest.has(r.visitor_id)) latest.set(r.visitor_id, r); });
+    const L = [...latest.values()], n = L.length || 1, pct = k => Math.round(L.filter(r => r[k]).length / n * 100);
+    const byAction = a => L.filter(r => r.action === a).length;
+    const stat = (big, label, meter) => `<div class="stat"><b>${big}</b><span>${label}</span>${meter == null ? '' : `<div class="meter" aria-hidden="true"><i style="width:${meter}%"></i></div>`}</div>`;
+    $('stats').innerHTML = L.length ? [
+      stat(L.length.toLocaleString('en-IN'), 'visitors made a choice'),
+      stat(pct('analytics') + '%', 'allowed Analytics', pct('analytics')),
+      stat(pct('functional') + '%', 'allowed Functional', pct('functional')),
+      stat(byAction('accept_all').toLocaleString('en-IN'), 'accepted all'),
+      stat(byAction('reject_all').toLocaleString('en-IN'), 'rejected all'),
+      stat(byAction('custom').toLocaleString('en-IN'), 'chose categories')
+    ].join('') : '<div class="stat"><b>0</b><span>No choices in this period yet</span></div>';
+
+    const yn = v => v ? '<span class="yes">Allowed</span>' : '<span class="no">Refused</span>';
+    $('rows').innerHTML = rows.length ? rows.map(r => `<tr>
+      <td>${esc(new Date(r.created_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }))}</td>
+      <td><span class="pill ${esc(r.action)}">${esc(LABEL[r.action] || r.action)}</span></td>
+      <td>${yn(r.functional)}</td><td>${yn(r.analytics)}</td><td>${r.gpc ? 'Sent' : '-'}</td>
+      <td>${esc(r.page || '')}</td><td class="mono" title="${esc(r.visitor_id)}">${esc(r.visitor_id.slice(0, 13))}…</td></tr>`).join('')
+      : '<tr><td colspan="7" class="empty">No choices in this period yet.</td></tr>';
+    $('count').textContent = rows.length >= LIMIT ? `Showing the newest ${LIMIT.toLocaleString('en-IN')} choices. Pick a shorter period to see the rest.` : `${rows.length.toLocaleString('en-IN')} choices in this period.`;
+  }
+
+  $('range').addEventListener('change', load); $('action').addEventListener('change', load); $('reload').addEventListener('click', load);
+  $('csv').addEventListener('click', () => {
+    const cols = ['created_at', 'action', 'functional', 'analytics', 'gpc', 'page', 'visitor_id', 'consent_id'];
+    const cell = v => { const s = String(v ?? ''); return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? '"' + s.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"' : s; };
+    const csv = [cols.join(','), ...rows.map(r => cols.map(c => cell(r[c])).join(','))].join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = `avardian-cookie-consents-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  session ? showApp() : showLogin();
+})();
+</script>
+</body>
+</html>

@@ -7,8 +7,8 @@
   "rolesIntro": "Join a team helping organizations meet security and privacy standards with confidence.",
   "perk": "Attractive incentives",
   "roles": [
-    { "title": "Sales Intern", "experience": "0–6 months of experience", "team": "Sales", "summary": "", "open": true },
-    { "title": "Sales Manager", "experience": "5–10 years of experience", "team": "Sales", "summary": "", "open": true },
+    { "title": "Sales Intern", "experience": "0 to 6 months of experience", "team": "Sales", "summary": "", "open": true },
+    { "title": "Sales Manager", "experience": "5 to 10 years of experience", "team": "Sales", "summary": "", "open": true },
     { "title": "Sales Partner", "experience": "10+ years of experience", "team": "Sales", "summary": "", "open": true }
   ],
   "applyTitle": "Apply now",

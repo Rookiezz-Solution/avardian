@@ -32,7 +32,7 @@
   syncHead();
 
   /* ---------- Talk to Avardian: multi-step enquiry form ---------- */
-  const LABELS = { resource: 'Resource', position: 'Position', name: 'Name', email: 'Email', phone: 'Phone', organisation: 'Organisation', services: 'Services',
+  const LABELS = { resource: 'Resource', position: 'Position', name: 'Name', email: 'Email', phone: 'Phone', organisation: 'Organisation', region: 'Region', country: 'Country', services: 'Services',
     experience: 'Experience (years)', linkedin: 'LinkedIn / CV link', message: 'Message', reason: 'Reason', details: 'Details', subscribe: 'News updates', assessment: 'DPDP self-assessment' };
 
   /* Where forms go. Today every form is emailed to Avardian through FormSubmit.
@@ -66,6 +66,8 @@
       if (k === '_honey' || !String(v).trim()) continue;
       data[k] = data[k] ? `${data[k]}, ${v}` : String(v).trim();
     }
+    if (data.phone && data.phone_code && !data.phone.startsWith('+')) data.phone = `${data.phone_code} ${data.phone}`;
+    delete data.phone_code;
     return data;
   };
   const summaryText = data => Object.keys(LABELS).filter(k => data[k]).map(k => `${LABELS[k]}: ${data[k]}`).join('\n');
@@ -88,6 +90,7 @@
     const err = (name, bad) => {
       const p = one(`[data-error-for="${name}"]`, f); if (p) p.hidden = !bad;
       all(`[name="${name}"]`, f).forEach(i => bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'));
+      if (name === 'services') one('[data-ms]', f)?.classList.toggle('has-error', bad);
       return bad;
     };
     const valid = (i, focus = true) => {
@@ -100,7 +103,7 @@
         if (!bad && inp.type === 'tel') bad = (v.match(/\d/g) || []).length < 7;
         ok = !err(inp.name, bad) && ok;
       });
-      if (!ok && focus) one('[aria-invalid=true]', s)?.focus();
+      if (!ok && focus) { const b = one('[aria-invalid=true]', s); (b?.closest('.ms.js:not(.open)') ? one('.ms-btn', s) : b)?.focus(); }
       return ok;
     };
     // errors clear as soon as a field is fixed (while typing), so the layout doesn't jump under the next click
@@ -116,7 +119,58 @@
       if (e.key === 'Enter' && e.target.tagName === 'INPUT' && cur < steps.length - 1) { e.preventDefault(); next.click(); }
     });
     show(0); syncAgree();
-    f.avReset = () => { f.reset(); f.classList.remove('sent'); one('.enq-done', f).hidden = true; one('.enq-fail', f).hidden = true; all('[aria-invalid]', f).forEach(i => i.removeAttribute('aria-invalid')); all('.field-error', f).forEach(p => p.hidden = true); show(0); syncAgree(); };
+
+    /* Services: a dropdown of checkboxes; picks show as removable tags under it */
+    const ms = one('[data-ms]', f);
+        if (ms) {
+      const btn = one('.ms-btn', ms), panel = one('.ms-panel', ms), chips = one('.ms-chips', ms), txt = one('.ms-text', ms);
+      ms.classList.add('js');
+      const boxes = all('input[name=services]', ms);
+      const setOpen = o => { ms.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
+      btn.addEventListener('click', () => { setOpen(!ms.classList.contains('open')); if (ms.classList.contains('open')) boxes[0].focus({ preventScroll: true }); });
+      const sync = () => {
+        const on = boxes.filter(b => b.checked);
+        txt.textContent = on.length ? `${on.length} service${on.length > 1 ? 's' : ''} selected` : 'Select services';
+        ms.classList.toggle('has-picks', !!on.length);
+        chips.replaceChildren(...on.map(b => {
+          const li = document.createElement('li'), x = document.createElement('button');
+          x.type = 'button'; x.className = 'ms-chip'; x.textContent = b.value; x.setAttribute('aria-label', `Remove ${b.value}`);
+          x.addEventListener('click', () => { b.checked = false; b.dispatchEvent(new Event('change', { bubbles: true })); btn.focus(); });
+          li.append(x); return li;
+        }));
+      };
+      boxes.forEach(b => b.addEventListener('change', sync));
+      document.addEventListener('click', e => { if (!ms.contains(e.target)) setOpen(false); });
+      ms.addEventListener('keydown', e => { if (e.key === 'Escape' && ms.classList.contains('open')) { e.stopPropagation(); setOpen(false); btn.focus(); } });
+      f.avSyncMs = sync; sync();
+    }
+
+    /* Region -> country list for that region -> phone country code follows the country */
+    const region = one('[data-region]', f), country = one('[data-country-list]', f), code = one('.tel-code', f);
+    if (region && country) {
+      const groups = all('optgroup', country).map(g => ({ label: g.label, opts: all('option', g).map(o => o.cloneNode(true)) }));
+      const fill = keep => {
+        const g = groups.find(x => x.label === region.value) || groups[0];
+        country.replaceChildren(...g.opts.map(o => o.cloneNode(true)));
+        const want = keep && [...country.options].find(o => o.text === keep);
+        (want || country.options[0]).selected = true;
+        setCode();
+      };
+      const setCode = () => {
+        if (!code) return;
+        const o = [...code.options].find(x => x.dataset.country === country.value);
+        if (o) o.selected = true;
+        showCode();
+      };
+      const showCode = () => { const v = code && one('.tel-code-val', f); if (v) v.textContent = code.value; };
+      code?.addEventListener('change', showCode);
+      region.addEventListener('change', () => fill());
+      country.addEventListener('change', setCode);
+      f.avSyncLoc = () => fill(country.querySelector('option[selected]')?.text || 'India');
+      fill(country.value);
+    }
+
+    f.avReset = () => { f.reset(); f.avSyncMs?.(); f.avSyncLoc?.(); f.classList.remove('sent'); one('.enq-done', f).hidden = true; one('.enq-fail', f).hidden = true; all('[aria-invalid]', f).forEach(i => i.removeAttribute('aria-invalid')); all('.field-error', f).forEach(p => p.hidden = true); show(0); syncAgree(); };
 
     const fallbacks = data => {
       const body = summaryText(data);
@@ -164,7 +218,7 @@
   // Prefill: pick services and attach a note (used by service pages, the chat and the DPDP check)
   const prefill = (f, { service, assessment, message } = {}) => {
     if (!f) return;
-    if (service) all('[name=services]', f).forEach(c => { if (c.value.toLowerCase() === String(service).toLowerCase()) c.checked = true; });
+    if (service) all('[name=services]', f).forEach(c => { if (c.value.toLowerCase() === String(service).toLowerCase()) { c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); } });
     if (assessment) f.assessment.value = assessment;
     if (message && f.message && !f.message.value) f.message.value = message;
   };
@@ -395,12 +449,6 @@
     });
   });
 
-  /* ---------- Cookie settings: show the consent banner again ---------- */
-  document.addEventListener('click', e => {
-    if (!e.target.closest('[data-cookie-settings]')) return;
-    const b = one('#consent'); if (b) { b.hidden = false; one('button', b)?.focus(); }
-  });
-
   /* ---------- Copy link buttons ---------- */
   document.addEventListener('click', async e => {
     const b = e.target.closest('[data-copy-link]'); if (!b) return;
@@ -446,7 +494,7 @@
   const cards = [...document.querySelectorAll('.stack-card')];
   const links = [...document.querySelectorAll('.stack-nav a')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let ticking = false;
+  let ticking = false, shown = -1;
   const frame = () => {
     ticking = false;
     const max = root.scrollHeight - innerHeight;
@@ -465,8 +513,30 @@
       }
     });
     links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+    // keep the current service visible inside the side list when the list is taller than its space
+    const nav = links[0]?.closest('.stack-nav'), on = links[current];
+    if (nav && on && current !== shown && nav.scrollHeight > nav.clientHeight + 2) {
+      shown = current;
+      const want = on.offsetTop - nav.offsetTop - (nav.clientHeight - on.offsetHeight) / 2;
+      nav.scrollTo({ top: Math.max(0, want), behavior: reduce ? 'auto' : 'smooth' });
+    }
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  // The list beside the stack: jump to any card, forwards or back. Pinned (sticky) cards report their pinned spot,
+  // so read each card's real place on the page by unpinning them for a moment, then scroll there smoothly.
+  const homeOf = i => {
+    cards.forEach(c => { c.style.position = 'relative'; c.style.top = '0px'; });
+    const y = cards[i].getBoundingClientRect().top + scrollY;
+    cards.forEach(c => { c.style.position = ''; c.style.top = ''; });
+    return y - (parseFloat(getComputedStyle(cards[i]).top) || 0);
+  };
+  links.forEach((a, i) => a.addEventListener('click', e => {
+    if (!cards[i]) return;
+    e.preventDefault();
+    scrollTo({ top: Math.ceil(homeOf(i)) + 2, behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', a.hash);
+    if (e.detail === 0) cards[i].querySelector('a')?.focus({ preventScroll: true }); // keyboard: move focus along too
+  }));
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   frame();

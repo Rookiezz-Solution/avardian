@@ -18,14 +18,32 @@
       <div class="fld"><label for="{{ fid }}-last"><span class="lbl">Last name <span class="req">*</span></span><input id="{{ fid }}-last" name="last_name" required autocomplete="family-name"></label><p class="field-error" data-error-for="last_name" hidden>Please enter your last name.</p></div>
     </div>
     <div class="row">
-      <div class="fld"><label for="{{ fid }}-phone"><span class="lbl">Phone <span class="req">*</span></span><input id="{{ fid }}-phone" type="tel" name="phone" required autocomplete="tel" placeholder="+91"></label><p class="field-error" data-error-for="phone" hidden>Please enter a valid phone number.</p></div>
+      <div class="fld"><label for="{{ fid }}-region"><span class="lbl">Region <span class="req">*</span></span>
+        <select id="{{ fid }}-region" name="region" required data-region>
+          {%- for r in countries.regions %}<option{% if r.region == countries.defaultRegion %} selected{% endif %}>{{ r.region }}</option>{% endfor %}
+        </select></label></div>
+      <div class="fld"><label for="{{ fid }}-country"><span class="lbl">Country / nationality <span class="req">*</span></span>
+        <select id="{{ fid }}-country" name="country" required autocomplete="country-name" data-country-list>
+          {%- for r in countries.regions %}<optgroup label="{{ r.region }}">{% for c in r.countries %}<option data-dial="{{ c.dial }}"{% if c.name == countries.defaultCountry %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</optgroup>{% endfor %}
+        </select></label><p class="field-error" data-error-for="country" hidden>Please choose your country.</p></div>
+    </div>
+    <div class="row">
+      <div class="fld"><label for="{{ fid }}-phone"><span class="lbl">Phone <span class="req">*</span></span></label>
+        <div class="tel-wrap">
+          <label class="sr-only" for="{{ fid }}-code">Country code</label>
+          <span class="tel-code-box"><span class="tel-code-val" aria-hidden="true">+91</span><select id="{{ fid }}-code" name="phone_code" class="tel-code" autocomplete="tel-country-code">
+            {%- for r in countries.regions %}{% for c in r.countries %}<option value="{{ c.dial }}" data-country="{{ c.name }}"{% if c.name == countries.defaultCountry %} selected{% endif %}>{{ c.dial }} {{ c.name }}</option>{% endfor %}{% endfor %}
+          </select></span>
+          <input id="{{ fid }}-phone" type="tel" name="phone" required autocomplete="tel-national" inputmode="tel" placeholder="Phone number">
+        </div><p class="field-error" data-error-for="phone" hidden>Please enter a valid phone number.</p></div>
       <div class="fld"><label for="{{ fid }}-email"><span class="lbl">Email <span class="req">*</span></span><input id="{{ fid }}-email" type="email" name="email" required autocomplete="email"></label><p class="field-error" data-error-for="email" hidden>Please enter a valid email address.</p></div>
     </div>
     <label for="{{ fid }}-org"><span class="lbl">Organisation <span class="req">*</span></span><input id="{{ fid }}-org" name="organisation" required autocomplete="organization"></label>
     <p class="field-error" data-error-for="organisation" hidden>Please enter your organisation's name.</p>
-    <div class="q">
+    <div class="q ms" data-ms>
       <p class="q-label" id="{{ fid }}-svc">Services <span class="req">*</span> <small>Choose one or more</small></p>
-      <div class="opts" role="group" aria-labelledby="{{ fid }}-svc">
+      <button type="button" class="ms-btn" id="{{ fid }}-svc-btn" aria-expanded="false" aria-controls="{{ fid }}-svc-list" aria-describedby="{{ fid }}-svc"><span class="ms-text">Select services</span><svg class="ms-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ms-panel opts" id="{{ fid }}-svc-list" role="group" aria-labelledby="{{ fid }}-svc">
         {%- for s in services.items | liveOnly %}
         <label class="opt"><input type="checkbox" name="services" value="{{ s.title }}"><span>{{ s.title }}</span></label>
         {%- endfor %}
@@ -33,6 +51,7 @@
         <label class="opt"><input type="checkbox" name="services" value="Academic partnership"><span>Academic partnership</span></label>
         <label class="opt"><input type="checkbox" name="services" value="Not sure yet"><span>Not sure yet</span></label>
       </div>
+      <ul class="ms-chips" aria-label="Selected services"></ul>
       <p class="field-error" data-error-for="services" hidden>Please choose at least one service.</p>
     </div>
     <label class="consent-check" for="{{ fid }}-consent"><input id="{{ fid }}-consent" type="checkbox" name="consent" value="Yes" required><span>I agree that Avardian may use these details to respond to my enquiry, as described in the <a href="/privacy-policy/" target="_blank">Privacy Policy</a>. <span class="req">*</span></span></label>

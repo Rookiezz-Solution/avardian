@@ -60,7 +60,7 @@
 <main id="main">
 {{ content | safe }}
 </main>
-{%- if clients.items and clients.items.length %}
+{%- if page.url == "/" and clients.items and clients.items.length %}
 <section class="partners" aria-labelledby="partners-h">
   <div class="wrap">
     <header class="sec-head reveal"><p class="eyebrow">Partnerships</p><h2 id="partners-h">{{ clients.title }}</h2>{% if clients.intro %}<p>{{ clients.intro }}</p>{% endif %}</header>
@@ -102,13 +102,12 @@
     <div><h2 class="foot-h">Legal</h2>
       <a href="/privacy-policy/">Privacy Policy</a>
       <a href="/terms/">Terms and Conditions</a>
-      <a href="/cookie-policy/">Cookie Policy</a>
       <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>
     </div>
   </div>
   <div class="wrap foot-bar">
     <span>© <span id="yr">2026</span> {{ settings.legalName or settings.siteName }}. All rights reserved.</span>
-    <nav class="foot-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/cookie-policy/">Cookies</a></nav>
+    <nav class="foot-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></nav>
     <ul class="socials" aria-label="{{ settings.siteName }} on social media">
       {%- for s in settings.socials %}{% if s.url %}
       <li><a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" title="{{ s.label }}" data-track="contact_click" data-label="social_{{ s.platform }}">{{ social(s.platform) }}</a></li>
@@ -136,21 +135,10 @@
 </dialog>
 {%- endif %}
 
-<div class="consent" id="consent" hidden role="dialog" aria-labelledby="consent-h">
-  <div class="cs-text">
-    <p id="consent-h" class="cs-h">Cookies on this site</p>
-    <p>Optional cookies help us remember what you have already seen and understand how the site is used. Nothing optional is set until you choose. <a href="/cookie-policy/">Cookie Policy</a></p>
-    <fieldset class="cs-cats" hidden>
-      <legend class="sr-only">Choose cookies by category</legend>
-      <label><input type="checkbox" checked disabled> Strictly necessary <small>Always on</small></label>
-      <label><input type="checkbox" name="functional"> Functional <small>Remembers what you've seen</small></label>
-      <label><input type="checkbox" name="analytics"> Analytics <small>How visitors use the site</small></label>
-    </fieldset>
-  </div>
-  <div class="cs-btns"><button type="button" class="btn btn-sm btn-outline" data-consent="denied">Reject all</button><button type="button" class="btn btn-sm btn-outline" data-consent-choose aria-expanded="false">Choose</button><button type="button" class="btn btn-sm btn-primary" data-consent="granted">Accept all</button></div>
-</div>
 <button type="button" class="cookie-fab" data-cookie-settings aria-label="Cookie settings" title="Cookie settings">{{ icon("cookie") }}</button>
 <script>window.AV_BACKEND = { supabaseUrl: {{ (settings.supabaseUrl or "") | dump | safe }}, supabaseAnonKey: {{ (settings.supabaseAnonKey or "") | dump | safe }} };</script>
+<script src="/assets/vendor/consenti/consenti.umd.js" defer></script>
+<script src="/assets/js/cookies.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 <script src="/assets/js/interactive.js" defer></script>
 <script src="/assets/js/motion.js" defer></script>

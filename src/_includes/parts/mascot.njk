@@ -4,7 +4,7 @@
     clicking it opens a panel listing them. Settings live under "News mascot" in Site Settings. #}
 {%- set m = settings.mascot %}
 {%- set posts = collections.news | limit(m.items or 5) %}
-<div class="mascot" id="mascot" hidden>
+<div class="mascot" id="mascot" data-hello="{{ m.hello }}" data-tip="{{ m.tip }}" data-board="{{ m.greeting }}" hidden>
   <p class="mascot-bubble" aria-hidden="true">{{ m.greeting }}</p>
 
   <button class="mascot-board" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mascot-panel"
@@ -16,7 +16,7 @@
     <span class="mb-hint" aria-hidden="true">Tap to read {{ icon("arrow") }}</span>
   </button>
 
-  <img class="mascot-char" src="/assets/img/mascot/avi.webp" alt="" width="135" height="180" decoding="async">
+  <img class="mascot-char" src="/assets/img/mascot/avi.webp?v=2" alt="" width="135" height="180" decoding="async">
 
   <button class="mascot-peek" type="button" aria-controls="mascot-panel" aria-label="{{ m.name }} is peeking: show the {{ m.boardLabel or 'news board' }}"><b class="pk-badge" hidden aria-hidden="true"></b></button>
   <button class="mascot-hide" type="button" aria-label="Send {{ m.name }} back into hiding">{{ icon("x") }}</button>

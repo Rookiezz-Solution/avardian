@@ -1,12 +1,18 @@
 {% from "icons.njk" import icon %}
-<section class="dark page-hero{% if heroImage %} has-media{% endif %}">
+{#- Each page gets its own animated illustration (parts/hero-art.njk). Set heroArt on a page to override. -#}
+{%- set artMap = {"/about/":"about","/services/":"services","/sectors/":"sectors","/grc/":"grc","/dpdp-assessment/":"dpdp","/colleges/":"colleges","/news/":"news","/blog/":"blog","/careers/":"careers","/contact/":"contact","/how-we-work/":"process","/thank-you/":"thanks","/unsubscribe/":"unsub","/404.html":"notfound","/privacy-policy/":"legal","/terms/":"legal"} -%}
+{%- set legalIcon = {"/privacy-policy/":"lock","/terms/":"scale"}[page.url] -%}
+{%- set kind = heroArt or (artMap[page.url] if not heroImage) -%}
+{%- if not kind and not heroImage -%}{%- if page.url.startsWith("/news/") %}{% set kind = "news" %}{% elif page.url.startsWith("/blog/") %}{% set kind = "blog" %}{% endif -%}{%- endif %}
+<section class="dark page-hero{% if heroImage %} has-media{% endif %}"{% if kind %} data-art="{{ kind }}"{% endif %}>
   {% if heroBg %}<img class="hero-photo" src="{{ heroBg }}" alt="" aria-hidden="true" data-parallax>{% endif %}
   <div class="grid-bg" aria-hidden="true"></div><div class="grid-cells" aria-hidden="true"></div>
   <div class="glow glow-a" aria-hidden="true"></div><div class="beam" aria-hidden="true"></div>
+  {% if kind %}<div class="wrap ha-wrap">{% set artIcon = legalIcon %}{% include "parts/hero-art.njk" %}</div>{% endif %}
   <div class="wrap{% if heroImage %} page-hero-split{% endif %}">
     <div class="stagger">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{% for c in crumbs %}<span aria-hidden="true">/</span>{% if c.url %}<a href="{{ c.url }}">{{ c.label }}</a>{% else %}<span aria-current="page">{{ c.label }}</span>{% endif %}{% endfor %}</nav>
-      {% if heroIcon %}<div class="hero-icon">{{ icon(heroIcon) }}</div>{% endif %}
+      {% if heroIcon and not kind %}<div class="hero-icon">{{ icon(heroIcon) }}</div>{% endif %}
       {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
       <h1 class="split-words">{{ heroTitle }}</h1>
       {% if heroText %}<p class="lead">{{ heroText }}</p>{% endif %}

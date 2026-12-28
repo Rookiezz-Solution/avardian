@@ -1,0 +1,765 @@
+{
+ "defaultRegion": "India & South Asia",
+ "defaultCountry": "India",
+ "regions": [
+  {
+   "region": "India & South Asia",
+   "countries": [
+    {
+     "name": "India",
+     "dial": "+91"
+    },
+    {
+     "name": "Afghanistan",
+     "dial": "+93"
+    },
+    {
+     "name": "Bangladesh",
+     "dial": "+880"
+    },
+    {
+     "name": "Bhutan",
+     "dial": "+975"
+    },
+    {
+     "name": "Maldives",
+     "dial": "+960"
+    },
+    {
+     "name": "Nepal",
+     "dial": "+977"
+    },
+    {
+     "name": "Pakistan",
+     "dial": "+92"
+    },
+    {
+     "name": "Sri Lanka",
+     "dial": "+94"
+    }
+   ]
+  },
+  {
+   "region": "Middle East",
+   "countries": [
+    {
+     "name": "United Arab Emirates",
+     "dial": "+971"
+    },
+    {
+     "name": "Bahrain",
+     "dial": "+973"
+    },
+    {
+     "name": "Iran",
+     "dial": "+98"
+    },
+    {
+     "name": "Iraq",
+     "dial": "+964"
+    },
+    {
+     "name": "Israel",
+     "dial": "+972"
+    },
+    {
+     "name": "Jordan",
+     "dial": "+962"
+    },
+    {
+     "name": "Kuwait",
+     "dial": "+965"
+    },
+    {
+     "name": "Lebanon",
+     "dial": "+961"
+    },
+    {
+     "name": "Oman",
+     "dial": "+968"
+    },
+    {
+     "name": "Palestine",
+     "dial": "+970"
+    },
+    {
+     "name": "Qatar",
+     "dial": "+974"
+    },
+    {
+     "name": "Saudi Arabia",
+     "dial": "+966"
+    },
+    {
+     "name": "Syria",
+     "dial": "+963"
+    },
+    {
+     "name": "Turkey",
+     "dial": "+90"
+    },
+    {
+     "name": "Yemen",
+     "dial": "+967"
+    }
+   ]
+  },
+  {
+   "region": "Asia Pacific",
+   "countries": [
+    {
+     "name": "Australia",
+     "dial": "+61"
+    },
+    {
+     "name": "Brunei",
+     "dial": "+673"
+    },
+    {
+     "name": "Cambodia",
+     "dial": "+855"
+    },
+    {
+     "name": "China",
+     "dial": "+86"
+    },
+    {
+     "name": "Fiji",
+     "dial": "+679"
+    },
+    {
+     "name": "Hong Kong",
+     "dial": "+852"
+    },
+    {
+     "name": "Indonesia",
+     "dial": "+62"
+    },
+    {
+     "name": "Japan",
+     "dial": "+81"
+    },
+    {
+     "name": "Kazakhstan",
+     "dial": "+7"
+    },
+    {
+     "name": "Kyrgyzstan",
+     "dial": "+996"
+    },
+    {
+     "name": "Laos",
+     "dial": "+856"
+    },
+    {
+     "name": "Macau",
+     "dial": "+853"
+    },
+    {
+     "name": "Malaysia",
+     "dial": "+60"
+    },
+    {
+     "name": "Mongolia",
+     "dial": "+976"
+    },
+    {
+     "name": "Myanmar",
+     "dial": "+95"
+    },
+    {
+     "name": "New Zealand",
+     "dial": "+64"
+    },
+    {
+     "name": "Papua New Guinea",
+     "dial": "+675"
+    },
+    {
+     "name": "Philippines",
+     "dial": "+63"
+    },
+    {
+     "name": "Singapore",
+     "dial": "+65"
+    },
+    {
+     "name": "South Korea",
+     "dial": "+82"
+    },
+    {
+     "name": "Taiwan",
+     "dial": "+886"
+    },
+    {
+     "name": "Tajikistan",
+     "dial": "+992"
+    },
+    {
+     "name": "Thailand",
+     "dial": "+66"
+    },
+    {
+     "name": "Timor-Leste",
+     "dial": "+670"
+    },
+    {
+     "name": "Turkmenistan",
+     "dial": "+993"
+    },
+    {
+     "name": "Uzbekistan",
+     "dial": "+998"
+    },
+    {
+     "name": "Vietnam",
+     "dial": "+84"
+    }
+   ]
+  },
+  {
+   "region": "Europe",
+   "countries": [
+    {
+     "name": "United Kingdom",
+     "dial": "+44"
+    },
+    {
+     "name": "Ireland",
+     "dial": "+353"
+    },
+    {
+     "name": "Albania",
+     "dial": "+355"
+    },
+    {
+     "name": "Andorra",
+     "dial": "+376"
+    },
+    {
+     "name": "Armenia",
+     "dial": "+374"
+    },
+    {
+     "name": "Austria",
+     "dial": "+43"
+    },
+    {
+     "name": "Azerbaijan",
+     "dial": "+994"
+    },
+    {
+     "name": "Belarus",
+     "dial": "+375"
+    },
+    {
+     "name": "Belgium",
+     "dial": "+32"
+    },
+    {
+     "name": "Bosnia and Herzegovina",
+     "dial": "+387"
+    },
+    {
+     "name": "Bulgaria",
+     "dial": "+359"
+    },
+    {
+     "name": "Croatia",
+     "dial": "+385"
+    },
+    {
+     "name": "Cyprus",
+     "dial": "+357"
+    },
+    {
+     "name": "Czechia",
+     "dial": "+420"
+    },
+    {
+     "name": "Denmark",
+     "dial": "+45"
+    },
+    {
+     "name": "Estonia",
+     "dial": "+372"
+    },
+    {
+     "name": "Finland",
+     "dial": "+358"
+    },
+    {
+     "name": "France",
+     "dial": "+33"
+    },
+    {
+     "name": "Georgia",
+     "dial": "+995"
+    },
+    {
+     "name": "Germany",
+     "dial": "+49"
+    },
+    {
+     "name": "Greece",
+     "dial": "+30"
+    },
+    {
+     "name": "Hungary",
+     "dial": "+36"
+    },
+    {
+     "name": "Iceland",
+     "dial": "+354"
+    },
+    {
+     "name": "Italy",
+     "dial": "+39"
+    },
+    {
+     "name": "Kosovo",
+     "dial": "+383"
+    },
+    {
+     "name": "Latvia",
+     "dial": "+371"
+    },
+    {
+     "name": "Liechtenstein",
+     "dial": "+423"
+    },
+    {
+     "name": "Lithuania",
+     "dial": "+370"
+    },
+    {
+     "name": "Luxembourg",
+     "dial": "+352"
+    },
+    {
+     "name": "Malta",
+     "dial": "+356"
+    },
+    {
+     "name": "Moldova",
+     "dial": "+373"
+    },
+    {
+     "name": "Monaco",
+     "dial": "+377"
+    },
+    {
+     "name": "Montenegro",
+     "dial": "+382"
+    },
+    {
+     "name": "Netherlands",
+     "dial": "+31"
+    },
+    {
+     "name": "North Macedonia",
+     "dial": "+389"
+    },
+    {
+     "name": "Norway",
+     "dial": "+47"
+    },
+    {
+     "name": "Poland",
+     "dial": "+48"
+    },
+    {
+     "name": "Portugal",
+     "dial": "+351"
+    },
+    {
+     "name": "Romania",
+     "dial": "+40"
+    },
+    {
+     "name": "Russia",
+     "dial": "+7"
+    },
+    {
+     "name": "San Marino",
+     "dial": "+378"
+    },
+    {
+     "name": "Serbia",
+     "dial": "+381"
+    },
+    {
+     "name": "Slovakia",
+     "dial": "+421"
+    },
+    {
+     "name": "Slovenia",
+     "dial": "+386"
+    },
+    {
+     "name": "Spain",
+     "dial": "+34"
+    },
+    {
+     "name": "Sweden",
+     "dial": "+46"
+    },
+    {
+     "name": "Switzerland",
+     "dial": "+41"
+    },
+    {
+     "name": "Ukraine",
+     "dial": "+380"
+    }
+   ]
+  },
+  {
+   "region": "North America",
+   "countries": [
+    {
+     "name": "United States",
+     "dial": "+1"
+    },
+    {
+     "name": "Canada",
+     "dial": "+1"
+    },
+    {
+     "name": "Mexico",
+     "dial": "+52"
+    }
+   ]
+  },
+  {
+   "region": "Latin America & Caribbean",
+   "countries": [
+    {
+     "name": "Argentina",
+     "dial": "+54"
+    },
+    {
+     "name": "Bahamas",
+     "dial": "+1"
+    },
+    {
+     "name": "Barbados",
+     "dial": "+1"
+    },
+    {
+     "name": "Belize",
+     "dial": "+501"
+    },
+    {
+     "name": "Bolivia",
+     "dial": "+591"
+    },
+    {
+     "name": "Brazil",
+     "dial": "+55"
+    },
+    {
+     "name": "Chile",
+     "dial": "+56"
+    },
+    {
+     "name": "Colombia",
+     "dial": "+57"
+    },
+    {
+     "name": "Costa Rica",
+     "dial": "+506"
+    },
+    {
+     "name": "Cuba",
+     "dial": "+53"
+    },
+    {
+     "name": "Dominican Republic",
+     "dial": "+1"
+    },
+    {
+     "name": "Ecuador",
+     "dial": "+593"
+    },
+    {
+     "name": "El Salvador",
+     "dial": "+503"
+    },
+    {
+     "name": "Guatemala",
+     "dial": "+502"
+    },
+    {
+     "name": "Guyana",
+     "dial": "+592"
+    },
+    {
+     "name": "Haiti",
+     "dial": "+509"
+    },
+    {
+     "name": "Honduras",
+     "dial": "+504"
+    },
+    {
+     "name": "Jamaica",
+     "dial": "+1"
+    },
+    {
+     "name": "Nicaragua",
+     "dial": "+505"
+    },
+    {
+     "name": "Panama",
+     "dial": "+507"
+    },
+    {
+     "name": "Paraguay",
+     "dial": "+595"
+    },
+    {
+     "name": "Peru",
+     "dial": "+51"
+    },
+    {
+     "name": "Puerto Rico",
+     "dial": "+1"
+    },
+    {
+     "name": "Suriname",
+     "dial": "+597"
+    },
+    {
+     "name": "Trinidad and Tobago",
+     "dial": "+1"
+    },
+    {
+     "name": "Uruguay",
+     "dial": "+598"
+    },
+    {
+     "name": "Venezuela",
+     "dial": "+58"
+    }
+   ]
+  },
+  {
+   "region": "Africa",
+   "countries": [
+    {
+     "name": "Algeria",
+     "dial": "+213"
+    },
+    {
+     "name": "Angola",
+     "dial": "+244"
+    },
+    {
+     "name": "Benin",
+     "dial": "+229"
+    },
+    {
+     "name": "Botswana",
+     "dial": "+267"
+    },
+    {
+     "name": "Burkina Faso",
+     "dial": "+226"
+    },
+    {
+     "name": "Burundi",
+     "dial": "+257"
+    },
+    {
+     "name": "Cameroon",
+     "dial": "+237"
+    },
+    {
+     "name": "Cape Verde",
+     "dial": "+238"
+    },
+    {
+     "name": "Central African Republic",
+     "dial": "+236"
+    },
+    {
+     "name": "Chad",
+     "dial": "+235"
+    },
+    {
+     "name": "Comoros",
+     "dial": "+269"
+    },
+    {
+     "name": "Congo",
+     "dial": "+242"
+    },
+    {
+     "name": "Côte d'Ivoire",
+     "dial": "+225"
+    },
+    {
+     "name": "DR Congo",
+     "dial": "+243"
+    },
+    {
+     "name": "Djibouti",
+     "dial": "+253"
+    },
+    {
+     "name": "Egypt",
+     "dial": "+20"
+    },
+    {
+     "name": "Equatorial Guinea",
+     "dial": "+240"
+    },
+    {
+     "name": "Eritrea",
+     "dial": "+291"
+    },
+    {
+     "name": "Eswatini",
+     "dial": "+268"
+    },
+    {
+     "name": "Ethiopia",
+     "dial": "+251"
+    },
+    {
+     "name": "Gabon",
+     "dial": "+241"
+    },
+    {
+     "name": "Gambia",
+     "dial": "+220"
+    },
+    {
+     "name": "Ghana",
+     "dial": "+233"
+    },
+    {
+     "name": "Guinea",
+     "dial": "+224"
+    },
+    {
+     "name": "Guinea-Bissau",
+     "dial": "+245"
+    },
+    {
+     "name": "Kenya",
+     "dial": "+254"
+    },
+    {
+     "name": "Lesotho",
+     "dial": "+266"
+    },
+    {
+     "name": "Liberia",
+     "dial": "+231"
+    },
+    {
+     "name": "Libya",
+     "dial": "+218"
+    },
+    {
+     "name": "Madagascar",
+     "dial": "+261"
+    },
+    {
+     "name": "Malawi",
+     "dial": "+265"
+    },
+    {
+     "name": "Mali",
+     "dial": "+223"
+    },
+    {
+     "name": "Mauritania",
+     "dial": "+222"
+    },
+    {
+     "name": "Mauritius",
+     "dial": "+230"
+    },
+    {
+     "name": "Morocco",
+     "dial": "+212"
+    },
+    {
+     "name": "Mozambique",
+     "dial": "+258"
+    },
+    {
+     "name": "Namibia",
+     "dial": "+264"
+    },
+    {
+     "name": "Niger",
+     "dial": "+227"
+    },
+    {
+     "name": "Nigeria",
+     "dial": "+234"
+    },
+    {
+     "name": "Rwanda",
+     "dial": "+250"
+    },
+    {
+     "name": "Senegal",
+     "dial": "+221"
+    },
+    {
+     "name": "Seychelles",
+     "dial": "+248"
+    },
+    {
+     "name": "Sierra Leone",
+     "dial": "+232"
+    },
+    {
+     "name": "Somalia",
+     "dial": "+252"
+    },
+    {
+     "name": "South Africa",
+     "dial": "+27"
+    },
+    {
+     "name": "South Sudan",
+     "dial": "+211"
+    },
+    {
+     "name": "Sudan",
+     "dial": "+249"
+    },
+    {
+     "name": "Tanzania",
+     "dial": "+255"
+    },
+    {
+     "name": "Togo",
+     "dial": "+228"
+    },
+    {
+     "name": "Tunisia",
+     "dial": "+216"
+    },
+    {
+     "name": "Uganda",
+     "dial": "+256"
+    },
+    {
+     "name": "Zambia",
+     "dial": "+260"
+    },
+    {
+     "name": "Zimbabwe",
+     "dial": "+263"
+    }
+   ]
+  }
+ ]
+}
