@@ -1522,3 +1522,8 @@ body.cookie-open .cookie-fab{display:none}
 @media (max-width:760px){.job-acts{flex-direction:row}.job-acts .btn{flex:1}.jd-panel{padding:1.8rem 1.2rem 0}.jd-foot{margin:auto -1.2rem 0;padding:1rem 1.2rem 1.2rem}}
 @media (prefers-reduced-motion:reduce){.jd-panel,.jd-back{transition:none}}
 @media (max-width:760px){.jd-facts .job-facts dt{min-width:6.8rem}}
+.tunnel.is-3d .tunnel-card{top:min(68%,var(--ct,68%))}
+@media (max-width:640px){.tunnel.is-3d .tunnel-card{top:min(66%,var(--ct,66%))}}
+/* extra details: only in the details panel; the label shows in the panel's own column there */
+.jobs .job-extra{display:none}
+.jd-facts .jx-l{display:none}

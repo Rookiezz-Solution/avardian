@@ -12,8 +12,9 @@
         <svg class="tm-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4.6 1.2 12 0l1.4 3.4C9 4.8 6.9 7.6 6.6 11H12v13H0Zm19 0V14c0-8 4.6-12.8 12-14l1.4 3.4C28 4.8 25.9 7.6 25.6 11H31v13H19Z" fill="currentColor"/></svg>
         <blockquote><p>{{ t.quote }}</p></blockquote>
         <figcaption>
-          {%- if t.photo %}<img class="tm-photo" src="{{ t.photo }}" alt="" width="48" height="48" loading="lazy">{% else %}<span class="tm-photo tm-initials" aria-hidden="true">{{ (t.name or "?") | first | upper }}</span>{% endif %}
-          <span><b>{{ t.name }}</b>{% if t.role or t.organisation %}<small>{{ t.role }}{% if t.role and t.organisation %}, {% endif %}{{ t.organisation }}</small>{% endif %}</span>
+          {%- if t.photo %}<img class="tm-photo" src="{{ t.photo }}" alt="" width="48" height="48" loading="lazy">{% else %}<span class="tm-photo tm-initials" aria-hidden="true">{{ (t.name or t.role or t.organisation or "?") | replace("Mr. ","") | replace("Ms. ","") | replace("Dr. ","") | first | upper }}</span>{% endif %}
+          {%- if t.name %}<span><b>{{ t.name }}</b>{% if t.role or t.organisation %}<small>{{ t.role }}{% if t.role and t.organisation %}, {% endif %}{{ t.organisation }}</small>{% endif %}</span>
+          {%- else %}<span><b>{{ t.role or t.organisation }}</b>{% if t.role and t.organisation %}<small>{{ t.organisation }}</small>{% endif %}</span>{% endif %}
         </figcaption>
       </figure>
       {%- endfor %}

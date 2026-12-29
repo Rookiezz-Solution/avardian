@@ -4,28 +4,28 @@
   "intro": "Feedback from organisations we have worked with.",
   "items": [
     {
-      "quote": "Sample testimonial. Replace this with a real quote from a client about the work Avardian did and the difference it made.",
-      "name": "Sample client name",
-      "role": "Designation",
-      "organisation": "Organisation",
+      "quote": "What impressed me about Avardian's DPDP assessment is its ability to simplify privacy compliance without losing sight of critical obligations. From consent management and individual rights to data retention and third-party governance, the assessment provides a meaningful overview of privacy readiness. Its privacy-conscious design is particularly commendable.",
+      "name": "",
+      "role": "Head of Cyber and Data Privacy",
+      "organisation": "IT Services Company",
       "photo": "",
-      "show": false
+      "show": true
     },
     {
-      "quote": "Sample testimonial. A second client quote goes here, for example about a DPDP readiness review, an audit or a training programme.",
-      "name": "Sample client name",
-      "role": "Designation",
-      "organisation": "Organisation",
+      "quote": "In the insurance advisory business, customer trust begins with the responsible handling of personal, financial and medical information. Avardian's DPDP Readiness Assessment is a simple yet insightful tool that helps insurance intermediaries understand their privacy preparedness, identify potential gaps and prioritise corrective actions. A commendable initiative that makes data protection more accessible to businesses of all sizes.",
+      "name": "Mr. M A Pillai",
+      "role": "CEO",
+      "organisation": "Insurance Advisory & Agency Services",
       "photo": "",
-      "show": false
+      "show": true
     },
     {
-      "quote": "Sample testimonial. A third client quote goes here. Testimonials appear on the website only when \"Show on website\" is ticked.",
-      "name": "Sample client name",
-      "role": "Designation",
-      "organisation": "Organisation",
+      "quote": "Educational institutions handle sensitive information relating to students, parents and staff, making data protection a critical responsibility. Avardian's DPDP Readiness Assessment simplifies complex privacy requirements into easy-to-understand questions, with particular relevance to children's data protection and parental consent. It is a practical and valuable initiative that helps schools identify gaps and take meaningful steps towards creating a safer, privacy-conscious learning environment.",
+      "name": "",
+      "role": "School Coordinator",
+      "organisation": "Educational Institution",
       "photo": "",
-      "show": false
+      "show": true
     }
   ]
 }

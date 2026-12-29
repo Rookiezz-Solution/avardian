@@ -15,7 +15,6 @@ description: Careers at Avardian. Join our cybersecurity and privacy consulting 
       <p class="eyebrow">Careers at Avardian</p>
       <h2 id="roles-h">{{ careers.rolesTitle }}</h2>
       {% if careers.rolesIntro %}<p>{{ careers.rolesIntro }}</p>{% endif %}
-      {% if careers.standards.length %}<ul class="job-stds" aria-label="Standards we work with">{% for s in careers.standards %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
     </header>
     {% if listRoles.length %}
     {%- set units = [] -%}{%- set levels = [] -%}
@@ -25,7 +24,7 @@ description: Careers at Avardian. Join our cybersecurity and privacy consulting 
     {%- endfor -%}
     <div class="jobs-tools" data-jobs-tools>
       <div class="jobs-filters" role="search" aria-label="Filter positions">
-        <label class="jf jf-search"><span class="sr-only">Search positions</span>{{ icon("search") }}<input type="search" data-jf="q" placeholder="Search by job title or keyword"></label>
+        <label class="jf jf-search"><span class="sr-only">Search positions</span>{{ icon("search") }}<input type="search" data-jf="q" placeholder="Search by job title, Job ID or keyword"></label>
         <label class="jf"><span class="jf-lbl">Business unit</span><select data-jf="unit"><option value="">All business units</option>{% for u in units | sort %}<option>{{ u }}</option>{% endfor %}</select></label>
         <label class="jf"><span class="jf-lbl">Experience level</span><select data-jf="level"><option value="">All levels</option>{% for l in ["Entry level","Mid level","Senior level"] %}{% if l in levels %}<option>{{ l }}</option>{% endif %}{% endfor %}</select></label>
         <button type="button" class="jf-clear" data-jf-clear hidden>Clear filters</button>
@@ -34,22 +33,25 @@ description: Careers at Avardian. Join our cybersecurity and privacy consulting 
     </div>
     <ul class="jobs" data-jobs>
       {% for r in listRoles | sort(true, false, "posted") %}
-      <li class="job" data-unit="{{ r.team }}" data-level="{{ r.level }}" data-text="{{ (r.title ~ ' ' ~ r.team ~ ' ' ~ r.summary ~ ' ' ~ r.description ~ ' ' ~ r.level) | lower }}">
+      {%- set applyAs = r.title ~ ((" (Job ID " ~ r.jobId ~ ")") if r.jobId else "") %}
+      <li class="job" data-unit="{{ r.team }}" data-level="{{ r.level }}" data-text="{{ (r.title ~ ' ' ~ r.jobId ~ ' ' ~ ((r.extra or []) | join(' ', 'value')) ~ ' ' ~ r.team ~ ' ' ~ r.summary ~ ' ' ~ r.description ~ ' ' ~ r.level) | lower }}">
         <div class="job-main">
           {% if not r.open %}<span class="job-hidden">{% if r.sample %}Sample · {% endif %}hidden on the live site</span>{% endif %}
           <h3><button type="button" class="job-open" data-jd-open>{{ r.title }}</button></h3>
           {% if r.summary or r.description %}<p class="job-sum">{{ r.summary or r.description }}</p>{% endif %}
           <dl class="job-facts">
+            {% if r.jobId %}<div><dt>Job ID</dt><dd>{{ icon("file") }}{{ r.jobId }}</dd></div>{% endif %}
             {% if r.team %}<div><dt>Business unit</dt><dd>{{ icon("layers") }}{{ r.team }}</dd></div>{% endif %}
             {% if r.experience %}<div><dt>Experience</dt><dd>{{ icon("clock") }}{{ r.experience }}</dd></div>{% endif %}
             {% if r.level %}<div><dt>Level</dt><dd>{{ icon("trend") }}{{ r.level }}</dd></div>{% endif %}
             {% if r.posted %}<div><dt>Date posted</dt><dd>{{ icon("calendar") }}<time datetime="{{ r.posted }}">{{ r.posted | date }}</time></dd></div>{% endif %}
+            {% for x in r.extra or [] %}{% if x.label and x.value %}<div class="job-extra"><dt>{{ x.label }}</dt><dd>{{ icon("info") }}<span class="jx-l">{{ x.label }}: </span>{{ x.value }}</dd></div>{% endif %}{% endfor %}
           </dl>
           {% if careers.perk %}<p class="job-perk">{{ icon("check") }}{{ careers.perk }}</p>{% endif %}
         </div>
         <div class="job-acts">
           <button type="button" class="btn btn-outline btn-sm job-more" data-jd-open>View details <span class="sr-only">of {{ r.title }}</span></button>
-          <a class="btn btn-primary btn-sm job-apply" href="#apply" data-apply="{{ r.title }}">Apply now <span class="sr-only">for {{ r.title }}</span>{{ icon("arrow") }}</a>
+          <a class="btn btn-primary btn-sm job-apply" href="#apply" data-apply="{{ applyAs }}">Apply now <span class="sr-only">for {{ r.title }}</span>{{ icon("arrow") }}</a>
         </div>
         <div class="job-full" hidden>{% if r.description %}{% for para in r.description.split("\n\n") %}{% if para | trim %}<p>{{ para | trim }}</p>{% endif %}{% endfor %}{% elif r.summary %}<p>{{ r.summary }}</p>{% endif %}</div>
       </li>
@@ -94,7 +96,7 @@ description: Careers at Avardian. Join our cybersecurity and privacy consulting 
       <fieldset class="enq-step" data-step="1">
         <legend>Your application</legend>
         <label for="ap-pos"><span class="lbl">Position <span class="req">*</span></span><select id="ap-pos" name="position" required>
-          {% for r in listRoles %}<option>{{ r.title }}</option>{% endfor %}<option>General application</option></select></label>
+          {% for r in listRoles %}<option>{{ r.title }}{% if r.jobId %} (Job ID {{ r.jobId }}){% endif %}</option>{% endfor %}<option>General application</option></select></label>
         <div class="row">
           <div class="fld"><label for="ap-name"><span class="lbl">Full name <span class="req">*</span></span><input id="ap-name" name="name" required autocomplete="name"></label><p class="field-error" data-error-for="name" hidden>Please enter your name.</p></div>
           <div class="fld"><label for="ap-email"><span class="lbl">Email <span class="req">*</span></span><input id="ap-email" type="email" name="email" required autocomplete="email"></label><p class="field-error" data-error-for="email" hidden>Please enter a valid email address.</p></div>

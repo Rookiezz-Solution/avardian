@@ -347,10 +347,10 @@ collections:
             name: items
             widget: list
             required: false
-            summary: "{{fields.name}} ({{fields.organisation}})"
+            summary: "{{fields.role}}, {{fields.organisation}}"
             fields:
               - { label: Quote, name: quote, widget: text }
-              - { label: Name, name: name, widget: string }
+              - { label: "Name (optional; leave empty to show only the designation and organisation)", name: name, widget: string, required: false }
               - { label: Designation, name: role, widget: string, required: false }
               - { label: Organisation, name: organisation, widget: string, required: false }
               - { label: "Photo (square, optional; initials are shown without one)", name: photo, widget: image, required: false }
@@ -423,7 +423,6 @@ collections:
           - { label: Eyebrow, name: eyebrow, widget: string }
           - { label: Page heading, name: title, widget: string }
           - { label: Intro, name: lead, widget: text }
-          - { label: Standards chips, name: standards, widget: list, required: false, field: { label: Standard, name: standard, widget: string } }
           - { label: Positions heading, name: rolesTitle, widget: string }
           - { label: Positions intro, name: rolesIntro, widget: text, required: false }
           - { label: "Perk shown on every role (e.g. Attractive incentives)", name: perk, widget: string, required: false }
@@ -434,12 +433,21 @@ collections:
             summary: "{{fields.title}} ({{fields.experience}})"
             fields:
               - { label: Job title, name: title, widget: string }
+              - { label: "Job ID (e.g. AVD-SAL-004). Shown on the position and in the application email.", name: jobId, widget: string, required: false }
               - { label: "Business unit (e.g. Sales, Managed SOC, GRC). Used for the filter.", name: team, widget: string, required: false }
               - { label: Experience level (used for the filter), name: level, widget: select, options: ["Entry level", "Mid level", "Senior level"], required: false }
               - { label: "Years of experience (e.g. 5 to 10 years of experience)", name: experience, widget: string }
               - { label: Date posted, name: posted, widget: datetime, date_format: "DD MMM YYYY", format: "YYYY-MM-DD", time_format: false, required: false, hint: "Newest positions are listed first." }
               - { label: Short summary (one or two lines, shown in the list), name: summary, widget: text, required: false }
               - { label: Full job description (shown when someone opens the position), name: description, widget: text, required: false, hint: "Write as many paragraphs as you need. Leave an empty line between paragraphs." }
+              - label: "Extra details (add any field you need, e.g. Location, Work mode, Notice period, Salary range)"
+                name: extra
+                widget: list
+                required: false
+                summary: "{{fields.label}}: {{fields.value}}"
+                fields:
+                  - { label: Field name, name: label, widget: string }
+                  - { label: Value, name: value, widget: string }
               - { label: "Open (shown on the website)", name: open, widget: boolean, default: true, hint: "Sample positions are unticked, so they never show on the live site. Edit one into a real role and tick this, or delete it." }
               - { label: Sample, name: sample, widget: hidden, required: false }
           - { label: Application heading, name: applyTitle, widget: string }
@@ -537,7 +545,7 @@ collections:
           - { label: WhatsApp number (digits with country code), name: whatsapp, widget: string, required: false }
           - { label: Address, name: address, widget: text, required: false }
           - { label: "Form endpoint (where Talk to Avardian enquiries are sent)", name: formEndpoint, widget: string, required: false, hint: "Default: https://formsubmit.co/ajax/<your inbox>. Leave empty to open the visitor's email app instead." }
-          - label: Social media (icons show in the footer once a URL is added)
+          - label: Social media (every icon shows in the footer; until a link is added it opens the Contact page)
             name: socials
             widget: list
             required: false
