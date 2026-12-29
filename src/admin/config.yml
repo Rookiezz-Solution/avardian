@@ -1,17 +1,19 @@
 # Avardian CMS (Sveltia CMS, a modern drop-in for Decap/Netlify CMS).
-# Editors open https://rookiezz-solution.github.io/avardian/admin/ and choose
-# "Sign In Using Access Token" with a GitHub fine-grained token that has
-# Contents: read & write on this repository. Every save is a commit to main,
-# and GitHub Actions republishes the site in about a minute.
+# Editors open https://avardian.com/admin/ and sign in with the admin email and password.
+# Every save is stored in the site's repository and GitHub Actions rebuilds the site and uploads it to Hostinger in about two minutes.
 backend:
   name: github
   repo: Rookiezz-Solution/avardian
   branch: main
+  # Sign-in: admin email + password (Supabase), handled by avardian.com/cms-auth/ (PHP on Hostinger).
+  # See docs/CMS-CONSOLE.md. Editors never need a GitHub account.
+  base_url: https://avardian.com
+  auth_endpoint: cms-auth/auth.php
 
 media_folder: src/assets/uploads
 public_folder: /assets/uploads
-site_url: https://rookiezz-solution.github.io/avardian/
-display_url: https://rookiezz-solution.github.io/avardian/
+site_url: https://avardian.com/
+display_url: https://avardian.com/
 # Branding (temporary console: the plan is to move content management to Supabase later)
 app_title: Avardian Console
 logo:
@@ -26,7 +28,7 @@ theme:
     body: Inter
     monospace: JetBrains Mono
   border_radius: 8
-logout_redirect_url: https://rookiezz-solution.github.io/avardian/
+logout_redirect_url: https://avardian.com/
 
 collections:
   # ---------- NEWS & UPDATES ----------
@@ -334,6 +336,26 @@ collections:
               - { label: Type, name: type, widget: select, options: [Client, Partner, Technology partner, Academic partner, MSSP partner], required: false }
               - { label: Website, name: url, widget: string, required: false }
 
+      - name: testimonials
+        label: "Testimonials (home page, below News & Updates)"
+        file: src/_data/testimonials.json
+        fields:
+          - { label: Small label above the heading, name: eyebrow, widget: string }
+          - { label: Heading, name: title, widget: string }
+          - { label: Intro, name: intro, widget: string, required: false }
+          - label: "Testimonials (only real quotes, shared with the client's permission. The section is hidden while none are shown.)"
+            name: items
+            widget: list
+            required: false
+            summary: "{{fields.name}} ({{fields.organisation}})"
+            fields:
+              - { label: Quote, name: quote, widget: text }
+              - { label: Name, name: name, widget: string }
+              - { label: Designation, name: role, widget: string, required: false }
+              - { label: Organisation, name: organisation, widget: string, required: false }
+              - { label: "Photo (square, optional; initials are shown without one)", name: photo, widget: image, required: false }
+              - { label: Show on website, name: show, widget: boolean, default: true, hint: "Untick to hide this testimonial without deleting it." }
+
       - name: about
         label: "About us page (Our story)"
         file: src/_data/about.json
@@ -412,10 +434,14 @@ collections:
             summary: "{{fields.title}} ({{fields.experience}})"
             fields:
               - { label: Job title, name: title, widget: string }
-              - { label: "Experience (e.g. 5 to 10 years of experience)", name: experience, widget: string }
-              - { label: Team, name: team, widget: string, required: false }
-              - { label: Short description (optional), name: summary, widget: text, required: false }
-              - { label: Open, name: open, widget: boolean, default: true }
+              - { label: "Business unit (e.g. Sales, Managed SOC, GRC). Used for the filter.", name: team, widget: string, required: false }
+              - { label: Experience level (used for the filter), name: level, widget: select, options: ["Entry level", "Mid level", "Senior level"], required: false }
+              - { label: "Years of experience (e.g. 5 to 10 years of experience)", name: experience, widget: string }
+              - { label: Date posted, name: posted, widget: datetime, date_format: "DD MMM YYYY", format: "YYYY-MM-DD", time_format: false, required: false, hint: "Newest positions are listed first." }
+              - { label: Short summary (one or two lines, shown in the list), name: summary, widget: text, required: false }
+              - { label: Full job description (shown when someone opens the position), name: description, widget: text, required: false, hint: "Write as many paragraphs as you need. Leave an empty line between paragraphs." }
+              - { label: "Open (shown on the website)", name: open, widget: boolean, default: true, hint: "Sample positions are unticked, so they never show on the live site. Edit one into a real role and tick this, or delete it." }
+              - { label: Sample, name: sample, widget: hidden, required: false }
           - { label: Application heading, name: applyTitle, widget: string }
           - { label: Application text, name: applyText, widget: text }
           - { label: Text when no positions are open, name: noRoles, widget: text }
@@ -519,7 +545,7 @@ collections:
             fields:
               - { label: Platform, name: platform, widget: select, options: [linkedin, instagram, facebook, whatsapp, x, youtube] }
               - { label: Label, name: label, widget: string }
-              - { label: URL, name: url, widget: string, required: false }
+              - { label: URL, name: url, widget: string, required: false, hint: "The full profile link, for example https://www.linkedin.com/company/your-page/. Until this is filled in, the footer icon opens the Contact page." }
           - label: News mascot (bottom-right helper whose board shows the latest News & Updates posts)
             name: mascot
             widget: object

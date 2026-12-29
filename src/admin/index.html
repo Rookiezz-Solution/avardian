@@ -31,15 +31,20 @@
     body.on-login .inner h1{font:700 1.6rem/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:1rem 0 .35rem;color:#fff}
     body.on-login .inner h1::after{content:"Sign in to manage the Avardian website";display:block;margin-top:.55rem;font:400 .95rem/1.5 Inter,system-ui,sans-serif;color:#A9B6E0;letter-spacing:0}
     body.on-login .inner .buttons{width:100%;min-width:0;align-items:stretch;margin-top:1.6rem;gap:.8rem}
-    /* only the sign-in method that works is shown */
+    /* one sign-in: admin email + password (opens the Avardian sign-in window) */
     body.on-login button[data-label^="Work with Local"],body.on-login button[data-label^="Work with Local"]+div,
-    body.on-login button[data-label^="Sign In with"]{display:none!important}
+    body.on-login button[data-label^="Sign In Using Access Token"]{display:none!important}
+    body.on-login button[data-label^="Sign In with"]{font-size:0!important}
+    body.on-login button[data-label^="Sign In with"] *{display:none!important}
+    body.on-login button[data-label^="Sign In with"]::after{content:"Sign in with email";font:600 1rem Inter,system-ui,sans-serif}
     body.on-login .inner .buttons .spacer{display:none}
-    body.on-login button[data-label^="Sign In Using Access Token"]{width:100%!important;min-width:0!important;max-width:100%;height:48px;border-radius:12px!important;border:0!important;
+    body.on-login button[data-label^="Sign In with"],body.on-login button[data-label^="Sign In Using Access Token"]{width:100%!important;min-width:0!important;max-width:100%;height:48px;border-radius:12px!important;border:0!important;
       background:linear-gradient(135deg,var(--cobalt),var(--cyan))!important;color:#fff!important;font:600 1rem Inter,system-ui,sans-serif!important;
       box-shadow:0 14px 30px -12px rgba(37,99,235,.8);transition:transform .2s,box-shadow .2s}
-    body.on-login button[data-label^="Sign In Using Access Token"]:hover{transform:translateY(-1px);box-shadow:0 18px 36px -12px rgba(37,99,235,.95)}
-    body.on-login button[data-label^="Sign In Using Access Token"]:focus-visible{outline:3px solid #7DD3FC;outline-offset:3px}
+    body.on-login button[data-label^="Sign In with"]:hover{transform:translateY(-1px);box-shadow:0 18px 36px -12px rgba(37,99,235,.95)}
+    body.on-login button[data-label^="Sign In with"]:focus-visible,body.on-login button[data-label^="Sign In Using Access Token"]:focus-visible{outline:3px solid #7DD3FC;outline-offset:3px}
+    body.on-login button[data-label^="Sign In Using Access Token"]{background:transparent!important;border:1px solid rgba(147,197,253,.35)!important;color:#BFD3FF!important;box-shadow:none!important;height:42px;font-size:.9rem!important}
+    body.on-login button[data-label^="Sign In Using Access Token"]:hover{border-color:#7DD3FC!important;color:#fff!important}
     body.on-login .inner input{border-radius:10px!important;height:44px}
     body.on-login .powered-by{position:fixed;right:0;bottom:1rem;width:50%;text-align:center;color:#6B78A8;font:400 .78rem Inter,system-ui,sans-serif}
     /* brand panel on the left half (only on the sign-in screen) */
@@ -85,7 +90,7 @@
       body.on-login .container.app-frame{margin-left:0;width:100%}
       body.on-login .powered-by{width:100%}
       body.on-login .container.app-frame .inner{width:min(420px,92%);padding:2.2rem 1.25rem 1.6rem}
-      body.on-login button[data-label^="Sign In Using Access Token"]{padding:0 .8rem!important}
+      body.on-login button[data-label^="Sign In with"],body.on-login button[data-label^="Sign In Using Access Token"]{padding:0 .8rem!important}
     }
   </style>
 </head>
@@ -95,7 +100,7 @@
     <div>
       <p class="av-eyebrow">Website console</p>
       <h2>Your website, <span>one place</span> to manage it.</h2>
-      <p class="av-lead">Publish news, update services and pages, and change contact details. Every save goes live on the website in about a minute.</p>
+      <p class="av-lead">Publish news, update services and pages, and change contact details. Every save goes live on the website in about two minutes.</p>
       <ul class="av-list">
         <li style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M19 9h1v9a2 2 0 0 1-2 2M8 9h7M8 13h7M8 17h4"/></svg><span><b>News &amp; updates</b><small>Announcements, events, downloads and Avi's news board</small></span></li>
         <li style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Services</b><small>Details, photos, FAQs and "coming soon" services</small></span></li>
@@ -106,26 +111,28 @@
         <li style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span><b>Full history</b><small>Every change is saved, so nothing is ever lost</small></span></li>
       </ul>
       <details class="av-help">
-        <summary>First time here? How to get your access token</summary>
+        <summary>How to sign in</summary>
         <ol>
-          <li>Sign in to GitHub with an account that can edit the <code>Rookiezz-Solution/avardian</code> project.</li>
-          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Settings → Developer settings → Fine-grained tokens → Generate new token</a>.</li>
-          <li>Resource owner: <code>Rookiezz-Solution</code>. Repository access: only <code>avardian</code>.</li>
-          <li>Repository permissions: <b>Contents</b> → <b>Read and write</b>. Pick an expiry date.</li>
-          <li>Generate, copy the token (starts with <code>github_pat_</code>), then choose <b>Sign In Using Access Token</b> and paste it. Keep it private, like a password.</li>
+          <li>Choose <b>Sign in with email</b>. A small sign-in window opens.</li>
+          <li>Enter the admin email and password (the same login as the subscribers and cookie pages).</li>
+          <li>The window closes and the console opens. Forgot the password? Ask the website team to reset it.</li>
         </ol>
       </details>
     </div>
     <div class="av-foot">
-      <span class="av-live">Changes go live in about a minute</span>
-      <a href="https://rookiezz-solution.github.io/avardian/" target="_blank" rel="noopener">View website ↗</a>
+      <span class="av-live">Changes go live in about two minutes</span>
+      <a href="https://avardian.com/" target="_blank" rel="noopener">View website ↗</a>
     </div>
   </aside>
   <script>
     // The designed sign-in layout applies only while the sign-in screen is showing
     (() => {
       const isLogin = () => !document.querySelector('.app-shell') || !!document.querySelector('.app-frame .inner > h1');
-      const sync = () => document.body.classList.toggle('on-login', isLogin());
+      const sync = () => {
+        document.body.classList.toggle('on-login', isLogin());
+        const b = document.querySelector('button[data-label^="Sign In with"]');
+        if (b && b.getAttribute('aria-label') !== 'Sign in with email') b.setAttribute('aria-label', 'Sign in with email');
+      };
       new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
       addEventListener('DOMContentLoaded', sync);
     })();

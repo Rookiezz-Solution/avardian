@@ -101,6 +101,5 @@
     else location.href = one('#email-results').href;
   });
   one('#email-results').addEventListener('click', () => track('dpdp_email'));
-  one('#print-results').addEventListener('click', () => print());
   one('#restart').addEventListener('click', () => { view('start'); begin(); });
 })();

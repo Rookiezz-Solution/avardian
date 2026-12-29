@@ -2,7 +2,7 @@
 
 A fast static site (Eleventy) with **Sveltia CMS** at `/admin`, **Google Analytics 4** (consent-based),
 a **Talk to Avardian** enquiry form, a **DPDP readiness self-assessment**, a built-in **chat assistant**
-and a **News & Updates** section. Hosted on GitHub Pages: https://rookiezz-solution.github.io/avardian/
+and a **News & Updates** section. Hosted on Hostinger: https://avardian.com/ (see docs/HOSTINGER.md)
 
 ## Pages
 - Home · Services (filter + search) and 9 service pages · Sectors · GRC & Standards · For Colleges · How we work
@@ -33,7 +33,7 @@ Submissions are posted to `formEndpoint` in `src/_data/settings.json`
 - Leave `formEndpoint` empty to make the form open the visitor's email app instead.
 
 ## CMS (`/admin`)
-Open https://rookiezz-solution.github.io/avardian/admin/ and choose **Sign In Using Access Token**.
+Open https://avardian.com/admin/ and choose **Sign In with GitHub** (see docs/CMS-CONSOLE.md).
 Create the token on GitHub: *Settings → Developer settings → Fine-grained tokens → Generate new token*,
 repository access **Only select repositories → Rookiezz-Solution/avardian**, permission **Contents: Read and write**.
 Every save is a commit to `main`; the site republishes in about a minute.

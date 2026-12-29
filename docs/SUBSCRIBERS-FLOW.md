@@ -46,8 +46,10 @@ The page is hidden from search engines (`noindex`) and isn't linked in the menu.
 
 1. Create a Supabase project (free plan is enough).
 2. SQL Editor → paste `supabase/schema.sql` → Run.
-3. Authentication → Users → add each admin (email + password). Copy their user id, then run:
-   `insert into public.admins (user_id) values ('<user id>');`
+3. Authentication → Users → **Add user → Create new user**: the admin's email and a strong password,
+   with "Auto Confirm User" ticked. Then, in the SQL Editor, run (with that email):
+   `insert into public.admins (user_id) select id from auth.users where email = '<admin email>';`
+   Only users in `admins` can open the admin pages; anyone else who signs in sees nothing.
 4. Project Settings → API: copy the **Project URL** and the **anon public** key into
    `src/_data/settings.json` as `supabaseUrl` and `supabaseAnonKey`. (The anon key is meant to be public;
    row level security only lets it add rows. Never put the `service_role` key in the website.)

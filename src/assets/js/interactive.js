@@ -226,13 +226,76 @@
   if (q.get('service')) all('form.enquiry').forEach(f => prefill(f, { service: q.get('service') }));
   window.avPrefillEnquiry = prefill;
 
-  /* ---------- Careers: "Apply" on a role picks it in the application form ---------- */
+  /* ---------- Careers: filters, 5 positions per page, and "Apply now" opens the form ---------- */
+  const jobList = one('[data-jobs]');
+  if (jobList) {
+    const PER = 5, jobs = all('.job', jobList), tools = one('[data-jobs-tools]');
+    const f = { q: one('[data-jf="q"]', tools), unit: one('[data-jf="unit"]', tools), level: one('[data-jf="level"]', tools) };
+    const count = one('[data-jobs-count]'), none = one('[data-jobs-none]'), pager = one('[data-jobs-pages]');
+    let page = 1;
+    const render = (scroll) => {
+      const q = f.q.value.trim().toLowerCase(), unit = f.unit.value, level = f.level.value;
+      const hits = jobs.filter(j => (!unit || j.dataset.unit === unit) && (!level || j.dataset.level === level) && (!q || q.split(/\s+/).every(w => j.dataset.text.includes(w))));
+      const pages = Math.max(1, Math.ceil(hits.length / PER)); page = Math.min(page, pages);
+      const from = (page - 1) * PER;
+      jobs.forEach(j => { j.hidden = true; });
+      hits.slice(from, from + PER).forEach((j, i) => { j.hidden = false; j.style.setProperty('--d', `${i * 0.05}s`); });
+      count.textContent = hits.length ? `Showing ${from + 1}–${Math.min(from + PER, hits.length)} of ${hits.length} role${hits.length === 1 ? '' : 's'}` : 'No matching roles';
+      none.hidden = !!hits.length;
+      all('[data-jf-clear]').forEach(b => { if (b.closest('[data-jobs-tools]')) b.hidden = !(q || unit || level); });
+      pager.hidden = pages < 2; pager.innerHTML = '';
+      if (pages > 1) {
+        const btn = (label, p, opts = {}) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'jp' + (opts.cls ? ' ' + opts.cls : ''); b.innerHTML = label; if (opts.aria) b.setAttribute('aria-label', opts.aria); if (p === page && !opts.nav) b.setAttribute('aria-current', 'page'); b.disabled = !!opts.disabled; b.addEventListener('click', () => { page = p; render(true); }); pager.append(b); };
+        btn('‹ <span>Previous</span>', page - 1, { nav: true, cls: 'jp-nav', aria: 'Previous page', disabled: page === 1 });
+        for (let p = 1; p <= pages; p++) btn(String(p), p, { aria: `Page ${p}` });
+        btn('<span>Next</span> ›', page + 1, { nav: true, cls: 'jp-nav', aria: 'Next page', disabled: page === pages });
+      }
+      if (scroll) tools.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    };
+    Object.values(f).forEach(el => el.addEventListener('input', () => { page = 1; render(false); }));
+    all('[data-jf-clear]').forEach(b => b.addEventListener('click', () => { f.q.value = ''; f.unit.value = ''; f.level.value = ''; page = 1; render(false); f.q.focus(); }));
+    render(false);
+  }
+  /* ---------- Careers: the side panel with a position's full details ---------- */
+  const jd = one('[data-jd]');
+  if (jd) {
+    const panel = one('.jd-panel', jd), applyBtn = one('[data-jd-apply]', jd);
+    let opener = null;
+    const close = () => { if (jd.hidden) return; jd.classList.remove('open'); document.documentElement.style.overflow = ''; setTimeout(() => { jd.hidden = true; }, reduce ? 0 : 280); opener?.focus({ preventScroll: true }); };
+    const open = (job, from) => {
+      opener = from;
+      one('[data-jd-title]', jd).textContent = job.querySelector('h3').textContent.trim();
+      one('[data-jd-unit]', jd).textContent = job.dataset.unit || '';
+      const facts = job.querySelector('.job-facts'); one('[data-jd-facts]', jd).replaceChildren(...(facts ? [facts.cloneNode(true)] : []));
+      one('[data-jd-body]', jd).replaceChildren(...[...job.querySelector('.job-full').childNodes].map(n => n.cloneNode(true)));
+      one('.jd-h', jd).hidden = !one('[data-jd-body]', jd).textContent.trim();
+      applyBtn.dataset.apply = one('[data-jd-title]', jd).textContent;
+      jd.hidden = false; document.documentElement.style.overflow = 'hidden'; panel.scrollTop = 0;
+      requestAnimationFrame(() => jd.classList.add('open'));
+      panel.focus({ preventScroll: true });
+      track('job_view', { position: applyBtn.dataset.apply });
+    };
+    all('[data-jd-open]').forEach(b => b.addEventListener('click', () => open(b.closest('.job'), b)));
+    all('[data-jd-close]', jd).forEach(b => b.addEventListener('click', close));
+    // "Apply now" in the panel: close the panel first (capture runs before the apply handler scrolls to the form)
+    panel.addEventListener('click', e => { if (e.target.closest('[data-jd-apply]')) { opener = null; close(); } }, true);
+    document.addEventListener('keydown', e => {
+      if (jd.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { const f = [...panel.querySelectorAll('button,a[href]')]; const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+    });
+  }
   const applyForm = one('#enquiry-careers');
   if (applyForm) {
+    const sec = one('[data-apply-sec]');
     const pick = title => { const o = [...applyForm.position.options].find(o => o.value.toLowerCase() === String(title).toLowerCase()); if (o) applyForm.position.value = o.value; };
     if (q.get('role')) pick(q.get('role'));
     all('[data-apply]').forEach(a => a.addEventListener('click', e => {
       e.preventDefault(); pick(a.dataset.apply);
+      if (sec) sec.hidden = false;
+      sec?.querySelectorAll('.reveal').forEach(el => el.classList.add('in', 'is-in', 'visible'));
       one('#apply').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       setTimeout(() => applyForm.name.focus({ preventScroll: true }), reduce ? 0 : 600);
       track('apply_click', { position: a.dataset.apply });

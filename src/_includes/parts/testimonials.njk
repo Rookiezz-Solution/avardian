@@ -1,0 +1,23 @@
+{#- Live site: only testimonials with "Show on website" ticked. Preview build (AV_PREVIEW=1): also the hidden ones, badged. -#}
+{%- set tItems = [] -%}
+{%- for t in testimonials.items or [] -%}{%- if t.show or preview -%}{%- set tItems = (tItems.push(t), tItems) -%}{%- endif -%}{%- endfor -%}
+{%- if tItems.length -%}
+<section class="sec testimonials" aria-labelledby="testimonials-title">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="eyebrow">{{ testimonials.eyebrow }}</p><h2 id="testimonials-title">{{ testimonials.title }}</h2>{% if testimonials.intro %}<p>{{ testimonials.intro }}</p>{% endif %}</header>
+    <div class="tm-grid">
+      {%- for t in tItems %}
+      <figure class="tm-card reveal" style="--i:{{ loop.index0 }}">
+        {%- if not t.show %}<span class="tm-sample">Sample · hidden on the live site</span>{% endif %}
+        <svg class="tm-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4.6 1.2 12 0l1.4 3.4C9 4.8 6.9 7.6 6.6 11H12v13H0Zm19 0V14c0-8 4.6-12.8 12-14l1.4 3.4C28 4.8 25.9 7.6 25.6 11H31v13H19Z" fill="currentColor"/></svg>
+        <blockquote><p>{{ t.quote }}</p></blockquote>
+        <figcaption>
+          {%- if t.photo %}<img class="tm-photo" src="{{ t.photo }}" alt="" width="48" height="48" loading="lazy">{% else %}<span class="tm-photo tm-initials" aria-hidden="true">{{ (t.name or "?") | first | upper }}</span>{% endif %}
+          <span><b>{{ t.name }}</b>{% if t.role or t.organisation %}<small>{{ t.role }}{% if t.role and t.organisation %}, {% endif %}{{ t.organisation }}</small>{% endif %}</span>
+        </figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif -%}

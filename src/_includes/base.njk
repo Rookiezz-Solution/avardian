@@ -101,16 +101,19 @@
     </div>
     <div><h2 class="foot-h">Legal</h2>
       <a href="/privacy-policy/">Privacy Policy</a>
-      <a href="/terms/">Terms and Conditions</a>
+      <a href="/terms/">Terms &amp; Conditions</a>
       <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>
     </div>
   </div>
   <div class="wrap foot-bar">
     <span>© <span id="yr">2026</span> {{ settings.legalName or settings.siteName }}. All rights reserved.</span>
-    <nav class="foot-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></nav>
+    <nav class="foot-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a></nav>
     <ul class="socials" aria-label="{{ settings.siteName }} on social media">
+      {#- every icon shows; one without a saved profile link goes to the Contact page until the link is added -#}
       {%- for s in settings.socials %}{% if s.url %}
       <li><a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" title="{{ s.label }}" data-track="contact_click" data-label="social_{{ s.platform }}">{{ social(s.platform) }}</a></li>
+      {%- else %}
+      <li><a href="/contact/" aria-label="{{ s.label }} (page coming soon, contact us)" title="{{ s.label }}: page coming soon" data-track="contact_click" data-label="social_{{ s.platform }}_pending">{{ social(s.platform) }}</a></li>
       {%- endif %}{% endfor %}
     </ul>
   </div>

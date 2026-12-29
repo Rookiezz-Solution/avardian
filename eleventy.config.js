@@ -1,9 +1,13 @@
 export default function (eleventyConfig) {
+  // Preview builds (AV_PREVIEW=1) also show hidden sample content, clearly badged
+  eleventyConfig.addGlobalData("preview", process.env.AV_PREVIEW === "1");
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.addPassthroughCopy("src/favicon.svg");
   eleventyConfig.addPassthroughCopy("src/favicon-32.png");
   eleventyConfig.addPassthroughCopy("src/apple-touch-icon.png");
+  eleventyConfig.addPassthroughCopy({ "src/htaccess.txt": ".htaccess" });
+  eleventyConfig.addPassthroughCopy("src/cms-auth");
   eleventyConfig.addFilter("date", (d) =>
     new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
   );

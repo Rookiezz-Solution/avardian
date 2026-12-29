@@ -1,0 +1,7 @@
+---
+permalink: cms-auth/site.php
+eleventyExcludeFromCollections: true
+---
+<?php
+// Built from src/_data/settings.json. Public values only (the Supabase public key is meant to be public).
+return ['supabase_url' => {{ settings.supabaseUrl | dump | safe }}, 'supabase_anon_key' => {{ settings.supabaseAnonKey | dump | safe }}];

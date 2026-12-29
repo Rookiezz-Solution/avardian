@@ -51,7 +51,7 @@ description: "Our story: four cybersecurity and privacy professionals, 65+ years
   <div class="wrap">
     <h2 class="story-cred-h reveal" id="ab-cred">{{ about.experience.credentialsTitle }}</h2>
     <ul class="story-creds">{% for c in about.experience.credentials %}<li class="reveal" style="--d:{{ (loop.index0 % 3) * 0.06 }}s">{{ icon("check") }}<span>{{ c }}</span></li>{% endfor %}</ul>
-    <div class="story-text story-after reveal">{% for p in about.experience.after %}<p>{{ p }}</p>{% endfor %}</div>
+    <div class="story-text story-after wide reveal">{% for p in about.experience.after %}<p>{{ p }}</p>{% endfor %}</div>
   </div>
 </section>
 

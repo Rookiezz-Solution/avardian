@@ -34,7 +34,7 @@ toc:
   <div><dt>What we do not do</dt><dd>We do not sell personal data, and we do not share it for cross-context behavioural advertising.</dd></div>
   <div><dt>Cookies</dt><dd>We use non-essential cookies only with your consent (<a href="#cookies">Section 5</a>).</dd></div>
   <div><dt>Your rights</dt><dd>Depending on where you live, you can access, correct, erase or move your data, withdraw consent, object and complain (<a href="#rights">Section 11</a>).</dd></div>
-  <div><dt>Contact</dt><dd>{{ mail }} (<a href="#grievances">Section 15</a>).</dd></div>
+  <div><dt>Contact</dt><dd>{{ mail | safe }} (<a href="#grievances">Section 15</a>).</dd></div>
 </dl>
 </section>
 
@@ -203,7 +203,7 @@ toc:
   <li><strong>Singapore, Malaysia, Taiwan and Australia:</strong> access, correction, withdrawal of consent and the other rights each law provides, including the right to complain to the local regulator.</li>
 </ul>
 <h3 id="exercise">11.3 How to exercise your rights</h3>
-<p>For any inquiry, grievance or request about the processing of your personal data or the exercise of your rights, contact Avardian's Data Protection Officer at {{ mail }}.</p>
+<p>For any inquiry, grievance or request about the processing of your personal data or the exercise of your rights, contact Avardian's Data Protection Officer at {{ mail | safe }}.</p>
 <ul>
   <li><strong>Response time.</strong> We aim to respond within 30 days. Where the law sets a different period, we follow it. In India, a response will not take longer than 90 days. Where the law permits, we may extend the period for complex requests or high volumes, and we will tell you of the extension and the reasons within the original period.</li>
   <li><strong>Verification.</strong> We will verify your identity before acting, using information we already hold where possible. An authorised agent may act for you if you give them written permission, and we may ask you to confirm it with us directly.</li>
@@ -262,7 +262,7 @@ toc:
   <thead><tr><th scope="col">Contact</th><th scope="col">Details</th></tr></thead>
   <tbody>
     <tr><td>Company</td><td>{{ org }}</td></tr>
-    <tr><td>Data Protection Officer and Grievance contact</td><td>{{ mail }}</td></tr>
+    <tr><td>Data Protection Officer and Grievance contact</td><td>{{ mail | safe }}</td></tr>
   </tbody>
 </table></div>
 <h3>How we handle grievances</h3>

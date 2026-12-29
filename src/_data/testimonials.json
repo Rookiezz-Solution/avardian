@@ -1,0 +1,31 @@
+{
+  "eyebrow": "Testimonials",
+  "title": "What our clients say",
+  "intro": "Feedback from organisations we have worked with.",
+  "items": [
+    {
+      "quote": "Sample testimonial. Replace this with a real quote from a client about the work Avardian did and the difference it made.",
+      "name": "Sample client name",
+      "role": "Designation",
+      "organisation": "Organisation",
+      "photo": "",
+      "show": false
+    },
+    {
+      "quote": "Sample testimonial. A second client quote goes here, for example about a DPDP readiness review, an audit or a training programme.",
+      "name": "Sample client name",
+      "role": "Designation",
+      "organisation": "Organisation",
+      "photo": "",
+      "show": false
+    },
+    {
+      "quote": "Sample testimonial. A third client quote goes here. Testimonials appear on the website only when \"Show on website\" is ticked.",
+      "name": "Sample client name",
+      "role": "Designation",
+      "organisation": "Organisation",
+      "photo": "",
+      "show": false
+    }
+  ]
+}

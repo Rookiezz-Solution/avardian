@@ -29,8 +29,11 @@
   <div class="ha-doc ha-card"><span class="ha-pdf">PDF</span>{% for i in range(6) %}<i{% if i == 0 %} class="h"{% endif %}></i>{% endfor %}<span class="ha-lock">{{ icon("lock") }}</span></div>
   <span class="ha-mail">{{ icon("mail") }}</span>
 {%- elif kind == "careers" %}
-  {%- for r in careers.roles %}<div class="ha-card ha-role" style="--i:{{ loop.index0 }}"><span class="ha-av">{{ icon("users") }}</span><p><b>{{ r.title }}</b><small>{{ r.team or "Sales" }}</small></p></div>{% endfor %}
-  <span class="ha-seal">{{ icon("sparkle") }}We are hiring</span>
+  {#- a "join the team" scene: the team around an open seat, a lens searching for the right person, an application arriving -#}
+  {%- for t in [["shield",0],["lock",1],["eye",2],["cpu",3]] %}<span class="ha-mate m{{ t[1] }}">{{ icon(t[0]) }}</span>{% endfor %}
+  <div class="ha-card ha-seat"><span class="ha-you"><span class="ha-ring"></span><b>You?</b></span><p><b>This seat is yours</b><small>Join the Avardian team</small></p><span class="ha-match"><i></i></span></div>
+  <span class="ha-lens">{{ icon("search") }}</span>
+  <span class="ha-chip ha-sent">{{ icon("check") }}Application received</span>
 {%- elif kind == "contact" %}
   <div class="ha-chat"><p class="ha-msg in" style="--i:0"><i></i><i class="s"></i></p><p class="ha-msg out" style="--i:1"><i></i></p><p class="ha-msg in ha-typing" style="--i:2"><b></b><b></b><b></b></p></div>
   <span class="ha-float">{{ icon("mail") }}</span>

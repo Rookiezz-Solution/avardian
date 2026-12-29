@@ -2,14 +2,174 @@
   "eyebrow": "Careers",
   "title": "We are hiring",
   "lead": "Cybersecurity and privacy consulting. We help organizations get ready and certified for standards and regulations including ISO 27001, SOC 2, DPDPA and more.",
-  "standards": ["ISO 27001", "SOC 2", "DPDPA & more"],
+  "standards": [
+    "ISO 27001",
+    "SOC 2",
+    "DPDPA & more"
+  ],
   "rolesTitle": "Open positions",
   "rolesIntro": "Join a team helping organizations meet security and privacy standards with confidence.",
   "perk": "Attractive incentives",
   "roles": [
-    { "title": "Sales Intern", "experience": "0 to 6 months of experience", "team": "Sales", "summary": "", "open": true },
-    { "title": "Sales Manager", "experience": "5 to 10 years of experience", "team": "Sales", "summary": "", "open": true },
-    { "title": "Sales Partner", "experience": "10+ years of experience", "team": "Sales", "summary": "", "open": true }
+    {
+      "title": "Sales Intern",
+      "team": "Sales",
+      "level": "Entry level",
+      "experience": "0 to 6 months of experience",
+      "posted": "2026-12-24",
+      "summary": "",
+      "open": true
+    },
+    {
+      "title": "Sales Manager",
+      "team": "Sales",
+      "level": "Senior level",
+      "experience": "5 to 10 years of experience",
+      "posted": "2026-12-24",
+      "summary": "",
+      "open": true
+    },
+    {
+      "title": "Sales Partner",
+      "team": "Sales",
+      "level": "Senior level",
+      "experience": "10+ years of experience",
+      "posted": "2026-12-24",
+      "summary": "",
+      "open": true
+    },
+    {
+      "title": "SOC Analyst (L1)",
+      "team": "Managed SOC",
+      "level": "Entry level",
+      "experience": "1 to 3 years of experience",
+      "posted": "2026-12-28",
+      "summary": "Monitor alerts, triage incidents and escalate threats in our 24x7 SOC.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the SOC Analyst (L1) role, written to show how a full description looks in the details panel. Monitor alerts, triage incidents and escalate threats in our 24x7 SOC.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    },
+    {
+      "title": "SOC Analyst (L2)",
+      "team": "Managed SOC",
+      "level": "Mid level",
+      "experience": "3 to 5 years of experience",
+      "posted": "2026-12-28",
+      "summary": "Investigate escalated incidents and tune detection rules.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the SOC Analyst (L2) role, written to show how a full description looks in the details panel. Investigate escalated incidents and tune detection rules.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    },
+    {
+      "title": "GRC Consultant",
+      "team": "GRC",
+      "level": "Mid level",
+      "experience": "3 to 6 years of experience",
+      "posted": "2026-12-27",
+      "summary": "Run gap assessments and guide clients to ISO 27001 and SOC 2 readiness.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the GRC Consultant role, written to show how a full description looks in the details panel. Run gap assessments and guide clients to ISO 27001 and SOC 2 readiness.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    },
+    {
+      "title": "ISO 27001 Lead Auditor",
+      "team": "Audit",
+      "level": "Senior level",
+      "experience": "5+ years of experience",
+      "posted": "2026-12-27",
+      "summary": "Plan and lead internal audits across information security standards.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the ISO 27001 Lead Auditor role, written to show how a full description looks in the details panel. Plan and lead internal audits across information security standards.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    },
+    {
+      "title": "Data Privacy Consultant (DPDP)",
+      "team": "Privacy",
+      "level": "Mid level",
+      "experience": "3 to 6 years of experience",
+      "posted": "2026-12-26",
+      "summary": "Help organisations build DPDP Act compliance programmes.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the Data Privacy Consultant (DPDP) role, written to show how a full description looks in the details panel. Help organisations build DPDP Act compliance programmes.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    },
+    {
+      "title": "VAPT Engineer",
+      "team": "Offensive security",
+      "level": "Mid level",
+      "experience": "2 to 5 years of experience",
+      "posted": "2026-12-26",
+      "summary": "Test web, mobile and network targets and report clear fixes.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the VAPT Engineer role, written to show how a full description looks in the details panel. Test web, mobile and network targets and report clear fixes.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    },
+    {
+      "title": "Cloud Security Engineer",
+      "team": "Cloud",
+      "level": "Senior level",
+      "experience": "4 to 8 years of experience",
+      "posted": "2026-12-23",
+      "summary": "Review and harden AWS, Azure and GCP environments.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the Cloud Security Engineer role, written to show how a full description looks in the details panel. Review and harden AWS, Azure and GCP environments.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    },
+    {
+      "title": "Cyber Security Trainer",
+      "team": "Training",
+      "level": "Mid level",
+      "experience": "3+ years of experience",
+      "posted": "2026-12-22",
+      "summary": "Deliver hands-on cybersecurity programmes for colleges and teams.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the Cyber Security Trainer role, written to show how a full description looks in the details panel. Deliver hands-on cybersecurity programmes for colleges and teams.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    },
+    {
+      "title": "Threat Intelligence Analyst",
+      "team": "Threat intelligence",
+      "level": "Mid level",
+      "experience": "2 to 4 years of experience",
+      "posted": "2026-12-21",
+      "summary": "Track dark web exposure and brief clients on emerging threats.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the Threat Intelligence Analyst role, written to show how a full description looks in the details panel. Track dark web exposure and brief clients on emerging threats.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    },
+    {
+      "title": "AI Security Researcher",
+      "team": "Research",
+      "level": "Mid level",
+      "experience": "2 to 5 years of experience",
+      "posted": "2026-12-20",
+      "summary": "Explore AI risks, governance and secure adoption for clients.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the AI Security Researcher role, written to show how a full description looks in the details panel. Explore AI risks, governance and secure adoption for clients.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    },
+    {
+      "title": "Business Development Executive",
+      "team": "Sales",
+      "level": "Entry level",
+      "experience": "1 to 3 years of experience",
+      "posted": "2026-12-19",
+      "summary": "Find and qualify new clients for our security services.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the Business Development Executive role, written to show how a full description looks in the details panel. Find and qualify new clients for our security services.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    },
+    {
+      "title": "Marketing Executive",
+      "team": "Marketing",
+      "level": "Entry level",
+      "experience": "1 to 3 years of experience",
+      "posted": "2026-12-18",
+      "summary": "Plan campaigns, content and events for the Avardian brand.",
+      "open": false,
+      "sample": true,
+      "description": "This is a sample job description for the Marketing Executive role, written to show how a full description looks in the details panel. Plan campaigns, content and events for the Avardian brand.\n\nWhat you will do: work with clients and the wider team, own your deliverables end to end, keep clear records of your work, and share what you learn so the team gets better together.\n\nWhat we look for: the experience listed above, clear written and spoken English, curiosity, and care for doing things properly. Relevant certifications are a plus. Replace this text in the console with the real description."
+    }
   ],
   "applyTitle": "Apply now",
   "applyText": "Tell us a little about yourself and the role you're interested in. We'll get back to you if your profile is a good fit.",

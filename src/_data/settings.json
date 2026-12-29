@@ -2,7 +2,7 @@
   "siteName": "Avardian",
   "tagline": "Cyber Security Services",
   "footerLine": "Security leadership, advisory and training.",
-  "siteUrl": "https://www.avardian.com",
+  "siteUrl": "https://avardian.com",
   "metaDescription": "Avardian helps organizations turn cyber security, privacy and resilience into practical business priorities, from boardroom direction to day-to-day execution.",
   "ga4Id": "",
   "email": "contact.avardian@gmail.com",
@@ -89,6 +89,6 @@
     "boardLabel": "News board",
     "items": 5
   },
-  "supabaseUrl": "",
-  "supabaseAnonKey": ""
+  "supabaseUrl": "https://zuupzlmdfttplicxsvwb.supabase.co",
+  "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp1dXB6bG1kZnR0cGxpY3hzdndiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NDI4NDEsImV4cCI6MjExNDExODg0MX0.BBPSvz1erJlwX2HdC746dBhNqXqX_Dh8flq51ivs4wE"
 }
