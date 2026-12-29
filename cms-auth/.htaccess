@@ -1,0 +1,5 @@
+# Only the sign-in page (auth.php) is reachable; the helper, settings and any secrets file are not.
+<FilesMatch "^(lib|config|site)\.php$">
+  Require all denied
+</FilesMatch>
+Header always set X-Robots-Tag "noindex"
