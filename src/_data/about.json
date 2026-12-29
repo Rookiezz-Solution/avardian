@@ -1,18 +1,117 @@
 {
-  "eyebrow": "About us",
-  "title": "Built for what comes next.",
-  "lead": "Avardian helps organizations turn cyber security, privacy and resilience into practical business priorities, from boardroom direction to day-to-day execution.",
-  "storyTitle": "Who we are",
-  "story": [
-    "Avardian is a cyber security and privacy consulting firm. We bring governance, privacy, operational resilience and technical security together around the way your organization works.",
-    "We support teams across regulated and operationally critical environments, tailoring priorities to their obligations, risk profile and available resources. Our work spans security leadership, GRC and certification readiness, training, managed services and infrastructure security."
-  ],
-  "valuesTitle": "What guides our work",
-  "values": [
-    { "icon": "target", "title": "Start with the business need", "text": "Security priorities follow your goals, obligations and risk exposure, not a generic checklist." },
-    { "icon": "users", "title": "Build plans teams can own", "text": "We agree priorities, owners and milestones your people can carry forward after we step back." },
-    { "icon": "trend", "title": "Track outcomes that matter", "text": "Progress is measured in stronger controls, prepared teams and clearer decisions." }
-  ],
+  "eyebrow": "Our story",
+  "title": "Four Minds. One Vision. A Safer Digital Tomorrow.",
+  "lead": "Some companies begin with a business idea. Others begin with a friendship, a shared purpose and years of trust. Avardian is a story of the latter.",
+  "journey": {
+    "title": "A Journey That Began Decades Ago",
+    "paragraphs": [
+      "The story of Avardian began long before the company itself was conceived.",
+      "Two cybersecurity and privacy professionals embarked on a professional journey together decades ago. Over the years, they navigated challenges, embraced opportunities, witnessed technological transformations and celebrated numerous milestones in information security and data privacy.",
+      "From building enterprise security programs to addressing complex regulatory challenges, their journey was defined by continuous learning, resilience, innovation and a shared commitment to excellence.",
+      "Along the way, two passionate cybersecurity and privacy professionals joined their team, bringing fresh perspectives, technical expertise and an equally strong commitment to making a difference.",
+      "Together, the four navigated complex enterprise challenges, implemented security transformations, achieved industry recognitions and turned challenges into opportunities.",
+      "What began as a professional association evolved into a relationship built on mutual respect, trust, complementary expertise and a shared philosophy."
+    ],
+    "steps": [
+      { "title": "Two professionals", "text": "Begin a professional journey together in information security and data privacy." },
+      { "title": "Four colleagues", "text": "Two more cybersecurity and privacy professionals join the team." },
+      { "title": "Different paths", "text": "New roles across organisations, industries and leadership positions. The same shared mindset." },
+      { "title": "Avardian", "text": "The two leaders come together again, and their former colleagues join them. Two founders become four." }
+    ]
+  },
+  "purpose": {
+    "title": "Different Paths. One Shared Purpose.",
+    "paragraphs": [
+      "As their careers progressed, each embarked on a different professional journey, taking on new responsibilities across organisations, industries and leadership positions.",
+      "Their professional paths changed, but their shared mindset never did.",
+      "Over the years, they witnessed an increasingly complex digital landscape: escalating cyberattacks, growing privacy concerns, evolving regulatory obligations, emerging technologies and organisations struggling to balance security with business growth.",
+      "Having lived these challenges as Global CISOs, Group CISOs, Data Protection Officers, cybersecurity practice leaders, GRC professionals and security specialists, they understood the realities that organisations faced."
+    ],
+    "proofs": [
+      "They knew the challenges because they had solved them.",
+      "They understood the responsibilities because they had carried them.",
+      "They recognised the gaps because they had experienced them firsthand."
+    ],
+    "questionIntro": "Eventually, the two seasoned leaders came together once again with a powerful question:",
+    "question": "What if decades of cybersecurity and privacy experience could be brought together to help organisations navigate their digital journeys with greater confidence, resilience and trust?",
+    "after": [
+      "That question became the foundation of Avardian.",
+      "The vision naturally resonated with their two former colleagues, who joined them in transforming this shared belief into reality.",
+      "What began as a journey of two founders grew into a journey of four, evolving into a mission to secure the digital future."
+    ]
+  },
+  "experience": {
+    "title": "Decades of Experience. A Collective Strength.",
+    "paragraphs": [
+      "Avardian brings together 65+ years of collective professional experience, combining executive leadership, business acumen, technical excellence, research and practical implementation."
+    ],
+    "stats": [
+      { "value": "65+", "label": "years of collective professional experience" },
+      { "value": "10,000+", "label": "students empowered through training, mentoring and academic engagement" },
+      { "value": "500+", "label": "auditors trained" },
+      { "value": "4", "label": "minds, one vision" }
+    ],
+    "industriesText": "Our experience spans multinational corporations, financial services, NBFCs, telecommunications, technology and professional services industries.",
+    "industries": ["Multinational corporations", "Financial services", "NBFCs", "Telecommunications", "Technology", "Professional services"],
+    "credentialsTitle": "Behind Avardian is a team whose collective credentials and accomplishments include:",
+    "credentials": [
+      "Executive management education from the prestigious Indian Institute of Management (IIM).",
+      "Extensive experience in global cybersecurity leadership, data protection, enterprise governance and cybersecurity practice growth.",
+      "Engineering qualifications, postgraduate gold-medal achievements and ongoing doctoral research in cybersecurity.",
+      "Professional certifications including CISM, Certified DPO and CPISI.",
+      "Lead Auditor qualifications across information security, privacy and quality management standards.",
+      "Specialised qualifications in cyber law and digital forensics.",
+      "Successful implementation of complex enterprise cybersecurity and privacy transformation programs.",
+      "Multiple national and international industry awards and recognitions.",
+      "Thought leadership through conferences, industry forums and academic engagements."
+    ],
+    "after": [
+      "Our passion extends beyond securing organisations. Through training, mentoring and academic engagement, our collective journey has contributed to empowering over 10,000 students and training more than 500 auditors, helping shape the next generation of cybersecurity professionals.",
+      "At Avardian, we bring more than qualifications and frameworks. We bring the wisdom of experience, the perspective of business leaders and the practical expertise of professionals who have been at the forefront of cybersecurity transformation.",
+      "We combine strategic thinking with hands-on implementation experience, helping organisations address today’s challenges while preparing for tomorrow’s opportunities."
+    ]
+  },
+  "future": {
+    "title": "Beyond Today: Exploring the Quantum Future",
+    "paragraphs": [
+      "We believe cybersecurity is not a destination, but a continuously evolving journey.",
+      "The emergence of artificial intelligence, autonomous systems and quantum computing is fundamentally reshaping the future of digital trust.",
+      "At Avardian, while addressing the cybersecurity, privacy and compliance challenges of today, we are also actively exploring the technologies that will define tomorrow’s cyber defence."
+    ],
+    "areasTitle": "Our areas of exploration include:",
+    "areas": [
+      { "icon": "cpu", "text": "Agentic AI-powered cybersecurity and autonomous security capabilities." },
+      { "icon": "trend", "text": "Intelligent security automation and predictive risk management." },
+      { "icon": "shield", "text": "AI security, governance and responsible AI adoption." },
+      { "icon": "atom", "text": "Quantum cybersecurity and quantum-resilient defence." },
+      { "icon": "lock", "text": "Post-Quantum Cryptography (PQC) and cryptographic agility." },
+      { "icon": "search", "text": "Quantum threat research and enterprise quantum readiness." },
+      { "icon": "grad", "text": "Research-driven innovation and industry–academia collaboration." }
+    ],
+    "after": [
+      "Our ambition is to translate emerging technologies into meaningful, practical and future-ready security capabilities for organisations."
+    ],
+    "closing": "We do not believe in waiting for the future to arrive before preparing for it."
+  },
+  "more": {
+    "title": "More Than a Cybersecurity Company",
+    "paragraphs": [
+      "Avardian was born not merely from an entrepreneurial ambition, but from a collective desire to give back to the industry, simplify cybersecurity and empower organisations to innovate securely.",
+      "We believe security should enable business growth, privacy should strengthen trust, compliance should drive resilience, and innovation should never come at the cost of protection.",
+      "Our approach is grounded in integrity, collaboration, innovation and measurable outcomes. Whether working with emerging businesses or established enterprises, we believe the strongest organisations are built when the right expertise meets the right purpose.",
+      "Our journey as Avardian may have just begun, but the journey behind Avardian has been decades in the making."
+    ],
+    "beliefs": [
+      { "icon": "trend", "text": "Security should enable business growth" },
+      { "icon": "lock", "text": "Privacy should strengthen trust" },
+      { "icon": "scale", "text": "Compliance should drive resilience" },
+      { "icon": "sparkle", "text": "Innovation should never come at the cost of protection" }
+    ],
+    "closingLine": "Different professional paths. Shared values. Complementary strengths. One collective vision.",
+    "signatureTitle": "Four Minds. One Vision. A Collective Commitment.",
+    "signature": "We are Avardian.",
+    "tagline": "Built for what comes next."
+  },
   "joinTitle": "Want to work with us?",
   "joinText": "We're growing our team. See the open positions and apply online."
 }

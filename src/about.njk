@@ -1,37 +1,95 @@
 ---
 layout: base.njk
 title: About us
-description: About Avardian, a cyber security and privacy consulting firm helping organizations turn security, privacy and resilience into practical business priorities.
+description: "Our story: four cybersecurity and privacy professionals, 65+ years of collective experience and one vision for a safer digital tomorrow. We are Avardian."
 ---
 {% from "icons.njk" import icon %}
 {% set crumbs = [{label:"About us"}] %}{% set heroIcon = "shield" %}{% set eyebrow = about.eyebrow %}{% set heroTitle = about.title %}{% set heroText = about.lead %}
 {% set heroBg = "/assets/img/stock/bg-earth.webp" %}{% include "parts/page-hero.njk" %}
-<section class="sec sec-white" aria-labelledby="ab-h">
-  <div class="wrap about-intro">
-    <header class="reveal"><p class="eyebrow">{{ about.eyebrow }}</p><h2 id="ab-h">{{ about.storyTitle }}</h2></header>
-    <div class="about-story reveal" style="--d:.08s">{% for p in about.story %}<p>{{ p }}</p>{% endfor %}</div>
+
+{#- 1. The journey -#}
+<section class="sec sec-white" aria-labelledby="ab-journey">
+  <div class="wrap story-split">
+    <header class="reveal"><p class="eyebrow">Chapter 1</p><h2 id="ab-journey">{{ about.journey.title }}</h2></header>
+    <div class="story-text reveal" style="--d:.08s">{% for p in about.journey.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+  </div>
+  {%- if about.journey.steps and about.journey.steps.length %}
+  <div class="wrap">
+    <ol class="story-path" aria-label="How Avardian came together">
+      {% for s in about.journey.steps %}<li class="reveal" style="--d:{{ loop.index0 * 0.08 }}s"><span class="sp-num" aria-hidden="true">{{ loop.index | pad2 }}</span><strong>{{ s.title }}</strong><span>{{ s.text }}</span></li>{% endfor %}
+    </ol>
+  </div>
+  {%- endif %}
+</section>
+
+{#- 2. Shared purpose -#}
+<section class="sec" aria-labelledby="ab-purpose">
+  <div class="wrap story-split">
+    <header class="reveal"><p class="eyebrow">Chapter 2</p><h2 id="ab-purpose">{{ about.purpose.title }}</h2></header>
+    <div class="story-text reveal" style="--d:.08s">{% for p in about.purpose.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
   </div>
   <div class="wrap">
-    <ul class="about-pillars">
-      {% for pl in home.pillars %}<li class="reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="icon-box">{{ icon(pl.icon) }}</span><strong>{{ pl.value }}</strong><span>{{ pl.label }}</span></li>{% endfor %}
-    </ul>
+    <ul class="story-proofs">{% for p in about.purpose.proofs %}<li class="reveal" style="--d:{{ loop.index0 * 0.08 }}s">{{ icon("check") }}<span>{{ p }}</span></li>{% endfor %}</ul>
+    <figure class="story-question reveal">
+      <figcaption>{{ about.purpose.questionIntro }}</figcaption>
+      <blockquote><p>{{ about.purpose.question }}</p></blockquote>
+    </figure>
+    <div class="story-text story-after reveal">{% for p in about.purpose.after %}<p>{{ p }}</p>{% endfor %}</div>
   </div>
 </section>
-<section class="sec" aria-labelledby="val-h">
+
+{#- 3. Experience -#}
+<section class="sec sec-night story-exp" aria-labelledby="ab-exp">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="eyebrow">Our approach</p><h2 id="val-h">{{ about.valuesTitle }}</h2></header>
-    <div class="cards">{% for v in about.values %}<div class="card reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="icon-box">{{ icon(v.icon) }}</span><h3>{{ v.title }}</h3><p>{{ v.text }}</p></div>{% endfor %}</div>
-    <p class="about-more reveal"><a class="link-arrow" href="/how-we-work/">See how we work {{ icon("arrow") }}</a></p>
+    <header class="sec-head reveal"><p class="eyebrow">Chapter 3</p><h2 id="ab-exp">{{ about.experience.title }}</h2>{% for p in about.experience.paragraphs %}<p>{{ p }}</p>{% endfor %}</header>
+    <ul class="story-stats">{% for s in about.experience.stats %}<li class="reveal" style="--d:{{ loop.index0 * 0.06 }}s"><strong>{{ s.value }}</strong><span>{{ s.label }}</span></li>{% endfor %}</ul>
+    <p class="story-ind-text reveal">{{ about.experience.industriesText }}</p>
+    <ul class="story-chips reveal">{% for i in about.experience.industries %}<li>{{ i }}</li>{% endfor %}</ul>
   </div>
 </section>
-<section class="sec sec-white" aria-labelledby="who-h">
+<section class="sec sec-white" aria-labelledby="ab-cred">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="eyebrow">{{ home.sectors.eyebrow }}</p><h2 id="who-h">{{ home.sectors.title }}</h2><p>{{ home.sectors.text2 }}</p></header>
-    <ul class="about-sectors reveal">{% for s in home.sectors.items %}<li>{{ icon(s.icon) }}{{ s.name }}</li>{% endfor %}</ul>
-    <p class="about-more reveal"><a class="link-arrow" href="/sectors/">Explore sectors {{ icon("arrow") }}</a></p>
+    <h2 class="story-cred-h reveal" id="ab-cred">{{ about.experience.credentialsTitle }}</h2>
+    <ul class="story-creds">{% for c in about.experience.credentials %}<li class="reveal" style="--d:{{ (loop.index0 % 3) * 0.06 }}s">{{ icon("check") }}<span>{{ c }}</span></li>{% endfor %}</ul>
+    <div class="story-text story-after reveal">{% for p in about.experience.after %}<p>{{ p }}</p>{% endfor %}</div>
   </div>
 </section>
-{% include "parts/frameworks-marquee.njk" %}
+
+{#- 4. The quantum future -#}
+<section class="sec" aria-labelledby="ab-future">
+  <div class="wrap story-split">
+    <header class="reveal"><p class="eyebrow">Chapter 4</p><h2 id="ab-future">{{ about.future.title }}</h2></header>
+    <div class="story-text reveal" style="--d:.08s">{% for p in about.future.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+  </div>
+  <div class="wrap">
+    <h3 class="story-areas-h reveal">{{ about.future.areasTitle }}</h3>
+    <ul class="story-areas">{% for a in about.future.areas %}<li class="reveal" style="--d:{{ (loop.index0 % 4) * 0.06 }}s"><span class="icon-box">{{ icon(a.icon or "sparkle") }}</span><span>{{ a.text }}</span></li>{% endfor %}</ul>
+    <div class="story-text story-after reveal">{% for p in about.future.after %}<p>{{ p }}</p>{% endfor %}</div>
+    {%- if about.future.closing %}<p class="story-closing reveal">{{ about.future.closing }}</p>{% endif %}
+  </div>
+</section>
+
+{#- 5. More than a cybersecurity company -#}
+<section class="sec sec-white" aria-labelledby="ab-more">
+  <div class="wrap story-split">
+    <header class="reveal"><p class="eyebrow">Chapter 5</p><h2 id="ab-more">{{ about.more.title }}</h2></header>
+    <div class="story-text reveal" style="--d:.08s">{% for p in about.more.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+  </div>
+  {%- if about.more.beliefs and about.more.beliefs.length %}
+  <div class="wrap"><ul class="story-beliefs">{% for b in about.more.beliefs %}<li class="reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="icon-box">{{ icon(b.icon or "check") }}</span><span>{{ b.text }}</span></li>{% endfor %}</ul></div>
+  {%- endif %}
+</section>
+<section class="sec story-sign-sec" aria-labelledby="ab-sign">
+  <div class="wrap">
+    <div class="story-sign reveal">
+      <p class="story-sign-line">{{ about.more.closingLine }}</p>
+      <h2 id="ab-sign">{{ about.more.signatureTitle }}</h2>
+      <p class="story-sign-we">{{ about.more.signature }}</p>
+      <p class="story-sign-tag">{{ about.more.tagline }}</p>
+    </div>
+  </div>
+</section>
+
 <section class="sec" aria-labelledby="join-h">
   <div class="wrap">
     <div class="panel panel-dark about-join reveal">

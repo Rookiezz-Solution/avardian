@@ -335,16 +335,62 @@ collections:
               - { label: Website, name: url, widget: string, required: false }
 
       - name: about
-        label: "About us page"
+        label: "About us page (Our story)"
         file: src/_data/about.json
         fields:
-          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Small label above the heading, name: eyebrow, widget: string }
           - { label: Page heading, name: title, widget: string }
           - { label: Intro, name: lead, widget: text }
-          - { label: Story heading, name: storyTitle, widget: string }
-          - { label: Story paragraphs, name: story, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
-          - { label: Approach heading, name: valuesTitle, widget: string }
-          - { label: Approach cards, name: values, widget: list, summary: "{{fields.title}}", fields: [ { label: Icon, name: icon, widget: string }, { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
+          - label: "Chapter 1: the journey"
+            name: journey
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Paragraphs, name: paragraphs, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+              - { label: Timeline steps, name: steps, widget: list, required: false, summary: "{{fields.title}}", hint: "The numbered path under the story. The last step is highlighted.", fields: [ { label: Title, name: title, widget: string }, { label: Text, name: text, widget: text } ] }
+          - label: "Chapter 2: shared purpose"
+            name: purpose
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Paragraphs, name: paragraphs, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+              - { label: Highlighted lines (cards), name: proofs, widget: list, field: { label: Line, name: line, widget: string } }
+              - { label: Line before the question, name: questionIntro, widget: text }
+              - { label: The big question (quote box), name: question, widget: text }
+              - { label: Paragraphs after the question, name: after, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+          - label: "Chapter 3: experience"
+            name: experience
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Intro paragraphs, name: paragraphs, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+              - { label: Numbers, name: stats, widget: list, summary: "{{fields.value}} {{fields.label}}", hint: "Only use numbers Avardian can stand behind.", fields: [ { label: Number, name: value, widget: string, hint: "For example: 65+" }, { label: What it counts, name: label, widget: string } ] }
+              - { label: Industries sentence, name: industriesText, widget: text }
+              - { label: Industries (tags), name: industries, widget: list, field: { label: Industry, name: industry, widget: string } }
+              - { label: Credentials heading, name: credentialsTitle, widget: string }
+              - { label: Credentials and accomplishments, name: credentials, widget: list, field: { label: Item, name: item, widget: text } }
+              - { label: Paragraphs after the credentials, name: after, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+          - label: "Chapter 4: the quantum future"
+            name: future
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Paragraphs, name: paragraphs, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+              - { label: Areas heading, name: areasTitle, widget: string }
+              - { label: Areas of exploration, name: areas, widget: list, summary: "{{fields.text}}", fields: [ { label: Icon, name: icon, widget: select, required: false, options: [sparkle, shield, lock, atom, cpu, trend, search, grad, scale, check, target, users, cloud, eye, layers, compass] }, { label: Text, name: text, widget: text } ] }
+              - { label: Paragraphs after the areas, name: after, widget: list, required: false, field: { label: Paragraph, name: paragraph, widget: text } }
+              - { label: Closing line (large text), name: closing, widget: string, required: false }
+          - label: "Chapter 5: more than a cybersecurity company"
+            name: more
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Paragraphs, name: paragraphs, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+              - { label: Belief cards, name: beliefs, widget: list, required: false, summary: "{{fields.text}}", fields: [ { label: Icon, name: icon, widget: select, required: false, options: [sparkle, shield, lock, atom, cpu, trend, search, grad, scale, check, target, users, cloud, eye, layers, compass] }, { label: Text, name: text, widget: string } ] }
+              - { label: "Closing box: first line", name: closingLine, widget: text }
+              - { label: "Closing box: heading", name: signatureTitle, widget: string }
+              - { label: "Closing box: signature", name: signature, widget: string }
+              - { label: "Closing box: tagline", name: tagline, widget: string }
           - { label: Careers box heading, name: joinTitle, widget: string }
           - { label: Careers box text, name: joinText, widget: text }
 
