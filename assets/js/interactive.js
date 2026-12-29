@@ -269,7 +269,7 @@
       const facts = job.querySelector('.job-facts'); one('[data-jd-facts]', jd).replaceChildren(...(facts ? [facts.cloneNode(true)] : []));
       one('[data-jd-body]', jd).replaceChildren(...[...job.querySelector('.job-full').childNodes].map(n => n.cloneNode(true)));
       one('.jd-h', jd).hidden = !one('[data-jd-body]', jd).textContent.trim();
-      applyBtn.dataset.apply = one('[data-jd-title]', jd).textContent;
+      applyBtn.dataset.apply = job.querySelector('.job-apply').dataset.apply;
       jd.hidden = false; document.documentElement.style.overflow = 'hidden'; panel.scrollTop = 0;
       requestAnimationFrame(() => jd.classList.add('open'));
       panel.focus({ preventScroll: true });
@@ -290,7 +290,7 @@
   const applyForm = one('#enquiry-careers');
   if (applyForm) {
     const sec = one('[data-apply-sec]');
-    const pick = title => { const o = [...applyForm.position.options].find(o => o.value.toLowerCase() === String(title).toLowerCase()); if (o) applyForm.position.value = o.value; };
+    const pick = title => { const t = String(title).toLowerCase(), opts = [...applyForm.position.options]; const o = opts.find(o => o.value.toLowerCase() === t) || opts.find(o => o.value.toLowerCase().startsWith(t + ' (job id')) || opts.find(o => o.value.toLowerCase().includes('job id ' + t + ')')); if (o) applyForm.position.value = o.value; };
     if (q.get('role')) pick(q.get('role'));
     all('[data-apply]').forEach(a => a.addEventListener('click', e => {
       e.preventDefault(); pick(a.dataset.apply);

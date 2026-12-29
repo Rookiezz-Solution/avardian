@@ -134,6 +134,8 @@
 (() => {
   const sec = document.querySelector('[data-tunnel]');
   if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // tall portrait screens wider than a phone (tablets, phones in "Desktop site" mode) get the plain grid: the 3D stage would leave a large empty band
+  if (innerWidth > 640 && innerHeight > innerWidth * 1.2) return;
   const cards = [...sec.querySelectorAll('.tunnel-card')];
   const n = cards.length; if (!n) return;
   sec.classList.add('is-3d');
@@ -147,7 +149,12 @@
   let raf = 0;
   const head = sec.querySelector('.tunnel-head'), list = sec.querySelector('.tunnel-list');
   // cards fade out just below the heading, so they never pass over its words
-  const clip = () => list.style.setProperty('--clip', Math.round(head.offsetTop + head.offsetHeight + 8) + 'px');
+  // cards sit just below the heading (not at a fixed share of the screen), so tall screens get no empty band
+  const clip = () => {
+    const below = head.offsetTop + head.offsetHeight;
+    list.style.setProperty('--clip', Math.round(below + 8) + 'px');
+    list.style.setProperty('--ct', Math.round(below + 48 + cards[0].offsetHeight / 2) + 'px');
+  };
   const draw = () => {
     raf = 0;
     const p = progress();
@@ -156,9 +163,10 @@
     const k = phone ? .28 : Math.min(1, w / 1240);
     cards.forEach((c, i) => {
       const t = u - i, side = c.dataset.side === 'l' ? -1 : 1;
-      const fade = phone ? 0.8 : 0.95, out = phone ? 0.3 : 0.55;
-      // only the front card and the next two are shown; further ones wait out of sight, so every visible card stays readable
-      const op = t < -3 || t > fade + out ? 0 : t < -2 ? t + 3 : t > fade ? 1 - (t - fade) / out : 1;
+      // never two cards on top of each other: on wider screens the front card and the next one (on the other side) show;
+      // the card after that appears only once the front card has gone. Phones show one card at a time.
+      const inAt = phone ? -0.25 : -1.2, outAt = phone ? 0.45 : 0.45, goneAt = phone ? 0.75 : 0.8;
+      const op = t < inAt || t > goneAt ? 0 : t < inAt + 0.2 ? (t - inAt) / 0.2 : t > outAt ? 1 - (t - outAt) / (goneAt - outAt) : 1;
       const s = c.style;
       s.setProperty('--z', ((t - 0.75) * (phone ? 520 : 480)).toFixed(0) + 'px');
       s.setProperty('--x', (side * (60 + (t + 3) * 70) * k).toFixed(0) + 'px');
