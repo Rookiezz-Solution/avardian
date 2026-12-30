@@ -109,6 +109,45 @@ function gh(array $c, string $method, string $path, ?array $body = null): array 
   return [$code, is_string($res) ? json_decode($res, true) : null];
 }
 
+// ---------- Google Analytics (read-only) ----------
+// The config file (outside public_html) may hold 'ga_property_id' (numbers only) and 'ga_service_account'
+// (the service account's JSON key, as an array or a string). The key never reaches the browser.
+function ga_key(array $c): ?array {
+  $k = $c['ga_service_account'] ?? null;
+  if (is_string($k)) $k = json_decode($k, true);
+  return (is_array($k) && !empty($k['client_email']) && !empty($k['private_key'])) ? $k : null;
+}
+function b64url(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); }
+function ga_token(array $c, array $key): ?string {
+  $cache = sys_get_temp_dir() . '/av-console-limits/ga-token-' . hash('sha256', $key['client_email']);
+  $hit = is_file($cache) ? json_decode((string)file_get_contents($cache), true) : null;
+  if (is_array($hit) && ($hit['exp'] ?? 0) - 120 > time()) return $hit['token'];
+  $aud = $c['google_token_url'] ?? 'https://oauth2.googleapis.com/token';
+  $now = time();
+  $jwt = b64url(json_encode(['alg' => 'RS256', 'typ' => 'JWT'])) . '.' . b64url(json_encode(['iss' => $key['client_email'], 'scope' => 'https://www.googleapis.com/auth/analytics.readonly', 'aud' => $aud, 'iat' => $now, 'exp' => $now + 3600]));
+  $pk = openssl_pkey_get_private($key['private_key']);
+  if (!$pk || !openssl_sign($jwt, $sig, $pk, OPENSSL_ALGO_SHA256)) return null;
+  $ch = curl_init($aud);
+  curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20,
+    CURLOPT_POSTFIELDS => http_build_query(['grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion' => $jwt . '.' . b64url($sig)])]);
+  $res = json_decode((string)curl_exec($ch), true); curl_close($ch);
+  if (empty($res['access_token'])) return null;
+  @mkdir(dirname($cache), 0700, true);
+  @file_put_contents($cache, json_encode(['token' => $res['access_token'], 'exp' => $now + (int)($res['expires_in'] ?? 3600)]), LOCK_EX);
+  @chmod($cache, 0600);
+  return $res['access_token'];
+}
+function ga_call(array $c, string $token, string $method, array $body): array {
+  $url = rtrim($c['ga_api'] ?? 'https://analyticsdata.googleapis.com/v1beta', '/') . '/properties/' . $c['ga_property_id'] . ':' . $method;
+  return av_post_json($url, ['Authorization: Bearer ' . $token], $body);
+}
+// a report's rows as plain lists: [[dimension values..., metric values...], ...]
+function ga_rows(?array $r): array {
+  $out = [];
+  foreach (($r['rows'] ?? []) as $row) $out[] = array_merge(array_map(fn($d) => (string)$d['value'], $row['dimensionValues'] ?? []), array_map(fn($m) => (float)$m['value'], $row['metricValues'] ?? []));
+  return $out;
+}
+
 function check_path(string $p): string {
   if (!preg_match(AV_PATHS, $p) || str_contains($p, '..')) out(400, ['error' => 'That file cannot be edited here.']);
   return $p;
@@ -218,6 +257,42 @@ switch ($action) {
     [$code, $r] = gh($c, 'GET', '/actions/runs?branch=' . AV_BRANCH . '&per_page=1');
     $run = ($code === 200 && !empty($r['workflow_runs'])) ? $r['workflow_runs'][0] : null;
     out(200, ['run' => $run ? ['status' => $run['status'], 'conclusion' => $run['conclusion'], 'started' => $run['run_started_at'] ?? $run['created_at'], 'title' => $run['display_title'] ?? ''] : null]);
+
+  case 'analytics':
+    need_session();
+    $key = ga_key($c); $prop = preg_replace('/\D/', '', (string)($c['ga_property_id'] ?? ''));
+    if (!$key || $prop === '') out(200, ['configured' => false]);
+    $c['ga_property_id'] = $prop;
+    $days = (int)($_GET['days'] ?? 28); if (!in_array($days, [7, 28, 90], true)) $days = 28;
+    $cache = sys_get_temp_dir() . '/av-console-limits/ga-report-' . hash('sha256', $prop . '-' . $days);
+    if (is_file($cache) && filemtime($cache) > time() - 600) { header('Content-Type: application/json'); readfile($cache); exit; }
+    $token = ga_token($c, $key);
+    if (!$token) out(502, ['error' => 'Google did not accept the analytics key. Check the service account key in the console config file.']);
+    $range = [['startDate' => $days . 'daysAgo', 'endDate' => 'today']];
+    $events = ['generate_lead', 'sign_up', 'job_application', 'pdf_request', 'unsubscribe', 'dpdp_complete', 'dpdp_email'];
+    [$code, $b] = ga_call($c, $token, 'batchRunReports', ['requests' => [
+      ['dateRanges' => $range, 'metrics' => [['name' => 'activeUsers'], ['name' => 'newUsers'], ['name' => 'sessions'], ['name' => 'screenPageViews'], ['name' => 'averageSessionDuration'], ['name' => 'engagementRate']]],
+      ['dateRanges' => $range, 'dimensions' => [['name' => 'date']], 'metrics' => [['name' => 'activeUsers'], ['name' => 'screenPageViews']], 'orderBys' => [['dimension' => ['dimensionName' => 'date']]], 'limit' => 100],
+      ['dateRanges' => $range, 'dimensions' => [['name' => 'pagePath']], 'metrics' => [['name' => 'screenPageViews'], ['name' => 'activeUsers']], 'orderBys' => [['metric' => ['metricName' => 'screenPageViews'], 'desc' => true]], 'limit' => 10],
+      ['dateRanges' => $range, 'dimensions' => [['name' => 'sessionDefaultChannelGroup']], 'metrics' => [['name' => 'sessions']], 'orderBys' => [['metric' => ['metricName' => 'sessions'], 'desc' => true]], 'limit' => 8],
+      ['dateRanges' => $range, 'dimensions' => [['name' => 'country']], 'metrics' => [['name' => 'activeUsers']], 'orderBys' => [['metric' => ['metricName' => 'activeUsers'], 'desc' => true]], 'limit' => 10],
+    ]]);
+    if ($code !== 200) out(502, ['error' => $code === 403 ? 'The service account cannot read this Analytics property yet. Add its email as a Viewer in Google Analytics, Admin, Property access management.' : 'Google Analytics did not answer. Please try again in a minute.']);
+    [$code2, $b2] = ga_call($c, $token, 'batchRunReports', ['requests' => [
+      ['dateRanges' => $range, 'dimensions' => [['name' => 'deviceCategory']], 'metrics' => [['name' => 'activeUsers']], 'orderBys' => [['metric' => ['metricName' => 'activeUsers'], 'desc' => true]]],
+      ['dateRanges' => $range, 'dimensions' => [['name' => 'eventName']], 'metrics' => [['name' => 'eventCount']], 'dimensionFilter' => ['filter' => ['fieldName' => 'eventName', 'inListFilter' => ['values' => $events]]]],
+    ]]);
+    [$code3, $rt] = ga_call($c, $token, 'runRealtimeReport', ['metrics' => [['name' => 'activeUsers']]]);
+    $r = $b['reports'] ?? [];
+    $tot = ga_rows($r[0] ?? null)[0] ?? [0, 0, 0, 0, 0, 0];
+    $report = ['configured' => true, 'days' => $days, 'fetched' => gmdate('c'),
+      'totals' => ['users' => $tot[0], 'newUsers' => $tot[1], 'sessions' => $tot[2], 'views' => $tot[3], 'avgSession' => $tot[4], 'engagement' => $tot[5]],
+      'daily' => ga_rows($r[1] ?? null), 'pages' => ga_rows($r[2] ?? null), 'channels' => ga_rows($r[3] ?? null), 'countries' => ga_rows($r[4] ?? null),
+      'devices' => $code2 === 200 ? ga_rows($b2['reports'][0] ?? null) : [], 'events' => $code2 === 200 ? ga_rows($b2['reports'][1] ?? null) : [],
+      'live' => $code3 === 200 ? (int)(ga_rows($rt)[0][0] ?? 0) : null];
+    $json = json_encode($report, JSON_UNESCAPED_SLASHES);
+    @mkdir(dirname($cache), 0700, true); @file_put_contents($cache, $json, LOCK_EX); @chmod($cache, 0600);
+    header('Content-Type: application/json'); echo $json; exit;
 
   default:
     out(404, ['error' => 'Unknown action.']);

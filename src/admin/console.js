@@ -125,7 +125,7 @@
   function buildNav() {
     const side = $('#side'); side.innerHTML = '';
     const link = (href, icon, text, extra) => h('a', { href }, h('span', { class: 'ic', 'aria-hidden': 'true' }, icon), text, extra || null);
-    side.append(h('h3', {}, 'Overview'), link('#/', '⌂', 'Dashboard'));
+    side.append(h('h3', {}, 'Overview'), link('#/', '⌂', 'Dashboard'), link('#/analytics', '↗', 'Website analytics'));
     side.append(h('h3', {}, 'Website'));
     for (const c of schema.collections) {
       if (c.folder) side.append(link('#/c/' + c.name, c.name === 'blog' ? '▤' : '✎', c.label));
@@ -158,6 +158,7 @@
     const go = async () => {
       if (!parts[0]) return dashboard(view);
       if (parts[0] === 'help') return help(view);
+      if (parts[0] === 'analytics') return analytics(view, +parts[1] || 28);
       if (parts[0] === 'd' && TABLES[parts[1]]) return table(view, parts[1]);
       const col = schema.collections.find(c => c.name === parts[1]);
       if (parts[0] === 'c' && col) {
@@ -199,6 +200,62 @@
     view.append(h('h2', { class: 'sec-title' }, 'Edit the website'));
     const grid = h('div', { class: 'cards' }); view.append(grid);
     for (const c of schema.collections) grid.append(h('a', { class: 'card', href: '#/c/' + c.name }, h('h3', {}, c.label), h('p', {}, c.description || (c.files ? c.files.map(f => f.label).join(', ') : ''))));
+  }
+
+  /* ---------- website analytics (Google Analytics, read through the console server) ---------- */
+  async function analytics(view, days) {
+    const pick = h('div', { class: 'seg', role: 'group', 'aria-label': 'Period' }, ...[7, 28, 90].map(d => h('a', { href: '#/analytics/' + d, 'aria-current': d === days ? 'true' : null }, 'Last ' + d + ' days')));
+    head(view, 'Website analytics', 'Visitors to avardian.com, from Google Analytics. Only visitors who accept analytics cookies are counted. Figures refresh every 10 minutes.', [['Dashboard', '#/'], ['Website analytics']], pick);
+    const box = h('div', {}, h('p', { class: 'empty' }, 'Loading analytics…')); view.append(box);
+    let r; try { r = await api('analytics', { query: { days } }); } catch (e) { box.innerHTML = ''; box.append(h('div', { class: 'card form' }, h('h3', {}, 'Analytics could not load'), h('p', {}, e.message))); return; }
+    box.innerHTML = '';
+    if (!r.configured) {
+      box.append(h('div', { class: 'card form' }, h('h3', {}, 'Analytics is not connected to the console yet'),
+        h('p', {}, 'The website already sends visits to Google Analytics. To see them here, your web team adds a read-only Google service account to the console\'s private config file, and gives that account Viewer access to the Analytics property.'),
+        h('p', {}, 'Until then, open the full reports at analytics.google.com.'),
+        h('p', {}, h('a', { class: 'btn btn-primary', href: 'https://analytics.google.com/', target: '_blank', rel: 'noopener' }, 'Open Google Analytics ↗'))));
+      return;
+    }
+    const n = v => Math.round(v).toLocaleString('en-IN');
+    const dur = s => { s = Math.round(s); return Math.floor(s / 60) + 'm ' + String(s % 60).padStart(2, '0') + 's'; };
+    const t = r.totals, cards = h('div', { class: 'cards ga-cards' });
+    const tile = (label, value, hint) => cards.append(h('div', { class: 'card' }, h('p', {}, label), h('div', { class: 'stat' }, value), h('p', {}, hint)));
+    if (r.live !== null && r.live !== undefined) tile('On the site right now', n(r.live), 'active in the last 30 minutes');
+    tile('Visitors', n(t.users), n(t.newUsers) + ' of them new');
+    tile('Visits', n(t.sessions), 'sessions');
+    tile('Page views', n(t.views), t.sessions ? (t.views / t.sessions).toFixed(1) + ' pages per visit' : '');
+    tile('Average visit', dur(t.avgSession), Math.round(t.engagement * 100) + '% engaged visits');
+    box.append(cards);
+    // daily visitors: one bar per day
+    const daily = r.daily || [];
+    if (daily.length) {
+      const max = Math.max(1, ...daily.map(d => d[1])), W = 720, H = 160, bw = W / daily.length;
+      const fmt = d => new Date(d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8)).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${W} ${H + 22}`); svg.setAttribute('class', 'ga-chart'); svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', 'Visitors per day: highest ' + n(max) + ' on ' + fmt(daily.find(d => d[1] === max)[0]));
+      daily.forEach((d, i) => {
+        const bh = Math.max(d[1] ? 2 : 0, d[1] / max * H), rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', i * bw + bw * .15); rect.setAttribute('width', Math.max(1, bw * .7)); rect.setAttribute('y', H - bh); rect.setAttribute('height', bh); rect.setAttribute('rx', 2);
+        const tt = document.createElementNS(ns, 'title'); tt.textContent = fmt(d[0]) + ': ' + n(d[1]) + ' visitors, ' + n(d[2]) + ' page views'; rect.append(tt); svg.append(rect);
+      });
+      for (const [i, anchor] of [[0, 'start'], [daily.length - 1, 'end']]) { const tx = document.createElementNS(ns, 'text'); tx.setAttribute('x', anchor === 'start' ? 0 : W); tx.setAttribute('y', H + 17); tx.setAttribute('text-anchor', anchor); tx.textContent = fmt(daily[i][0]); svg.append(tx); }
+      box.append(h('h2', { class: 'sec-title' }, 'Visitors per day'), h('div', { class: 'card' }, svg));
+    }
+    // ranked lists with a bar behind each value
+    const list = (title, rows, label, unit) => {
+      const max = Math.max(1, ...rows.map(x => x[1]));
+      return h('div', { class: 'card ga-list' }, h('h3', {}, title), rows.length ? h('ol', {}, ...rows.map(x => h('li', { style: '--w:' + (x[1] / max * 100).toFixed(1) + '%' }, h('span', {}, label(x[0])), h('b', { title: n(x[1]) + ' ' + unit }, n(x[1]))))) : h('p', {}, 'No data for this period yet.'));
+    };
+    const EV = { generate_lead: 'Enquiries sent', sign_up: 'Newsletter sign-ups', job_application: 'Job applications', pdf_request: 'PDF requests', unsubscribe: 'Unsubscribes', dpdp_complete: 'DPDP assessments completed', dpdp_email: 'DPDP results emailed' };
+    const DEV = { desktop: 'Computer', mobile: 'Phone', tablet: 'Tablet' };
+    box.append(h('div', { class: 'ga-grid' },
+      list('Most viewed pages', r.pages || [], p => p === '/' ? 'Home' : p, 'views'),
+      list('How people found the site', r.channels || [], x => x, 'visits'),
+      list('Countries', r.countries || [], x => x, 'visitors'),
+      list('Devices', r.devices || [], x => DEV[x] || x, 'visitors'),
+      list('Actions taken on the site', (r.events || []).sort((a, b) => b[1] - a[1]), x => EV[x] || x, 'times')));
+    box.append(h('p', { class: 'ga-foot' }, 'Updated ' + new Date(r.fetched).toLocaleString('en-IN') + '. ', h('a', { href: 'https://analytics.google.com/', target: '_blank', rel: 'noopener' }, 'Open full reports in Google Analytics ↗')));
   }
 
   function help(view) {

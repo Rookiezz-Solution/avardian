@@ -180,3 +180,22 @@ tr:last-child td{border-bottom:0}
 }
 @media (max-width:420px){.brand span{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* website analytics */
+.seg{display:flex;gap:.35rem;flex-wrap:wrap}
+.seg a{display:inline-flex;align-items:center;height:32px;padding:0 .75rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:.85rem;font-weight:600;text-decoration:none}
+.seg a:hover{border-color:var(--cobalt)}
+.seg a[aria-current]{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.cards.ga-cards{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+@media (max-width:600px){.ga-cards .stat{font-size:1.5rem}.ga-cards .card{padding:.9rem}}
+.ga-chart{width:100%;height:auto;display:block}
+.ga-chart rect{fill:var(--cobalt,#2563EB)}
+.ga-chart rect:hover{fill:var(--midnight,#191970)}
+.ga-chart text{font-size:12px;fill:var(--muted)}
+.ga-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-top:1.5rem}
+.ga-list ol{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.35rem}
+.ga-list li{position:relative;display:flex;justify-content:space-between;gap:1rem;padding:.4rem .6rem;border-radius:8px;font-size:.9rem;isolation:isolate}
+.ga-list li::before{content:"";position:absolute;inset:0;width:var(--w);background:rgba(37,99,235,.1);border-radius:8px;z-index:-1}
+.ga-list li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ga-list li b{font-variant-numeric:tabular-nums}
+.ga-foot{margin-top:1rem;color:var(--muted);font-size:.85rem}
