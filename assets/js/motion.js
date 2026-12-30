@@ -155,11 +155,9 @@
     list.style.setProperty('--clip', Math.round(below + 8) + 'px');
     list.style.setProperty('--ct', Math.round(below + 48 + cards[0].offsetHeight / 2) + 'px');
   };
-  const draw = () => {
-    raf = 0;
-    const p = progress();
-    sec.classList.toggle('is-done', p > .97);  // "Explore all services" shows once every card has come through
-    const u = toU(p), w = innerWidth, phone = w < 641;
+  // place every card for scroll position u (0 .. span)
+  const place = u => {
+    const w = innerWidth, phone = w < 641;
     const k = phone ? .28 : Math.min(1, w / 1240);
     cards.forEach((c, i) => {
       const t = u - i, side = c.dataset.side === 'l' ? -1 : 1;
@@ -178,11 +176,48 @@
       c.classList.toggle('is-gone', op < .15);
     });
   };
+  // shorter screens: shrink the cards until no visible card reaches into the faded band under the heading
+  // or runs off the bottom of the screen
+  const fit = () => {
+    const base = parseFloat(list.style.getPropertyValue('--ct')) || 0;
+    // where the visible cards reach across the whole scroll, for a given size and drop
+    const reach = (f, drop) => {
+      list.style.setProperty('--fit', f);
+      list.style.setProperty('--ct', Math.round(base + drop) + 'px');
+      let top = 1e9, bot = -1e9;
+      for (let k = 0; k <= 40; k++) {
+        place(span * k / 40);
+        for (const c of cards) {
+          if (+c.style.opacity < .3) continue;
+          const r = c.getBoundingClientRect();
+          top = Math.min(top, r.top); bot = Math.max(bot, r.bottom);
+        }
+      }
+      return { top, bot };
+    };
+    const L = list.getBoundingClientRect(), hb = head.getBoundingClientRect().bottom + 40, bottom = L.top + Math.min(L.height, innerHeight) - 16;
+    let f = 1, drop = 0, r = reach(f, drop);
+    for (let tries = 0; tries < 4; tries++) {
+      const room = bottom - hb, need = r.bot - r.top;
+      if (need > room) f = Math.max(.6, +(f * room / need).toFixed(3));   // shrink only as much as the space needs
+      r = reach(f, drop);
+      drop += Math.max(hb - r.top, Math.min(0, bottom - r.bot));          // then sit the cards clear of the heading
+      r = reach(f, drop);
+      if (r.top >= hb - 2 && r.bot <= bottom + 2) break;
+    }
+  };
+  const draw = () => {
+    raf = 0;
+    const p = progress();
+    sec.classList.toggle('is-done', p > .97);  // "Explore all services" shows once every card has come through
+    place(toU(p));
+  };
   const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
   addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', () => { clip(); ask(); });
-  clip(); draw();
-  document.fonts && document.fonts.ready.then(clip);
+  const refit = () => { clip(); fit(); draw(); };
+  addEventListener('resize', refit);
+  refit();
+  document.fonts && document.fonts.ready.then(refit);
   // keyboard users: bring a focused card to the front
   sec.addEventListener('focusin', e => {
     const c = e.target.closest('.tunnel-card'); if (!c) return;
