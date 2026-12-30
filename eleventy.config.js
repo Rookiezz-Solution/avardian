@@ -1,5 +1,59 @@
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import markdownIt from "markdown-it";
+
 export default function (eleventyConfig) {
+  // Security: fill the Content-Security-Policy in .htaccess with the fingerprint of every inline script on the site,
+  // so only those exact snippets (and the site's own files) can run. Runs after every build.
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    const out = dir.output, file = join(out, ".htaccess");
+    if (!existsSync(file)) return;
+    const hashes = new Set(), walk = d => readdirSync(d).forEach(n => { const p = join(d, n); if (statSync(p).isDirectory()) walk(p); else if (n.endsWith(".html")) {
+      for (const m of readFileSync(p, "utf8").matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+        if (/type=["']?application\/(ld\+)?json/i.test(m[1])) continue;   // data, not code
+        hashes.add("'sha256-" + createHash("sha256").update(m[2], "utf8").digest("base64") + "'");
+      }
+    } });
+    walk(out);
+    const settings = JSON.parse(readFileSync("src/_data/settings.json", "utf8"));
+    const supa = String(settings.supabaseUrl || "").replace(/\/$/, "");
+    writeFileSync(file, readFileSync(file, "utf8").replace("__CSP_SCRIPT_HASHES__", [...hashes].sort().join(" ")).replace("__CSP_SUPABASE__", supa));
+  });
+
   // Preview builds (AV_PREVIEW=1) also show hidden sample content, clearly badged
+  // Security: markdown written in the console cannot contain raw HTML (no <script>, no event handlers)
+  const md = markdownIt({ html: false });
+  md.validateLink = url => !/^\s*(javascript|vbscript|data):/i.test(url) || /^\s*data:image\/(png|jpe?g|gif|webp);/i.test(url);
+  eleventyConfig.setLibrary("md", md);
+  eleventyConfig.addFilter("md", s => md.render(String(s || "")));
+  // Legal pages (edited in the console): markdown plus a few markers for things markdown cannot express.
+  //   {company} {email} {address}          company name, contact email link, " | address" when an address is set
+  //   ### Heading {#anchor}                a heading other pages can link to (/terms/#anchor)
+  //   [[TBC: text]]                        highlighted "to be confirmed" text
+  //   [[COOKIE SETTINGS: link text]]       a button that reopens the cookie settings
+  const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const legalPost = (html, settings = {}) => html
+    .replace(/<(h[2-6])>([\s\S]*?)\s*\{#([a-z0-9-]+)\}<\/\1>/g, '<$1 id="$3">$2</$1>')
+    .replace(/<table>/g, '<div class="table-wrap" tabindex="0"><table>').replace(/<\/table>/g, "</table></div>")
+    .replace(/<th(?=[ >])/g, '<th scope="col"')
+    .replace(/\[\[TBC: ([\s\S]*?)\]\]/g, '<mark class="tbc">$1</mark>')
+    .replace(/\[\[COOKIE SETTINGS: ([^\]]*?)\]\]/g, '<button type="button" class="link-btn prose-link" data-cookie-settings>$1</button>')
+    .replace(/\{company\}/g, esc(settings.legalName || "Avardian Private Limited"))
+    .replace(/\{email\}/g, `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>`)
+    .replace(/\{address\}/g, settings.address ? " | " + esc(settings.address) : "");
+  eleventyConfig.addFilter("legalMd", (s, settings) => legalPost(md.render(String(s || "")), settings));
+  // "On this page" list: the summary box, each section (its short menu name, or its heading), and the
+  // "### Heading {#anchor}" sub-headings of sections marked "list sub-headings"
+  eleventyConfig.addFilter("legalToc", page => {
+    const out = page.glance && page.glance.length ? [{ id: "glance", label: page.glanceTitle }] : [];
+    for (const s of page.sections || []) {
+      if (s.id && s.heading) out.push({ id: s.id, label: s.menu || s.heading });
+      if (s.listSubheadings) for (const m of String(s.body || "").matchAll(/^#{3} (.*?) \{#([a-z0-9-]+)\}\s*$/gm)) out.push({ id: m[2], label: m[1] });
+    }
+    return out;
+  });
+  eleventyConfig.addFilter("legalInline", (s, settings) => legalPost(md.renderInline(String(s || "")), settings));
   eleventyConfig.addGlobalData("preview", process.env.AV_PREVIEW === "1");
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/admin");

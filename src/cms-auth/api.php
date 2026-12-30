@@ -5,20 +5,28 @@
 // in avardian-console-config.php next to public_html. Each save rebuilds the site in about two minutes.
 // Editors never see or need the storage account; the key never leaves the server.
 declare(strict_types=1);
+// never show PHP errors to visitors
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+header_remove('X-Powered-By');
 require __DIR__ . '/lib.php';
 
 const AV_REPO = 'Rookiezz-Solution/avardian';
 const AV_BRANCH = 'main';
 const AV_SESSION_HOURS = 8;
 // Only these paths can be read or written from the console
-const AV_PATHS = '#^(src/_data/[a-z0-9_-]+\.json|src/(news|blog)/[a-z0-9-]+\.md|src/assets/uploads/[a-z0-9._-]+)$#';
+// (uploads are added only through the upload action, which checks the file type)
+const AV_PATHS = '#^(src/_data/(legal/)?[a-z0-9_-]+\.json|src/(news|blog)/[a-z0-9-]+\.md)$#';
 const AV_FOLDERS = ['src/news', 'src/blog'];
-const AV_UPLOAD_TYPES = ['jpg','jpeg','png','webp','gif','svg','avif','pdf','doc','docx','xls','xlsx','ppt','pptx','zip','mp4','webm','txt','csv'];
+// SVG is not accepted: it can carry scripts
+const AV_UPLOAD_TYPES = ['jpg','jpeg','png','webp','gif','avif','pdf','doc','docx','xls','xlsx','ppt','pptx','zip','mp4','webm','txt','csv'];
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
 header('X-Content-Type-Options: nosniff');
+header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
+header('Referrer-Policy: no-referrer');
 
 function out(int $code, array $body): never { http_response_code($code); echo json_encode($body, JSON_UNESCAPED_SLASHES); exit; }
 
@@ -45,8 +53,30 @@ function supa(array $c, string $path, array $body, ?string $jwt = null): array {
   return av_post_json($c['supabase_url'] . $path, $h, $body);
 }
 
+// Sign-in attempts: at most 8 per 15 minutes from one address, and 8 per 15 minutes for one email
+function too_many(string $key, int $max = 8, int $window = 900): bool {
+  $dir = sys_get_temp_dir() . '/av-console-limits';
+  if (!is_dir($dir)) @mkdir($dir, 0700, true);
+  $file = $dir . '/' . hash('sha256', $key);
+  $now = time();
+  $hits = is_file($file) ? array_filter(array_map('intval', explode(',', (string)@file_get_contents($file))), fn($t) => $t > $now - $window) : [];
+  return count($hits) >= $max;
+}
+function note_attempt(string $key, int $window = 900): void {
+  $dir = sys_get_temp_dir() . '/av-console-limits';
+  if (!is_dir($dir)) @mkdir($dir, 0700, true);
+  $file = $dir . '/' . hash('sha256', $key);
+  $now = time();
+  $hits = is_file($file) ? array_filter(array_map('intval', explode(',', (string)@file_get_contents($file))), fn($t) => $t > $now - $window) : [];
+  $hits[] = $now;
+  @file_put_contents($file, implode(',', $hits), LOCK_EX);
+}
+function clear_attempts(string $key): void { @unlink(sys_get_temp_dir() . '/av-console-limits/' . hash('sha256', $key)); }
+
 function signed_in(): bool {
-  return !empty($_SESSION['email']) && (int)($_SESSION['until'] ?? 0) > time();
+  $ok = !empty($_SESSION['email']) && (int)($_SESSION['until'] ?? 0) > time() && (int)($_SESSION['seen'] ?? time()) > time() - 7200;
+  if ($ok) $_SESSION['seen'] = time();   // 2 hours without activity also ends the session
+  return $ok;
 }
 
 function need_session(): void {
@@ -92,11 +122,16 @@ switch ($action) {
     $email = trim((string)($in['email'] ?? ''));
     $password = (string)($in['password'] ?? '');
     if ($email === '' || $password === '') out(400, ['error' => 'Enter your email and password.']);
+    if (strlen($email) > 254 || strlen($password) > 200) out(400, ['error' => "That email and password don't match."]);
+    $ipKey = 'ip:' . ($_SERVER['REMOTE_ADDR'] ?? ''); $emKey = 'em:' . strtolower($email);
+    if (too_many($ipKey) || too_many($emKey)) out(429, ['error' => 'Too many attempts. Please wait 15 minutes and try again.']);
     [$code, $s] = supa($c, '/auth/v1/token?grant_type=password', ['email' => $email, 'password' => $password]);
     $jwt = is_array($s) ? (string)($s['access_token'] ?? '') : '';
+    if ($code !== 200 || $jwt === '') { note_attempt($ipKey); note_attempt($emKey); }
     if ($code !== 200 || $jwt === '') out($code === 429 ? 429 : 401, ['error' => $code === 429 ? 'Too many attempts. Please wait a few minutes and try again.' : "That email and password don't match."]);
     [$code2, $isAdmin] = supa($c, '/rest/v1/rpc/is_admin', [], $jwt);
-    if ($code2 !== 200 || $isAdmin !== true) out(403, ['error' => 'This account is not allowed to use the console.']);
+    if ($code2 !== 200 || $isAdmin !== true) { note_attempt($ipKey); note_attempt($emKey); out(403, ['error' => 'This account is not allowed to use the console.']); }
+    clear_attempts($emKey);
     session_regenerate_id(true);
     $_SESSION = [
       'email' => (string)($s['user']['email'] ?? $email), 'until' => time() + AV_SESSION_HOURS * 3600, 'csrf' => bin2hex(random_bytes(16)),
@@ -141,6 +176,7 @@ switch ($action) {
     if ($method !== 'POST') out(405, ['error' => 'Use POST.']);
     $p = check_path((string)($in['path'] ?? ''));
     $content = (string)($in['content'] ?? '');
+    if (strlen($content) > 2 * 1024 * 1024) out(400, ['error' => 'That is too large to save.']);
     if (str_ends_with($p, '.json') && json_decode($content) === null) out(400, ['error' => 'The content is not valid.']);
     $body = ['message' => 'Console: update ' . basename($p) . ' (' . who() . ')', 'content' => base64_encode($content), 'branch' => AV_BRANCH];
     if (!empty($in['sha'])) $body['sha'] = (string)$in['sha'];
@@ -166,6 +202,11 @@ switch ($action) {
     $name = strtolower((string)$f['name']);
     $ext = pathinfo($name, PATHINFO_EXTENSION);
     if (!in_array($ext, AV_UPLOAD_TYPES, true)) out(400, ['error' => 'This file type is not allowed.']);
+    // the file's real contents must match its extension (a renamed script is refused)
+    $mime = function_exists('finfo_open') ? (string)finfo_file(finfo_open(FILEINFO_MIME_TYPE), $f['tmp_name']) : '';
+    $want = ['jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', 'gif' => 'image/gif', 'avif' => 'image/avif', 'pdf' => 'application/pdf', 'mp4' => 'video/mp4', 'webm' => 'video/webm'];
+    if ($mime !== '' && isset($want[$ext]) && $mime !== $want[$ext]) out(400, ['error' => 'This file does not look like a .' . $ext . ' file.']);
+    if ($mime !== '' && preg_match('#(php|x-httpd|javascript|html|x-sh|x-executable|x-msdownload)#i', $mime)) out(400, ['error' => 'This file type is not allowed.']);
     $base = trim(preg_replace('/[^a-z0-9]+/', '-', pathinfo($name, PATHINFO_FILENAME)), '-') ?: 'file';
     $p = 'src/assets/uploads/' . substr($base, 0, 60) . '-' . substr(bin2hex(random_bytes(3)), 0, 6) . '.' . $ext;
     [$code] = gh($c, 'PUT', '/contents/' . $p, ['message' => 'Console: upload ' . basename($p) . ' (' . who() . ')', 'content' => base64_encode((string)file_get_contents($f['tmp_name'])), 'branch' => AV_BRANCH]);

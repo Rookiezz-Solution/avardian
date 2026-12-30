@@ -73,7 +73,7 @@
   const visible = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
   const shown = () => document.body.classList.toggle('cookie-open', [...document.querySelectorAll('.consenti-banner, .consenti-modal')].some(visible));
   // Once Supabase is set up (settings.json), each saved choice is also recorded as an anonymous row in
-  // cookie_consents, so the team can see choices in /admin/consents/. Until then nothing leaves the browser.
+  // cookie_consents, so the team can see choices in the console (Cookie consents). Until then nothing leaves the browser.
   const record = d => {
     const B = window.AV_BACKEND || {};
     if (!B.supabaseUrl || !B.supabaseAnonKey || !d || d.fromBroadcast || !d.visitorId) return;

@@ -139,7 +139,7 @@
 {%- endif %}
 
 <button type="button" class="cookie-fab" data-cookie-settings aria-label="Cookie settings" title="Cookie settings">{{ icon("cookie") }}</button>
-<script>window.AV_BACKEND = { supabaseUrl: {{ (settings.supabaseUrl or "") | dump | safe }}, supabaseAnonKey: {{ (settings.supabaseAnonKey or "") | dump | safe }} };</script>
+<script>window.AV_BACKEND = { supabaseUrl: {{ (settings.supabaseUrl or "") | jsonScript | safe }}, supabaseAnonKey: {{ (settings.supabaseAnonKey or "") | jsonScript | safe }} };</script>
 <script src="/assets/vendor/consenti/consenti.umd.js" defer></script>
 <script src="/assets/js/cookies.js" defer></script>
 <script src="/assets/js/main.js" defer></script>

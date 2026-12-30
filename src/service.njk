@@ -19,7 +19,7 @@ eleventyComputed:
       <ul class="feature-grid">
         {% for f in svc.features %}<li class="reveal" style="--d:{{ loop.index0 * 0.06 }}s"><span class="num">0{{ loop.index }}</span>{{ f }}</li>{% endfor %}
       </ul>
-      {% if svc.body %}<div class="prose reveal" style="margin-top:2.5rem">{{ svc.body | safe }}</div>{% endif %}
+      {% if svc.body %}<div class="prose reveal" style="margin-top:2.5rem">{{ svc.body | md | safe }}</div>{% endif %}
       {% if svc.audience %}
       <div class="panel reveal" style="margin-top:3rem"><span class="tag">Who it's for</span><h3>Is this service right for you?</h3><ul class="checks">{% for a in svc.audience %}<li>{{ a }}</li>{% endfor %}</ul></div>
       {% endif %}

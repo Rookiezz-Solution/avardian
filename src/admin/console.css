@@ -9,6 +9,8 @@ a{color:var(--cobalt)}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #7DD3FC;outline-offset:2px}
 
+.skip{position:fixed;left:1rem;top:-60px;z-index:100;padding:.6rem 1rem;border-radius:10px;background:#fff;color:var(--ink);font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.skip:focus{top:.6rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;height:38px;padding:0 1rem;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--text);font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn:hover{border-color:#B9C4E4}
 .btn-primary{background:linear-gradient(135deg,var(--cobalt),var(--cyan));border:0;color:#fff;box-shadow:0 10px 24px -12px rgba(37,99,235,.8)}

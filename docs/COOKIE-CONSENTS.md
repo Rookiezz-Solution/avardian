@@ -2,7 +2,7 @@
 
 Status: **draft**. The cookie banner (Consenti) works today, but each visitor's choice is saved only
 in their own browser. Once Supabase is set up, every choice is also saved as an anonymous record that
-the Avardian team can see at **/admin/consents/**.
+the Avardian team can see at **/admin/** (Cookie consents, in the Avardian Console).
 
 ## What is recorded
 One row each time a visitor clicks Accept all, Reject all or Save choices (including later changes):
@@ -19,7 +19,7 @@ One row each time a visitor clicks Accept all, Reject all or Save choices (inclu
 No name, email, IP address or browser details are stored. The website can only **add** rows;
 reading them needs an admin sign-in (row level security in `supabase/schema.sql`).
 
-## The admin page: /admin/consents/
+## Seeing the choices: Avardian Console, Cookie consents
 - Sign in with the same Supabase admin account as the subscribers flow.
 - **Totals** for the chosen period, based on each visitor's latest choice: visitors, % who allowed
   Analytics, % who allowed Functional, and how many accepted all / rejected all / chose categories.
@@ -36,7 +36,7 @@ Same steps as `docs/SUBSCRIBERS-FLOW.md` section 2 (one Supabase project serves 
 2. Add admins to `public.admins`.
 3. Put the Project URL and anon public key in `src/_data/settings.json` (`supabaseUrl`, `supabaseAnonKey`).
 4. Rebuild and deploy. Accept the cookie banner once on the live site, then check the row appears
-   in /admin/consents/.
+   in the console under Cookie consents.
 
 ## Before going live
 - Add one sentence to the Cookie Policy (Terms, section C4), for legal review, such as:
