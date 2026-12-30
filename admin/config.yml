@@ -429,6 +429,53 @@ collections:
           - { label: Application text, name: applyText, widget: text }
           - { label: Text when no positions are open, name: noRoles, widget: text }
 
+      - name: privacy
+        label: "Privacy Policy"
+        file: src/_data/legal/privacy.json
+        fields:
+          - { label: Page title, name: title, widget: string }
+          - { label: "Short summary (under the title, and in search results)", name: summary, widget: text }
+          - { label: "Search engine description", name: description, widget: text }
+          - { label: "Last updated (e.g. 22 December 2026)", name: updated, widget: string, hint: "Change this whenever you change the wording." }
+          - { label: "Effective date (e.g. 25 December 2026)", name: effective, widget: string, required: false }
+          - { label: Summary box heading, name: glanceTitle, widget: string }
+          - label: "Summary box (shown at the top of the page)"
+            name: glance
+            widget: list
+            summary: "{{fields.term}}"
+            fields:
+              - { label: Topic, name: term, widget: string }
+              - { label: Text, name: text, widget: text, hint: "Same codes as the sections below, e.g. {email}." }
+          - label: "Sections (drag to reorder)"
+            name: sections
+            widget: list
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: "Short name in the On this page menu (leave empty to use the heading)", name: menu, widget: string, required: false }
+              - { label: "Link id (letters and dashes; other pages link to /page/#id, so avoid changing it)", name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Use lowercase letters, numbers and dashes only"] }
+              - { label: "List this section's sub-headings in the On this page menu", name: listSubheadings, widget: boolean, required: false, default: false }
+              - { label: Text, name: body, widget: markdown, hint: "Write in plain text. **bold**, - bullet lists, [link text](/page/) and tables work. Special codes: {company} = company name, {email} = contact email link, {address} = company address, ### Sub-heading {#short-id} = a sub-heading other pages can link to, [[TBC: text]] = highlighted to-be-confirmed text, [[COOKIE SETTINGS: link text]] = a link that opens the cookie settings." }
+      - name: terms
+        label: "Terms and Conditions (includes the Cookie Policy)"
+        file: src/_data/legal/terms.json
+        fields:
+          - { label: Page title, name: title, widget: string }
+          - { label: "Short summary (under the title, and in search results)", name: summary, widget: text }
+          - { label: "Search engine description", name: description, widget: text }
+          - { label: "Last updated (e.g. 22 December 2026)", name: updated, widget: string, hint: "Change this whenever you change the wording." }
+          - { label: "Effective date (e.g. 25 December 2026)", name: effective, widget: string, required: false }
+          - label: "Sections (drag to reorder)"
+            name: sections
+            widget: list
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: "Short name in the On this page menu (leave empty to use the heading)", name: menu, widget: string, required: false }
+              - { label: "Link id (letters and dashes; other pages link to /page/#id, so avoid changing it)", name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Use lowercase letters, numbers and dashes only"] }
+              - { label: "List this section's sub-headings in the On this page menu", name: listSubheadings, widget: boolean, required: false, default: false }
+              - { label: Text, name: body, widget: markdown, hint: "Write in plain text. **bold**, - bullet lists, [link text](/page/) and tables work. Special codes: {company} = company name, {email} = contact email link, {address} = company address, ### Sub-heading {#short-id} = a sub-heading other pages can link to, [[TBC: text]] = highlighted to-be-confirmed text, [[COOKIE SETTINGS: link text]] = a link that opens the cookie settings." }
+
   # ---------- SETTINGS ----------
   # ---------- CHAT ASSISTANT ----------
   - name: chat

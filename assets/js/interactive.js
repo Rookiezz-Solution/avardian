@@ -60,11 +60,14 @@
     subscribe: `New news subscriber: ${d.email}`,
     unsubscribe: `Unsubscribe request: ${d.email}`
   })[f.dataset.kind] || `Website enquiry: ${d.name}${d.organisation ? ' (' + d.organisation + ')' : ''}`;
+  // Text sent from forms: control characters removed, spaces tidied, each field capped (messages 4000, others 500)
+  const clean = (k, v) => String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, '').trim().slice(0, /message|details|cover|summary/.test(k) ? 4000 : 500);
   const collect = f => {
     const fd = new FormData(f), data = {};
     for (const [k, v] of fd) {
-      if (k === '_honey' || !String(v).trim()) continue;
-      data[k] = data[k] ? `${data[k]}, ${v}` : String(v).trim();
+      if (k === '_honey' || v instanceof File || !String(v).trim()) continue;
+      const c = clean(k, v);
+      data[k] = data[k] ? `${data[k]}, ${c}`.slice(0, 2000) : c;
     }
     if (data.phone && data.phone_code && !data.phone.startsWith('+')) data.phone = `${data.phone_code} ${data.phone}`;
     delete data.phone_code;
@@ -170,7 +173,8 @@
       fill(country.value);
     }
 
-    f.avReset = () => { f.reset(); f.avSyncMs?.(); f.avSyncLoc?.(); f.classList.remove('sent'); one('.enq-done', f).hidden = true; one('.enq-fail', f).hidden = true; all('[aria-invalid]', f).forEach(i => i.removeAttribute('aria-invalid')); all('.field-error', f).forEach(p => p.hidden = true); show(0); syncAgree(); };
+    f._avShown = performance.now();
+    f.avReset = () => { f._avShown = performance.now(); f.reset(); f.avSyncMs?.(); f.avSyncLoc?.(); f.classList.remove('sent'); one('.enq-done', f).hidden = true; one('.enq-fail', f).hidden = true; all('[aria-invalid]', f).forEach(i => i.removeAttribute('aria-invalid')); all('.field-error', f).forEach(p => p.hidden = true); show(0); syncAgree(); };
 
     const fallbacks = data => {
       const body = summaryText(data);
@@ -185,6 +189,12 @@
       if (data.first_name) data.name = [data.first_name, data.last_name].filter(Boolean).join(' ');
       one('.enq-fail', f).hidden = true;
       if (f._honey?.value) return; // bots fill the hidden field
+      // bots send forms the instant a page opens; people take a few seconds
+      if (performance.now() - (f._avShown || 0) < 2500) { one('.enq-fail', f).hidden = false; return; }
+      // at most 3 sends of the same form from one browser in 10 minutes
+      const coolKey = 'av_sent_' + (f.dataset.source || f.dataset.kind || 'form');
+      let sent = []; try { sent = JSON.parse(localStorage.getItem(coolKey) || '[]').filter(t => Date.now() - t < 600000); } catch {}
+      if (sent.length >= 3) { const box = one('.enq-fail', f); box.hidden = false; box.dataset.cool = '1'; return; }
       data._subject = subjectFor(f, data);
       data.page = location.href;
       const endpoint = f.dataset.endpoint;
@@ -202,6 +212,7 @@
           if (!res.ok || String(out.success) === 'false') throw new Error(out.message || res.status);
         })());
         await Promise.all(jobs);
+        try { sent.push(Date.now()); localStorage.setItem(coolKey, JSON.stringify(sent)); } catch {}
         const sum = one('.enq-summary', f);
         if (sum) sum.innerHTML = Object.keys(LABELS).filter(k => data[k] && k !== 'assessment').map(k => `<dt>${LABELS[k]}</dt><dd>${esc(data[k])}</dd>`).join('');
         f.classList.add('sent'); one('.enq-done', f).hidden = false;

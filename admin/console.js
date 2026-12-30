@@ -93,6 +93,8 @@
     dirty = false; showLogin();
   });
   $('.menu-btn').addEventListener('click', e => { const s = $('#side'), o = !s.classList.contains('open'); s.classList.toggle('open', o); e.currentTarget.setAttribute('aria-expanded', o); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && $('#side').classList.contains('open')) { $('#side').classList.remove('open'); $('.menu-btn').setAttribute('aria-expanded', 'false'); $('.menu-btn').focus(); } });
+  $('.skip') && $('.skip').addEventListener('click', e => { e.preventDefault(); $('#view').focus(); });
   addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
   /* ---------- data (Supabase) ---------- */
@@ -166,7 +168,7 @@
       view.append(h('p', { class: 'empty' }, 'Page not found.'));
     };
     go().catch(e => { view.append(h('p', { class: 'empty' }, e.message)); });
-    view.focus({ preventScroll: true }); scrollTo(0, 0);
+    if (route.done) view.focus({ preventScroll: true }); route.done = true; scrollTo(0, 0);
   }
   const head = (view, title, desc, crumbs, acts) => view.append(...[
     crumbs ? h('p', { class: 'crumbs' }, ...crumbs.flatMap((c, i) => [i ? ' / ' : '', c[1] ? h('a', { href: c[1] }, c[0]) : c[0]])) : null,
