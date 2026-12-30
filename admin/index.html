@@ -3,140 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
+  <meta name="robots" content="noindex, nofollow">
   <title>Avardian Console</title>
   <link rel="icon" href="../favicon.svg">
-  <link href="config.yml" type="application/yaml" rel="cms-config-url">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <style>
-    /* ---------- Avardian Console: designed sign-in screen around Sveltia CMS ----------
-       The CMS version is pinned below, because these rules style its sign-in screen.
-       After signing in, only the theme colours and fonts from config.yml apply. */
-    :root{--ink:#0F1338;--midnight:#191970;--cobalt:#2563EB;--cyan:#0EA5E9;--line:rgba(148,170,255,.16)}
-    body.on-login .app-background{
-      background:
-        radial-gradient(60% 70% at 78% 40%,rgba(37,99,235,.28),transparent 70%),
-        radial-gradient(40% 50% at 95% 95%,rgba(14,165,233,.18),transparent 70%),
-        linear-gradient(rgba(148,170,255,.05) 1px,transparent 1px) 0 0/44px 44px,
-        linear-gradient(90deg,rgba(148,170,255,.05) 1px,transparent 1px) 0 0/44px 44px,
-        var(--ink)!important}
-    /* sign-in card on the right half */
-    body.on-login .container.app-frame{position:relative;margin-left:50%;width:50%;display:grid;place-items:center}
-    body.on-login .container.app-frame .inner{width:min(420px,88%);padding:2.6rem 2.2rem 2.2rem;border-radius:20px;
-      background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line);
-      box-shadow:0 40px 90px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px);
-      display:flex;flex-direction:column;align-items:center;text-align:center;animation:avIn .7s cubic-bezier(.2,.8,.2,1) both}
-    body.on-login .inner .logo{width:68px;height:68px;filter:drop-shadow(0 8px 24px rgba(14,165,233,.45));animation:avFloat 6s ease-in-out infinite}
-    body.on-login .inner h1{font:700 1.6rem/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:1rem 0 .35rem;color:#fff}
-    body.on-login .inner h1::after{content:"Sign in to manage the Avardian website";display:block;margin-top:.55rem;font:400 .95rem/1.5 Inter,system-ui,sans-serif;color:#A9B6E0;letter-spacing:0}
-    body.on-login .inner .buttons{width:100%;min-width:0;align-items:stretch;margin-top:1.6rem;gap:.8rem}
-    /* one sign-in: admin email + password (opens the Avardian sign-in window) */
-    body.on-login button[data-label^="Work with Local"],body.on-login button[data-label^="Work with Local"]+div,
-    body.on-login button[data-label^="Sign In Using Access Token"]{display:none!important}
-    body.on-login button[data-label^="Sign In with"]{font-size:0!important}
-    body.on-login button[data-label^="Sign In with"] *{display:none!important}
-    body.on-login button[data-label^="Sign In with"]::after{content:"Sign in with email";font:600 1rem Inter,system-ui,sans-serif}
-    body.on-login .inner .buttons .spacer{display:none}
-    body.on-login button[data-label^="Sign In with"],body.on-login button[data-label^="Sign In Using Access Token"]{width:100%!important;min-width:0!important;max-width:100%;height:48px;border-radius:12px!important;border:0!important;
-      background:linear-gradient(135deg,var(--cobalt),var(--cyan))!important;color:#fff!important;font:600 1rem Inter,system-ui,sans-serif!important;
-      box-shadow:0 14px 30px -12px rgba(37,99,235,.8);transition:transform .2s,box-shadow .2s}
-    body.on-login button[data-label^="Sign In with"]:hover{transform:translateY(-1px);box-shadow:0 18px 36px -12px rgba(37,99,235,.95)}
-    body.on-login button[data-label^="Sign In with"]:focus-visible,body.on-login button[data-label^="Sign In Using Access Token"]:focus-visible{outline:3px solid #7DD3FC;outline-offset:3px}
-    body.on-login button[data-label^="Sign In Using Access Token"]{background:transparent!important;border:1px solid rgba(147,197,253,.35)!important;color:#BFD3FF!important;box-shadow:none!important;height:42px;font-size:.9rem!important}
-    body.on-login button[data-label^="Sign In Using Access Token"]:hover{border-color:#7DD3FC!important;color:#fff!important}
-    body.on-login .inner input{border-radius:10px!important;height:44px}
-    body.on-login .powered-by{position:fixed;right:0;bottom:1rem;width:50%;text-align:center;color:#6B78A8;font:400 .78rem Inter,system-ui,sans-serif}
-    /* brand panel on the left half (only on the sign-in screen) */
-    .av-intro{display:none}
-    body.on-login .av-intro{display:flex;position:fixed;inset:0 50% 0 0;z-index:5;flex-direction:column;justify-content:space-between;
-      padding:clamp(2rem,5vw,4rem);color:#DCE5FF;font-family:Inter,system-ui,sans-serif;
-      background:linear-gradient(160deg,#191970 0%,#111451 55%,#0B0E2E 100%);border-right:1px solid var(--line);overflow:auto}
-    .av-intro::before{content:"";position:absolute;inset:0;pointer-events:none;
-      background:radial-gradient(50% 40% at 15% 10%,rgba(14,165,233,.22),transparent 70%),radial-gradient(40% 40% at 90% 90%,rgba(37,99,235,.25),transparent 70%)}
-    .av-intro>*{position:relative}
-    .av-intro .av-logo{height:44px;width:auto;align-self:flex-start}
-    .av-intro .av-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font:500 .74rem "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#7DD3FC;margin:0 0 1rem}
-    .av-intro .av-eyebrow::before{content:"";width:22px;height:2px;background:#0EA5E9;border-radius:2px}
-    .av-intro h2{font:800 clamp(2rem,3.4vw,2.9rem)/1.08 Inter,system-ui,sans-serif;letter-spacing:-.025em;color:#fff;margin:0 0 1rem;max-width:15ch}
-    .av-intro h2 span{background:linear-gradient(90deg,#60A5FA,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .av-intro .av-lead{font-size:1.02rem;line-height:1.65;color:#A9B6E0;max-width:44ch;margin:0 0 2rem}
-    .av-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.75rem;max-width:560px}
-    .av-list li{display:flex;gap:.7rem;align-items:flex-start;padding:.85rem .9rem;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);
-      opacity:0;animation:avIn .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.15s + var(--i)*.07s)}
-    .av-list svg{flex-shrink:0;width:34px;height:34px;padding:8px;border-radius:10px;background:rgba(37,99,235,.22);color:#7DD3FC}
-    .av-list b{display:block;font-size:.92rem;color:#fff;font-weight:600}
-    .av-list small{display:block;font-size:.8rem;line-height:1.45;color:#93A1CF;margin-top:.1rem}
-    .av-foot{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-top:2rem;font-size:.86rem}
-    .av-foot a{color:#7DD3FC;text-decoration:none;font-weight:500}
-    .av-foot a:hover{text-decoration:underline}
-    .av-live{display:inline-flex;align-items:center;gap:.5rem;color:#A9B6E0}
-    .av-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
-    details.av-help{margin-top:1.4rem;max-width:560px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-    details.av-help summary{cursor:pointer;padding:.9rem 1rem;font-weight:600;color:#fff;font-size:.92rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
-    details.av-help summary::-webkit-details-marker{display:none}
-    details.av-help summary::after{content:"+";font-size:1.2rem;color:#7DD3FC;transition:transform .2s}
-    details.av-help[open] summary::after{transform:rotate(45deg)}
-    details.av-help summary:focus-visible{outline:2px solid #7DD3FC;outline-offset:2px;border-radius:14px}
-    details.av-help ol{margin:0;padding:0 1.2rem 1rem 2.3rem;font-size:.86rem;line-height:1.6;color:#B8C4EA}
-    details.av-help li{margin-bottom:.35rem}
-    details.av-help code{font:500 .8rem "JetBrains Mono",monospace;color:#7DD3FC}
-    details.av-help a{color:#7DD3FC}
-    @keyframes avIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-    @keyframes avFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-    @media (prefers-reduced-motion:reduce){body.on-login .inner,body.on-login .inner .logo,.av-list li{animation:none;opacity:1}}
-    @media (max-width:900px){
-      body.on-login .av-intro{display:none}
-      body.on-login .container.app-frame{margin-left:0;width:100%}
-      body.on-login .powered-by{width:100%}
-      body.on-login .container.app-frame .inner{width:min(420px,92%);padding:2.2rem 1.25rem 1.6rem}
-      body.on-login button[data-label^="Sign In with"],body.on-login button[data-label^="Sign In Using Access Token"]{padding:0 .8rem!important}
-    }
-  </style>
+  <link rel="stylesheet" href="console.css">
+  <script src="js-yaml.min.js" defer></script>
+  <script src="console.js" defer></script>
 </head>
-<body class="on-login">
-  <aside class="av-intro" aria-label="About the Avardian Console">
-    <img class="av-logo" src="../assets/img/brand/avardian-logo-light.svg" alt="Avardian">
-    <div>
-      <p class="av-eyebrow">Website console</p>
-      <h2>Your website, <span>one place</span> to manage it.</h2>
-      <p class="av-lead">Publish news, update services and pages, and change contact details. Every save goes live on the website in about two minutes.</p>
-      <ul class="av-list">
-        <li style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M19 9h1v9a2 2 0 0 1-2 2M8 9h7M8 13h7M8 17h4"/></svg><span><b>News &amp; updates</b><small>Announcements, events, downloads and Avi's news board</small></span></li>
-        <li style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Services</b><small>Details, photos, FAQs and "coming soon" services</small></span></li>
-        <li style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span><b>Pages</b><small>Home, services, colleges, DPDP check and partners</small></span></li>
-        <li style="--i:2.5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg><span><b>Chat assistant</b><small>Greeting, buttons and every answer</small></span></li>
-        <li style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg><span><b>Partners</b><small>Logos in the carousel above the footer</small></span></li>
-        <li style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span><b>Settings</b><small>Contact details, legal name, menu and mascot</small></span></li>
-        <li style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span><b>Full history</b><small>Every change is saved, so nothing is ever lost</small></span></li>
-      </ul>
-      <details class="av-help">
-        <summary>How to sign in</summary>
-        <ol>
-          <li>Choose <b>Sign in with email</b>. A small sign-in window opens.</li>
-          <li>Enter the admin email and password (the same login as the subscribers and cookie pages).</li>
-          <li>The window closes and the console opens. Forgot the password? Ask the website team to reset it.</li>
-        </ol>
-      </details>
-    </div>
-    <div class="av-foot">
-      <span class="av-live">Changes go live in about two minutes</span>
-      <a href="https://avardian.com/" target="_blank" rel="noopener">View website ↗</a>
-    </div>
-  </aside>
-  <script>
-    // The designed sign-in layout applies only while the sign-in screen is showing
-    (() => {
-      const isLogin = () => !document.querySelector('.app-shell') || !!document.querySelector('.app-frame .inner > h1');
-      const sync = () => {
-        document.body.classList.toggle('on-login', isLogin());
-        const b = document.querySelector('button[data-label^="Sign In with"]');
-        if (b && b.getAttribute('aria-label') !== 'Sign in with email') b.setAttribute('aria-label', 'Sign in with email');
-      };
-      new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
-      addEventListener('DOMContentLoaded', sync);
-    })();
-  </script>
-  <script src="https://unpkg.com/@sveltia/cms@5.21.0/dist/sveltia-cms.js"></script>
+<body>
+  <div id="boot" class="boot" aria-live="polite"><img src="../assets/img/brand/avardian-mark.svg" alt="" width="56" height="56"><p>Loading the console…</p></div>
+
+  <!-- Sign-in -->
+  <main id="login" class="login" hidden>
+    <section class="login-brand" aria-hidden="true">
+      <img class="login-logo" src="../assets/img/brand/avardian-logo-light.svg" alt="">
+      <div>
+        <p class="eyebrow">Avardian Console</p>
+        <h2>Manage your website, <span>all in one place.</span></h2>
+        <p class="lead">Edit pages, post news and jobs, and see newsletter subscribers, unsubscribes and cookie choices, without any technical tools.</p>
+        <ul class="login-points">
+          <li><b>Website</b><small>Pages, news, blog, careers, testimonials, chat answers and settings</small></li>
+          <li><b>Audience</b><small>Newsletter subscribers, sign-ups and unsubscribes</small></li>
+          <li><b>Requests</b><small>Blog PDF requests from visitors</small></li>
+          <li><b>Privacy</b><small>Cookie choices made on the banner</small></li>
+        </ul>
+      </div>
+      <p class="login-foot"><span class="dot"></span> Changes go live about 2 minutes after you save</p>
+    </section>
+    <section class="login-side">
+      <form id="login-form" class="login-card" novalidate>
+        <img src="../assets/img/brand/avardian-mark.svg" alt="" width="56" height="56">
+        <h1>Sign in</h1>
+        <p class="sub">Use your admin email and password.</p>
+        <p id="login-err" class="err" role="alert" hidden></p>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <div class="pw"><input id="password" name="password" type="password" autocomplete="current-password" required><button type="button" class="pw-eye" aria-label="Show password" aria-pressed="false">Show</button></div>
+        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+        <p class="tiny">Forgotten your password? Ask your web team to reset it.</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Console -->
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side">☰</button>
+      <a class="brand" href="#/"><img src="../assets/img/brand/avardian-mark.svg" alt="" width="28" height="28"><span>Avardian <b>Console</b></span></a>
+      <div class="top-right">
+        <span id="publish" class="publish" hidden></span>
+        <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">View website ↗</a>
+        <span id="who" class="who"></span>
+        <button id="logout" class="btn btn-ghost" type="button">Sign out</button>
+      </div>
+    </header>
+    <nav id="side" class="side" aria-label="Console sections"></nav>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

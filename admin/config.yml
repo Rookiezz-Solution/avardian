@@ -1,34 +1,9 @@
-# Avardian CMS (Sveltia CMS, a modern drop-in for Decap/Netlify CMS).
-# Editors open https://avardian.com/admin/ and sign in with the admin email and password.
-# Every save is stored in the site's repository and GitHub Actions rebuilds the site and uploads it to Hostinger in about two minutes.
-backend:
-  name: github
-  repo: Rookiezz-Solution/avardian
-  branch: main
-  # Sign-in: admin email + password (Supabase), handled by avardian.com/cms-auth/ (PHP on Hostinger).
-  # See docs/CMS-CONSOLE.md. Editors never need a GitHub account.
-  base_url: https://avardian.com
-  auth_endpoint: cms-auth/auth.php
-
-media_folder: src/assets/uploads
-public_folder: /assets/uploads
-site_url: https://avardian.com/
-display_url: https://avardian.com/
-# Branding (temporary console: the plan is to move content management to Supabase later)
-app_title: Avardian Console
-logo:
-  src: ../assets/img/brand/avardian-mark.svg
-  show_in_header: true
-theme:
-  colors:
-    accent: '#2563EB'
-    neutral: '#191970'
-    background: '#0F1338'
-  fonts:
-    body: Inter
-    monospace: JetBrains Mono
-  border_radius: 8
-logout_redirect_url: https://avardian.com/
+# Avardian Console: the list of every editable section and field.
+# The console (src/admin/index.html + console.js) builds its forms from this file.
+# Editors open https://avardian.com/admin/ and sign in with the admin email and password (Supabase, checked in
+# src/cms-auth/api.php). Saves go through api.php with the content key kept on Hostinger, and the site rebuilds
+# and goes live in about two minutes. Field types used: string, text, markdown, number, boolean, datetime, select,
+# image, file, list, object, relation, hidden.
 
 collections:
   # ---------- NEWS & UPDATES ----------
