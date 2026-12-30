@@ -52,7 +52,15 @@
       headers: { apikey: BACKEND.supabaseAnonKey, Authorization: `Bearer ${BACKEND.supabaseAnonKey}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify(row)
     });
-    if (!res.ok) throw new Error('db ' + res.status);
+    if (!res.ok) { const out = await res.json().catch(() => ({})); const e = new Error('db ' + res.status); e.limit = out.code === '54000' || /too many/i.test(out.message || ''); throw e; }
+  };
+  // the failure box: the form's normal text, or a plain "please wait" note when a limit was reached
+  const failBox = (f, limit) => {
+    const box = one('.enq-fail', f), p = one('p', box); if (!p) return box;
+    if (p._orig == null) p._orig = p.innerHTML;
+    if (limit) p.textContent = "You've sent this a few times in a short while. Please wait a few minutes and try again.";
+    else p.innerHTML = p._orig;
+    box.hidden = false; return box;
   };
   const subjectFor = (f, d) => ({
     application: `Job application: ${d.position || 'General'} from ${d.name}`,
@@ -190,11 +198,11 @@
       one('.enq-fail', f).hidden = true;
       if (f._honey?.value) return; // bots fill the hidden field
       // bots send forms the instant a page opens; people take a few seconds
-      if (performance.now() - (f._avShown || 0) < 2500) { one('.enq-fail', f).hidden = false; return; }
+      const early = 2500 - (performance.now() - (f._avShown || 0));
       // at most 3 sends of the same form from one browser in 10 minutes
       const coolKey = 'av_sent_' + (f.dataset.source || f.dataset.kind || 'form');
       let sent = []; try { sent = JSON.parse(localStorage.getItem(coolKey) || '[]').filter(t => Date.now() - t < 600000); } catch {}
-      if (sent.length >= 3) { const box = one('.enq-fail', f); box.hidden = false; box.dataset.cool = '1'; return; }
+      if (sent.length >= 3) { failBox(f, true).focus(); return; }
       data._subject = subjectFor(f, data);
       data.page = location.href;
       const endpoint = f.dataset.endpoint;
@@ -204,14 +212,16 @@
       if (useEmail && !endpoint && !useDb) { location.href = one('[data-fallback=email]', f).href; return; }
       submit.disabled = true; const label = submit.innerHTML; submit.textContent = 'Sending…';
       try {
-        const jobs = [];
-        if (useDb) jobs.push(saveRow(f.dataset.store, data));
-        if (useEmail && endpoint) jobs.push((async () => {
+        if (early > 0) await new Promise(r => setTimeout(r, early));
+        const db = useDb ? saveRow(f.dataset.store, data) : null;
+        const mail = useEmail && endpoint ? (async () => {
           const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
           const out = await res.json().catch(() => ({}));
           if (!res.ok || String(out.success) === 'false') throw new Error(out.message || res.status);
-        })());
-        await Promise.all(jobs);
+        })() : null;
+        // the database is the record: once the row is saved, a failed email notification does not fail the form
+        const [dbr, mailr] = await Promise.allSettled([db, mail]);
+        if (db ? dbr.status === 'rejected' : (mail && mailr.status === 'rejected')) throw (db ? dbr.reason : mailr.reason);
         try { sent.push(Date.now()); localStorage.setItem(coolKey, JSON.stringify(sent)); } catch {}
         const sum = one('.enq-summary', f);
         if (sum) sum.innerHTML = Object.keys(LABELS).filter(k => data[k] && k !== 'assessment').map(k => `<dt>${LABELS[k]}</dt><dd>${esc(data[k])}</dd>`).join('');
@@ -219,7 +229,7 @@
         one('.enq-done', f).focus();
         track({ application: 'job_application', pdf: 'pdf_request', subscribe: 'sign_up', unsubscribe: 'unsubscribe' }[f.dataset.kind] || 'generate_lead', { form: f.dataset.source, services: data.services, sector: data.sector, position: data.position });
       } catch (x) {
-        one('.enq-fail', f).hidden = false; one('.enq-fail', f).focus();
+        failBox(f, x && x.limit).focus();
         track('form_error', { form: f.dataset.source });
       } finally { submit.innerHTML = label; submit.disabled = false; syncAgree(); }
     });
