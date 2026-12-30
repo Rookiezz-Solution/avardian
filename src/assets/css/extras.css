@@ -880,7 +880,7 @@ mark.tbc{background:#FEF3C7;color:#92400E;padding:0 .25rem;border-radius:4px}
 .tunnel.is-3d .tunnel-hint{display:inline}
 .tunnel.is-3d .tunnel-list{position:absolute;inset:0;max-width:none;padding:0;display:block;transform-style:preserve-3d}
 .tunnel.is-3d .tunnel-card{position:absolute;left:50%;top:64%;width:clamp(220px,24vw,320px);opacity:0;will-change:transform,opacity;
-  transform:translate(-50%,-50%) translate3d(var(--x,0px),var(--y,0px),var(--z,-3000px)) rotateY(var(--ry,0deg))}
+  transform:translate(-50%,-50%) translate3d(var(--x,0px),var(--y,0px),var(--z,-3000px)) rotateY(var(--ry,0deg)) scale(var(--fit,1))}
 .tunnel.is-3d .tunnel-card.is-gone{pointer-events:none}
 @media (max-width:640px){
   .tunnel.is-3d{height:calc(var(--n) * 48vh + 100vh)}
@@ -1522,8 +1522,8 @@ body.cookie-open .cookie-fab{display:none}
 @media (max-width:760px){.job-acts{flex-direction:row}.job-acts .btn{flex:1}.jd-panel{padding:1.8rem 1.2rem 0}.jd-foot{margin:auto -1.2rem 0;padding:1rem 1.2rem 1.2rem}}
 @media (prefers-reduced-motion:reduce){.jd-panel,.jd-back{transition:none}}
 @media (max-width:760px){.jd-facts .job-facts dt{min-width:6.8rem}}
-.tunnel.is-3d .tunnel-card{top:min(68%,var(--ct,68%))}
-@media (max-width:640px){.tunnel.is-3d .tunnel-card{top:min(66%,var(--ct,66%))}}
+.tunnel.is-3d .tunnel-card{top:var(--ct,68%)}
+@media (max-width:640px){.tunnel.is-3d .tunnel-card{top:var(--ct,66%)}}
 /* extra details: only in the details panel; the label shows in the panel's own column there */
 .jobs .job-extra{display:none}
 .jd-facts .jx-l{display:none}
