@@ -1,7 +1,6 @@
 <?php
-// Email + password sign-in for the Avardian console (Sveltia CMS), on Hostinger (PHP).
-// The admin signs in with their Supabase account (must be listed in public.admins). On success the
-// console receives the site's content key, so editors never need a GitHub account.
+// Shared helpers for the Avardian Console API (api.php), on Hostinger (PHP).
+// Admins sign in with their Supabase account (must be listed in public.admins).
 // The content key is in avardian-console-config.php next to public_html (never in the repository).
 declare(strict_types=1);
 
