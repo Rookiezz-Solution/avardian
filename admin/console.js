@@ -210,6 +210,7 @@
     let r; try { r = await api('analytics', { query: { days } }); } catch (e) { box.innerHTML = ''; box.append(h('div', { class: 'card form' }, h('h3', {}, 'Analytics could not load'), h('p', {}, e.message))); return; }
     box.innerHTML = '';
     if (!r.configured) {
+      if (r.problem) { box.append(h('div', { class: 'card form' }, h('h3', {}, 'Analytics setup needs a fix'), h('p', {}, r.problem), h('p', {}, 'Change it in avardian-console-config.php on Hostinger (next to public_html), save, wait a minute and reload this page.'))); return; }
       box.append(h('div', { class: 'card form' }, h('h3', {}, 'Analytics is not connected to the console yet'),
         h('p', {}, 'The website already sends visits to Google Analytics. To see them here, your web team adds a read-only Google service account to the console\'s private config file, and gives that account Viewer access to the Analytics property.'),
         h('p', {}, 'Until then, open the full reports at analytics.google.com.'),

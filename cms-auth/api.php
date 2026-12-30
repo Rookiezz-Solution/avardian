@@ -117,6 +117,23 @@ function ga_key(array $c): ?array {
   if (is_string($k)) $k = json_decode($k, true);
   return (is_array($k) && !empty($k['client_email']) && !empty($k['private_key'])) ? $k : null;
 }
+// what is wrong with the Analytics setup, in plain words (never shows any part of the key)
+function ga_problem(array $c): ?string {
+  $prop = trim((string)($c['ga_property_id'] ?? ''));
+  $raw = $c['ga_service_account'] ?? null;
+  if ($prop === '' && $raw === null) return null;   // not set up at all
+  if ($prop === '') return 'The Property ID is missing from the config file.';
+  if (stripos($prop, 'G-') === 0) return 'The Property ID is the G- Measurement ID. Use the number from Google Analytics, Admin, Property details instead.';
+  if (!preg_match('/^\d{6,}$/', $prop)) return 'The Property ID should be numbers only (from Google Analytics, Admin, Property details).';
+  if (in_array($prop, ['123456789', '512345678'], true)) return 'The Property ID is still the example number. Use your own from Google Analytics, Admin, Property details.';
+  if ($raw === null || $raw === '') return 'The service account key (ga_service_account) is missing from the config file.';
+  $k = is_string($raw) ? json_decode($raw, true) : $raw;
+  if (!is_array($k)) return str_contains((string)$raw, '...') ? 'The service account key still has the example text in it. Paste the whole downloaded .json file instead.' : 'The service account key is not valid JSON. Paste the downloaded .json file exactly, starting with one { and ending with one }.';
+  if (($k['type'] ?? '') !== 'service_account') return 'This is not a service account key file. Download a JSON key from Google Cloud, Service Accounts, Keys.';
+  if (empty($k['client_email']) || empty($k['private_key'])) return 'The service account key is incomplete (client_email or private_key is missing).';
+  if (!openssl_pkey_get_private($k['private_key'])) return 'The private key inside the service account file cannot be read. Paste the file again without changing the \\n parts.';
+  return null;
+}
 function b64url(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); }
 function ga_token(array $c, array $key): ?string {
   $cache = sys_get_temp_dir() . '/av-console-limits/ga-token-' . hash('sha256', $key['client_email']);
@@ -131,7 +148,7 @@ function ga_token(array $c, array $key): ?string {
   curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20,
     CURLOPT_POSTFIELDS => http_build_query(['grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion' => $jwt . '.' . b64url($sig)])]);
   $res = json_decode((string)curl_exec($ch), true); curl_close($ch);
-  if (empty($res['access_token'])) return null;
+  if (empty($res['access_token'])) { $GLOBALS['ga_err'] = (string)($res['error_description'] ?? $res['error'] ?? 'no answer'); return null; }
   @mkdir(dirname($cache), 0700, true);
   @file_put_contents($cache, json_encode(['token' => $res['access_token'], 'exp' => $now + (int)($res['expires_in'] ?? 3600)]), LOCK_EX);
   @chmod($cache, 0600);
@@ -260,6 +277,7 @@ switch ($action) {
 
   case 'analytics':
     need_session();
+    if ($why = ga_problem($c)) out(200, ['configured' => false, 'problem' => $why]);
     $key = ga_key($c); $prop = preg_replace('/\D/', '', (string)($c['ga_property_id'] ?? ''));
     if (!$key || $prop === '') out(200, ['configured' => false]);
     $c['ga_property_id'] = $prop;
@@ -267,7 +285,7 @@ switch ($action) {
     $cache = sys_get_temp_dir() . '/av-console-limits/ga-report-' . hash('sha256', $prop . '-' . $days);
     if (is_file($cache) && filemtime($cache) > time() - 600) { header('Content-Type: application/json'); readfile($cache); exit; }
     $token = ga_token($c, $key);
-    if (!$token) out(502, ['error' => 'Google did not accept the analytics key. Check the service account key in the console config file.']);
+    if (!$token) out(502, ['error' => 'Google did not accept the service account key (' . substr($GLOBALS['ga_err'] ?? 'no answer', 0, 160) . '). If you deleted or replaced the key in Google Cloud, paste the new key file into the config file.']);
     $range = [['startDate' => $days . 'daysAgo', 'endDate' => 'today']];
     $events = ['generate_lead', 'sign_up', 'job_application', 'pdf_request', 'unsubscribe', 'dpdp_complete', 'dpdp_email'];
     [$code, $b] = ga_call($c, $token, 'batchRunReports', ['requests' => [
@@ -277,7 +295,13 @@ switch ($action) {
       ['dateRanges' => $range, 'dimensions' => [['name' => 'sessionDefaultChannelGroup']], 'metrics' => [['name' => 'sessions']], 'orderBys' => [['metric' => ['metricName' => 'sessions'], 'desc' => true]], 'limit' => 8],
       ['dateRanges' => $range, 'dimensions' => [['name' => 'country']], 'metrics' => [['name' => 'activeUsers']], 'orderBys' => [['metric' => ['metricName' => 'activeUsers'], 'desc' => true]], 'limit' => 10],
     ]]);
-    if ($code !== 200) out(502, ['error' => $code === 403 ? 'The service account cannot read this Analytics property yet. Add its email as a Viewer in Google Analytics, Admin, Property access management.' : 'Google Analytics did not answer. Please try again in a minute.']);
+    if ($code !== 200) {
+      $msg = (string)($b['error']['message'] ?? '');
+      if (stripos($msg, 'has not been used') !== false || stripos($msg, 'is disabled') !== false) out(502, ['error' => 'The Google Analytics Data API is not switched on for this Google Cloud project. In Google Cloud, APIs and Services, Library, enable "Google Analytics Data API", wait a few minutes and reload.']);
+      if ($code === 403) out(502, ['error' => 'The service account (' . $key['client_email'] . ') cannot read Analytics property ' . $prop . ' yet. In Google Analytics, Admin, Property access management, add that email as a Viewer, and check the Property ID.']);
+      if ($code === 404 || $code === 400) out(502, ['error' => 'Google could not find Analytics property ' . $prop . '. Check the Property ID in Google Analytics, Admin, Property details.']);
+      out(502, ['error' => 'Google Analytics did not answer (' . $code . '). Please try again in a minute.']);
+    }
     [$code2, $b2] = ga_call($c, $token, 'batchRunReports', ['requests' => [
       ['dateRanges' => $range, 'dimensions' => [['name' => 'deviceCategory']], 'metrics' => [['name' => 'activeUsers']], 'orderBys' => [['metric' => ['metricName' => 'activeUsers'], 'desc' => true]]],
       ['dateRanges' => $range, 'dimensions' => [['name' => 'eventName']], 'metrics' => [['name' => 'eventCount']], 'dimensionFilter' => ['filter' => ['fieldName' => 'eventName', 'inListFilter' => ['values' => $events]]]],
